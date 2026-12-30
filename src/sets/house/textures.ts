@@ -277,3 +277,187 @@ export function createScreenTexture(
   texture.needsUpdate = true;
   return texture;
 }
+
+/**
+ * Generates a warm natural wood-grain texture for kitchen cabinets.
+ */
+export function createWoodCabinetTexture(
+  baseHex = '#a87141',
+  grainHex = '#7c4f29'
+): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.fillStyle = baseHex;
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Subtle vertical wood grain bands
+    for (let i = 0; i < 42; i++) {
+      const x = (i * 19) % 512;
+      const w = 4 + (i % 5) * 3;
+      ctx.fillStyle = grainHex;
+      ctx.globalAlpha = 0.08 + (i % 4) * 0.03;
+      ctx.fillRect(x, 0, w, 512);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a vibrant multicolor geometric area rug for the Master Bedroom.
+ */
+export function createMasterRugTexture(): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.fillStyle = '#f3ece2';
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Multicolor border stripes
+    ctx.strokeStyle = '#7348b0';
+    ctx.lineWidth = 18;
+    ctx.strokeRect(18, 18, 476, 476);
+    ctx.strokeStyle = '#38a3a5';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(36, 36, 440, 440);
+
+    // Cheerful multicolor diamond & triangle patchwork grid
+    const colors = ['#8b5cf6', '#38a3a5', '#f28482', '#f6bd60', '#a888e0', '#60a5fa'];
+    const cols = 4;
+    const rows = 4;
+    const pad = 56;
+    const cellW = (512 - pad * 2) / cols;
+    const cellH = (512 - pad * 2) / rows;
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = pad + c * cellW;
+        const y = pad + r * cellH;
+        const c1 = colors[(r * 3 + c) % colors.length];
+        const c2 = colors[(r * 3 + c + 2) % colors.length];
+
+        ctx.fillStyle = c1;
+        ctx.beginPath();
+        ctx.moveTo(x + cellW / 2, y + 6);
+        ctx.lineTo(x + cellW - 6, y + cellH / 2);
+        ctx.lineTo(x + cellW / 2, y + cellH - 6);
+        ctx.lineTo(x + 6, y + cellH / 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = c2;
+        ctx.beginPath();
+        ctx.arc(x + cellW / 2, y + cellH / 2, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fff9f0';
+        ctx.beginPath();
+        ctx.arc(x + cellW / 2, y + cellH / 2, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a cheerful multicolor concentric-ring round rug texture for the Second Bedroom.
+ */
+export function createSecondBedroomRugTexture(): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    const cx = 256;
+    const cy = 256;
+    const rings: Array<[number, string]> = [
+      [256, '#f4ede1'],
+      [242, '#4ca69e'],
+      [210, '#f4ede1'],
+      [194, '#eb7d6a'],
+      [162, '#f6bd60'],
+      [130, '#f4ede1'],
+      [114, '#60a5fa'],
+      [82, '#a78bfa'],
+      [50, '#fef3c7'],
+    ];
+    for (const [radius, color] of rings) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Playful petal dots around outer ring
+    const dotColors = ['#eb7d6a', '#f6bd60', '#4ca69e', '#8b5cf6'];
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI * 2) / 16;
+      const dx = cx + Math.cos(a) * 226;
+      const dy = cy + Math.sin(a) * 226;
+      ctx.fillStyle = dotColors[i % dotColors.length];
+      ctx.beginPath();
+      ctx.arc(dx, dy, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a simple warm patterned hallway runner texture.
+ */
+export function createHallRunnerTexture(): CanvasTexture {
+  const width = 1536;
+  const height = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.fillStyle = '#4a5d6e';
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = '#e8dfd1';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(10, 10, width - 20, height - 20);
+    ctx.strokeStyle = '#c98a5b';
+    ctx.lineWidth = 4;
+    for (let x = 40; x < width - 72; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(x, 64);
+      ctx.lineTo(x + 24, 34);
+      ctx.lineTo(x + 48, 64);
+      ctx.lineTo(x + 24, 94);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}

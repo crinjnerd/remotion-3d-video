@@ -1,11 +1,16 @@
 export { ClassroomSet } from './ClassroomSet';
 export type { ClassroomSetProps } from './ClassroomSet';
 export { HouseSet } from './HouseSet';
+export type { HouseDeviceStates, HouseSetProps } from './HouseSet';
 export { Bathroom } from './house/Bathroom';
 export { Kitchen } from './house/Kitchen';
+export type { ElectricRangeState, KitchenProps } from './house/Kitchen';
 export { LivingRoom } from './house/LivingRoom';
+export type { LivingRoomProps } from './house/LivingRoom';
 export { MasterBedroom } from './house/MasterBedroom';
+export type { MasterBedroomProps } from './house/MasterBedroom';
 export { SecondBedroom } from './house/SecondBedroom';
+export type { SecondBedroomProps } from './house/SecondBedroom';
 export { StudioSet } from './StudioSet';
 export type { StudioSetProps } from './StudioSet';
 export { Chalkboard } from './classroom/Chalkboard';

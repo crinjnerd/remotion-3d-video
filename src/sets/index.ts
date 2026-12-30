@@ -1,3 +1,4 @@
+export { BurgerRestaurantSet } from './BurgerRestaurantSet';
 export { ClassroomSet } from './ClassroomSet';
 export type { ClassroomSetProps } from './ClassroomSet';
 export { HouseExterior } from './HouseExterior';

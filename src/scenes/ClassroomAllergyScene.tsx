@@ -17,7 +17,7 @@ import {
   TeacherCharacter,
 } from '../characters';
 import { PencilPouchProp } from '../props';
-import { ClassroomSet, DESK_HEIGHT } from '../sets';
+import { ClassroomSet, DESK_HEIGHT, DeskProp } from '../sets';
 
 /**
  * Generates a clean glossy whiteboard texture with colorful dry-erase lesson notes.
@@ -131,7 +131,7 @@ interface Shot {
 }
 
 function getCameraShot(frame: number): Shot {
-  // Shot 1 (0..150): Extra-wide center-aisle classroom view showing back-row boy, all classmates, full whiteboard & Teacher
+  // Shot 1 (0..150): High wide rear view showing hero boy alone in the back row behind 3 full rows of students & Teacher at whiteboard
   if (frame < 150) {
     const t = interpolate(frame, [0, 150], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
@@ -140,15 +140,15 @@ function getCameraShot(frame: number): Shot {
     });
     return {
       pos: [
-        interpolate(t, [0, 1], [-0.25, 0.15]),
-        interpolate(t, [0, 1], [4.6, 4.1]),
-        interpolate(t, [0, 1], [6.8, 5.7]),
+        interpolate(t, [0, 1], [-0.45, 0.35]),
+        interpolate(t, [0, 1], [5.15, 4.65]),
+        interpolate(t, [0, 1], [8.85, 7.95]),
       ],
-      target: [0.0, 1.85, -4.0],
+      target: [0.0, 1.55, -2.5],
     };
   }
 
-  // Shot 2 (150..320): Wider medium close-up showing hero boy's full face, hazel allergy eyes, messy hair, hoodie & desk pouch
+  // Shot 2 (150..320): Medium close-up facing hero boy showing his light brown skin, hazel allergy eyes, messy hair & desk pouch
   if (frame < 320) {
     const t = interpolate(frame, [150, 320], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
@@ -157,15 +157,15 @@ function getCameraShot(frame: number): Shot {
     });
     return {
       pos: [
-        interpolate(t, [0, 1], [-0.85, -1.08]),
+        interpolate(t, [0, 1], [0.55, 0.32]),
         interpolate(t, [0, 1], [2.32, 2.15]),
-        interpolate(t, [0, 1], [-1.75, -1.35]),
+        interpolate(t, [0, 1], [1.45, 1.82]),
       ],
-      target: [-1.45, 1.72, 1.6],
+      target: [0.05, 1.72, 4.6],
     };
   }
 
-  // Shot 3 (320..480): Wider overhead shot framing the full open pencil pouch with glowing vape on the desk
+  // Shot 3 (320..480): Overhead close-up framing the open pencil pouch with glowing vape on the hero boy's desk
   const t = interpolate(frame, [320, 479], [0, 1], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
@@ -173,11 +173,11 @@ function getCameraShot(frame: number): Shot {
   });
   return {
     pos: [
-      interpolate(t, [0, 1], [-0.78, -0.98]),
+      interpolate(t, [0, 1], [0.68, 0.48]),
       interpolate(t, [0, 1], [2.25, 1.98]),
-      interpolate(t, [0, 1], [-0.15, 0.18]),
+      interpolate(t, [0, 1], [2.85, 3.18]),
     ],
-    target: [-1.24, DESK_HEIGHT + 0.1, 1.18],
+    target: [0.28, DESK_HEIGHT + 0.1, 4.18],
   };
 }
 
@@ -228,9 +228,15 @@ export const ClassroomAllergyScene: React.FC = () => {
           idleBounce
         />
 
-        {/* --- HERO BOY (back-left desk, facing -Z toward Teacher & whiteboard) --- */}
+        {/* --- HERO BOY (dedicated 4th row alone in the back, behind all 3 rows of students) --- */}
+        <DeskProp
+          position={[0.0, 0, 4.15]}
+          rotation={[0, 0, 0]}
+          supplyVariant={0}
+          pencilColor="#f4b942"
+        />
         <ChibiCharacter
-          position={[-1.52, 0, 1.88]}
+          position={[0.0, 0, 4.88]}
           rotation={[0, Math.PI, 0]}
           scale={0.84}
           skinColor={SKIN_TONES.tan.skin}
@@ -253,8 +259,8 @@ export const ClassroomAllergyScene: React.FC = () => {
 
         {/* Open zippered pencil pouch on hero boy's desk with glowing vape stored inside */}
         <PencilPouchProp
-          position={[-1.24, DESK_HEIGHT, 1.18]}
-          rotation={[0, 0.25, 0]}
+          position={[0.28, DESK_HEIGHT, 4.18]}
+          rotation={[0, -0.22, 0]}
           scale={1.08}
           pouchColor="#334e68"
           showVape
@@ -262,8 +268,25 @@ export const ClassroomAllergyScene: React.FC = () => {
           vapeLit
         />
 
-        {/* --- RANDOM CLASSMATES --- */}
-        {/* Back-right desk */}
+        {/* --- 3 ROWS OF RANDOM CLASSMATES IN FRONT OF HIM --- */}
+        {/* Row 3 left desk */}
+        <GirlCharacter
+          position={[-1.52, 0, 1.88]}
+          rotation={[0, Math.PI - 0.05, 0]}
+          scale={0.82}
+          skinColor={SKIN_TONES.light.skin}
+          blushColor={SKIN_TONES.light.blush}
+          eyeColor={EYE_COLORS.teal}
+          hairStyle="girl-shoulder"
+          hairColor="#5c3a21"
+          hoodieColor="#a78bfa"
+          pantsColor="#33415c"
+          mouthShape="smile"
+          autoBlink
+          blinkSeed={3}
+          idleBounce
+        />
+        {/* Row 3 right desk */}
         <ChibiCharacter
           position={[1.58, 0, 1.78]}
           rotation={[0, Math.PI + 0.08, 0]}

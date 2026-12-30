@@ -1,5 +1,11 @@
 export { ClassroomSet } from './ClassroomSet';
 export type { ClassroomSetProps } from './ClassroomSet';
+export { HouseSet } from './HouseSet';
+export { Bathroom } from './house/Bathroom';
+export { Kitchen } from './house/Kitchen';
+export { LivingRoom } from './house/LivingRoom';
+export { MasterBedroom } from './house/MasterBedroom';
+export { SecondBedroom } from './house/SecondBedroom';
 export { StudioSet } from './StudioSet';
 export type { StudioSetProps } from './StudioSet';
 export { Chalkboard } from './classroom/Chalkboard';

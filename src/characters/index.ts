@@ -1,5 +1,9 @@
+export { CatCharacter } from './CatCharacter';
+export type { CatCharacterProps } from './CatCharacter';
 export { ChibiCharacter, EYE_COLORS, SKIN_TONES } from './ChibiCharacter';
 export type { ChibiCharacterProps, MouthShape, OutfitStyle } from './ChibiCharacter';
+export { DogCharacter } from './DogCharacter';
+export type { DogCharacterProps } from './DogCharacter';
 export { GirlCharacter } from './GirlCharacter';
 export type { GirlCharacterProps } from './GirlCharacter';
 export {

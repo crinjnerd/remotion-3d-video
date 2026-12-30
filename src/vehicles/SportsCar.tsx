@@ -1,20 +1,25 @@
-import React from 'react';
-import { VehicleWheel, type BaseVehicleProps } from './VehicleParts';
+import React, { useEffect, useMemo } from 'react';
+import {
+  createSmoothProfileGeometry,
+  VehicleWheel,
+  type BaseVehicleProps,
+} from './VehicleParts';
 
 export interface SportsCarProps extends BaseVehicleProps {
   /** Paint color (default: '#d62828' iconic Torch Red) */
   paintColor?: string;
 }
 
-const DARK_GLASS = '#141d26';
+const DARK_GLASS = '#141d28';
 const CARBON = '#1b1f26';
 
 /**
- * Stylized low-slung mid-engine exotic sports car inspired by a C8 Corvette.
- * Features sharp wedged nose, front splitter, low wraparound cockpit canopy,
- * boomerang side intake scoops, clear rear engine hatch revealing a subtle V8
- * engine cover, quad corner exhausts, aggressive wing spoiler, and staggered
- * wide performance tires with red brake calipers. Faces +Z.
+ * Smoothly sculpted low-slung mid-engine exotic sports car inspired by a C8 Corvette.
+ * Features rounded beveled wedge bodywork, a larger prominent raked windshield
+ * wrapping into the forward teardrop canopy, smooth flying buttresses framing the
+ * clear rear V8 engine hatch, sleek boomerang side intakes, pedestal rear wing,
+ * twin-blade taillights, quad exhaust tips, and staggered performance wheels.
+ * Faces +Z.
  */
 export const SportsCar: React.FC<SportsCarProps> = ({
   position = [0, 0, 0],
@@ -24,9 +29,81 @@ export const SportsCar: React.FC<SportsCarProps> = ({
   headlightsOn = true,
   wheelSpin = 0,
 }) => {
+  // Smooth low exotic wedge body tub
+  const lowerBodyGeo = useMemo(
+    () =>
+      createSmoothProfileGeometry(
+        (s) => {
+          s.moveTo(-2.1, 0.24);
+          s.lineTo(2.04, 0.24);
+          // Razor-low rounded wedge nose sweeping back into hood & fenders
+          s.quadraticCurveTo(2.26, 0.24, 2.26, 0.38);
+          s.quadraticCurveTo(2.18, 0.56, 1.72, 0.68);
+          s.quadraticCurveTo(1.22, 0.78, 0.85, 0.8);
+          // Subtle sculpted rear haunch rise over the mid-engine bay
+          s.lineTo(-0.4, 0.8);
+          s.quadraticCurveTo(-1.15, 0.88, -1.78, 0.86);
+          s.quadraticCurveTo(-2.18, 0.86, -2.2, 0.68);
+          s.lineTo(-2.2, 0.36);
+          s.quadraticCurveTo(-2.18, 0.24, -2.1, 0.24);
+        },
+        1.94,
+        0.1,
+        5,
+        18
+      ),
+    []
+  );
+
+  // Smooth forward-shifted teardrop cockpit canopy with long generous windshield slope
+  const canopyGeo = useMemo(
+    () =>
+      createSmoothProfileGeometry(
+        (s) => {
+          s.moveTo(-0.56, 0.74);
+          s.lineTo(1.22, 0.74);
+          // Long, large dramatic windshield sweep up to peak roof arch
+          s.quadraticCurveTo(0.84, 1.12, 0.34, 1.24);
+          s.bezierCurveTo(-0.08, 1.32, -0.44, 1.14, -0.56, 0.74);
+        },
+        1.56,
+        0.09,
+        5,
+        18
+      ),
+    []
+  );
+
+  // Smooth sleek rear deck flying buttress fin
+  const buttressGeo = useMemo(
+    () =>
+      createSmoothProfileGeometry(
+        (s) => {
+          s.moveTo(-1.92, 0.8);
+          s.lineTo(-0.45, 0.8);
+          s.lineTo(-0.45, 1.06);
+          s.quadraticCurveTo(-0.95, 1.02, -1.92, 0.86);
+          s.closePath();
+        },
+        0.24,
+        0.04,
+        3,
+        12
+      ),
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      lowerBodyGeo.dispose();
+      canopyGeo.dispose();
+      buttressGeo.dispose();
+    };
+  }, [lowerBodyGeo, canopyGeo, buttressGeo]);
+
   const paintMat = {
     color: paintColor,
-    roughness: 0.2,
+    roughness: 0.18,
     metalness: 0.38,
     clearcoat: 1.0,
     clearcoatRoughness: 0.08,
@@ -35,145 +112,84 @@ export const SportsCar: React.FC<SportsCarProps> = ({
   return (
     <group position={position} rotation={rotation} scale={scale}>
       {/* Staggered low-profile performance wheels grounded flush at y = 0 */}
-      <VehicleWheel
-        position={[-0.92, 0.34, 1.38]}
-        radius={0.34}
-        width={0.28}
-        rimColor="#6e7682"
-        caliperColor="#e02424"
-        side={-1}
-        spin={wheelSpin}
-      />
-      <VehicleWheel
-        position={[0.92, 0.34, 1.38]}
-        radius={0.34}
-        width={0.28}
-        rimColor="#6e7682"
-        caliperColor="#e02424"
-        side={1}
-        spin={wheelSpin}
-      />
-      <VehicleWheel
-        position={[-0.95, 0.36, -1.36]}
-        radius={0.36}
-        width={0.32}
-        rimColor="#6e7682"
-        caliperColor="#e02424"
-        side={-1}
-        spin={wheelSpin}
-      />
-      <VehicleWheel
-        position={[0.95, 0.36, -1.36]}
-        radius={0.36}
-        width={0.32}
-        rimColor="#2c3138"
-        caliperColor="#e02424"
-        side={1}
-        spin={wheelSpin}
-      />
+      <VehicleWheel position={[-0.93, 0.34, 1.38]} radius={0.34} width={0.28} rimColor="#6e7682" caliperColor="#e02424" side={-1} spin={wheelSpin} />
+      <VehicleWheel position={[0.93, 0.34, 1.38]} radius={0.34} width={0.28} rimColor="#6e7682" caliperColor="#e02424" side={1} spin={wheelSpin} />
+      <VehicleWheel position={[-0.96, 0.36, -1.36]} radius={0.36} width={0.32} rimColor="#6e7682" caliperColor="#e02424" side={-1} spin={wheelSpin} />
+      <VehicleWheel position={[0.96, 0.36, -1.36]} radius={0.36} width={0.32} rimColor="#6e7682" caliperColor="#e02424" side={1} spin={wheelSpin} />
 
       {/* Low carbon underbody & side skirts */}
-      <mesh position={[0, 0.21, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.86, 0.14, 4.35]} />
+      <mesh position={[0, 0.2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.86, 0.12, 4.24]} />
         <meshStandardMaterial color={CARBON} roughness={0.62} />
       </mesh>
 
-      {/* Main wide low-slung exotic body tub */}
-      <mesh position={[0, 0.52, -0.04]} castShadow receiveShadow>
-        <boxGeometry args={[1.94, 0.46, 4.32]} />
+      {/* Smooth beveled exotic wedge body */}
+      <mesh geometry={lowerBodyGeo} castShadow receiveShadow>
         <meshPhysicalMaterial {...paintMat} />
       </mesh>
 
-      {/* Sharp sloped wedge front hood */}
-      <mesh position={[0, 0.63, 1.48]} rotation={[0.18, 0, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.82, 0.16, 1.38]} />
-        <meshPhysicalMaterial {...paintMat} />
+      {/* Smooth forward-shifted teardrop cockpit canopy */}
+      <mesh geometry={canopyGeo} castShadow receiveShadow>
+        <meshPhysicalMaterial color={CARBON} roughness={0.2} clearcoat={0.96} />
       </mesh>
 
-      {/* Sleek sculpted front & rear fender flanks */}
+      {/* Larger prominent raked Corvette windshield clearly proud of canopy curve */}
+      <mesh position={[0, 1.08, 0.88]} rotation={[-1.04, 0, 0]}>
+        <planeGeometry args={[1.48, 0.98]} />
+        <meshPhysicalMaterial color={DARK_GLASS} roughness={0.04} metalness={0.38} clearcoat={1.0} />
+      </mesh>
+
+      {/* Side canopy glass & boomerang side intake scoops */}
       {([-1, 1] as const).map((side) => (
         <group key={side}>
-          <mesh position={[side * 0.9, 0.61, 1.38]} castShadow receiveShadow>
-            <boxGeometry args={[0.18, 0.24, 1.05]} />
-            <meshPhysicalMaterial {...paintMat} />
+          <mesh
+            position={[side * 0.785, 0.96, 0.16]}
+            rotation={[0, side > 0 ? Math.PI / 2 : -Math.PI / 2, 0]}
+          >
+            <planeGeometry args={[1.18, 0.32]} />
+            <meshPhysicalMaterial color={DARK_GLASS} roughness={0.05} clearcoat={1.0} />
           </mesh>
-          <mesh position={[side * 0.92, 0.66, -1.34]} castShadow receiveShadow>
-            <boxGeometry args={[0.2, 0.28, 1.26]} />
-            <meshPhysicalMaterial {...paintMat} />
-          </mesh>
-          {/* Iconic Corvette C8 boomerang black side intake scoop flush against door */}
-          <mesh position={[side * 0.975, 0.52, -0.46]} castShadow>
-            <boxGeometry args={[0.06, 0.34, 0.64]} />
+          {/* Sleek flush black side intake scoop */}
+          <mesh position={[side * 0.98, 0.54, -0.46]} castShadow>
+            <boxGeometry args={[0.055, 0.32, 0.64]} />
             <meshStandardMaterial color={CARBON} roughness={0.48} />
           </mesh>
-          {/* Sleek aerodynamic wing mirror */}
-          <mesh position={[side * 0.98, 0.84, 0.72]} castShadow>
-            <boxGeometry args={[0.24, 0.08, 0.14]} />
+          {/* Rounded aerodynamic wing mirror */}
+          <mesh position={[side * 0.99, 0.86, 0.68]} scale={[0.14, 0.055, 0.095]} castShadow>
+            <sphereGeometry args={[1, 14, 12]} />
+            <meshPhysicalMaterial {...paintMat} />
+          </mesh>
+          {/* Smooth rear flying buttress */}
+          <mesh geometry={buttressGeo} position={[side * 0.68, 0, 0]} castShadow>
             <meshPhysicalMaterial {...paintMat} />
           </mesh>
         </group>
       ))}
 
-      {/* Forward-shifted teardrop canopy cockpit */}
-      <mesh position={[0, 0.91, 0.16]} castShadow receiveShadow>
-        <boxGeometry args={[1.46, 0.38, 1.56]} />
-        <meshPhysicalMaterial color={CARBON} roughness={0.22} clearcoat={0.95} />
+      {/* Mid-engine red V8 cover visible under the clear tinted rear hatch */}
+      <mesh position={[0, 0.82, -1.16]}>
+        <boxGeometry args={[0.78, 0.1, 0.86]} />
+        <meshStandardMaterial color="#b91c1c" roughness={0.34} metalness={0.48} />
       </mesh>
-      {/* Low raked wraparound windshield */}
-      <mesh position={[0, 0.89, 1.06]} rotation={[-0.78, 0, 0]}>
-        <planeGeometry args={[1.38, 0.64]} />
-        <meshPhysicalMaterial color={DARK_GLASS} roughness={0.05} metalness={0.35} clearcoat={1.0} />
-      </mesh>
-      {/* Side canopy glass */}
-      {([-1, 1] as const).map((side) => (
-        <mesh
-          key={side}
-          position={[side * 0.735, 0.9, 0.18]}
-          rotation={[0, side > 0 ? Math.PI / 2 : -Math.PI / 2, 0]}
-        >
-          <planeGeometry args={[1.36, 0.28]} />
-          <meshPhysicalMaterial color={DARK_GLASS} roughness={0.06} clearcoat={1.0} />
-        </mesh>
-      ))}
-
-      {/* Rear deck flying buttresses framing the mid-engine glass hatch */}
-      {([-1, 1] as const).map((side) => (
-        <mesh
-          key={side}
-          position={[side * 0.66, 0.86, -1.16]}
-          rotation={[0.24, 0, 0]}
-          castShadow
-        >
-          <boxGeometry args={[0.24, 0.16, 1.18]} />
-          <meshPhysicalMaterial {...paintMat} />
-        </mesh>
-      ))}
-      {/* Mid-engine V8 cover glowing subtly under the rear hatch */}
-      <mesh position={[0, 0.78, -1.16]}>
-        <boxGeometry args={[0.78, 0.12, 0.84]} />
-        <meshStandardMaterial color="#b91c1c" roughness={0.36} metalness={0.45} />
-      </mesh>
-      {/* Clear dark-tinted rear engine bay glass window */}
-      <mesh position={[0, 0.86, -1.14]} rotation={[0.22, 0, 0]}>
-        <boxGeometry args={[0.98, 0.04, 1.02]} />
+      <mesh position={[0, 0.92, -1.14]} rotation={[0.14, 0, 0]}>
+        <boxGeometry args={[1.04, 0.035, 1.04]} />
         <meshPhysicalMaterial
           color="#1e293b"
           transparent
-          opacity={0.48}
-          roughness={0.08}
+          opacity={0.46}
+          roughness={0.06}
           clearcoat={1.0}
         />
       </mesh>
 
-      {/* --- AGGRESSIVE CORVETTE FRONT SPLITTER & INTAKES (+Z) --- */}
-      <mesh position={[0, 0.22, 2.26]}>
-        <boxGeometry args={[1.92, 0.06, 0.22]} />
+      {/* --- AGGRESSIVE CORVETTE FRONT SPLITTER & INTAKES (+Z, clears bevel) --- */}
+      <mesh position={[0, 0.21, 2.31]}>
+        <boxGeometry args={[1.88, 0.06, 0.22]} />
         <meshStandardMaterial color={CARBON} roughness={0.5} />
       </mesh>
-      {/* Twin angular black front air intakes */}
       {([-1, 1] as const).map((side) => (
-        <mesh key={side} position={[side * 0.56, 0.4, 2.15]}>
-          <boxGeometry args={[0.64, 0.2, 0.08]} />
+        <mesh key={side} position={[side * 0.54, 0.36, 2.29]}>
+          <boxGeometry args={[0.62, 0.18, 0.08]} />
           <meshStandardMaterial color="#11141a" roughness={0.75} />
         </mesh>
       ))}
@@ -181,10 +197,10 @@ export const SportsCar: React.FC<SportsCarProps> = ({
       {([-1, 1] as const).map((side) => (
         <mesh
           key={side}
-          position={[side * 0.7, 0.62, 2.04]}
-          rotation={[0.24, side * -0.28, side * 0.12]}
+          position={[side * 0.72, 0.61, 2.08]}
+          rotation={[0.28, side * -0.26, side * 0.14]}
         >
-          <boxGeometry args={[0.36, 0.08, 0.26]} />
+          <boxGeometry args={[0.36, 0.055, 0.26]} />
           {headlightsOn ? (
             <meshBasicMaterial color="#ffffff" toneMapped={false} />
           ) : (
@@ -193,25 +209,22 @@ export const SportsCar: React.FC<SportsCarProps> = ({
         </mesh>
       ))}
 
-      {/* --- SIGNATURE REAR WING SPOILER, TAILLIGHTS & QUAD EXHAUST (-Z) --- */}
-      {/* Twin rear wing pedestals */}
+      {/* --- SLEEK REAR WING, TAILLIGHTS & QUAD EXHAUST (-Z, clears bevel) --- */}
       {[-0.48, 0.48].map((px) => (
-        <mesh key={px} position={[px, 0.88, -2.06]} castShadow>
-          <boxGeometry args={[0.08, 0.26, 0.18]} />
+        <mesh key={px} position={[px, 0.94, -2.06]} castShadow>
+          <boxGeometry args={[0.075, 0.24, 0.18]} />
           <meshStandardMaterial color={CARBON} roughness={0.45} />
         </mesh>
       ))}
-      {/* Sleek wide rear wing blade */}
-      <mesh position={[0, 1.02, -2.1]} rotation={[-0.08, 0, 0]} castShadow>
+      <mesh position={[0, 1.07, -2.1]} rotation={[-0.08, 0, 0]} castShadow>
         <boxGeometry args={[1.82, 0.055, 0.26]} />
         <meshPhysicalMaterial {...paintMat} />
       </mesh>
-      {/* Twin-blade Corvette taillights */}
       {([-1, 1] as const).map((side) => (
-        <group key={side} position={[side * 0.62, 0.6, -2.21]}>
+        <group key={side} position={[side * 0.6, 0.62, -2.31]}>
           {[-0.16, 0.16].map((ox) => (
             <mesh key={ox} position={[ox, 0, 0]}>
-              <boxGeometry args={[0.24, 0.09, 0.05]} />
+              <boxGeometry args={[0.24, 0.085, 0.05]} />
               {headlightsOn ? (
                 <meshBasicMaterial color="#ff2a2a" toneMapped={false} />
               ) : (
@@ -221,13 +234,12 @@ export const SportsCar: React.FC<SportsCarProps> = ({
           ))}
         </group>
       ))}
-      {/* Rear carbon diffuser + quad corner chrome exhaust tips */}
-      <mesh position={[0, 0.3, -2.2]}>
-        <boxGeometry args={[1.82, 0.18, 0.12]} />
+      <mesh position={[0, 0.34, -2.29]}>
+        <boxGeometry args={[1.78, 0.18, 0.12]} />
         <meshStandardMaterial color={CARBON} roughness={0.55} />
       </mesh>
       {[-0.78, -0.64, 0.64, 0.78].map((ex) => (
-        <mesh key={ex} position={[ex, 0.28, -2.27]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh key={ex} position={[ex, 0.3, -2.37]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.048, 0.048, 0.1, 14]} />
           <meshStandardMaterial color="#d2dae2" roughness={0.22} metalness={0.9} />
         </mesh>

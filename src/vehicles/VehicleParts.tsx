@@ -1,4 +1,5 @@
 import React from 'react';
+import { ExtrudeGeometry, Shape } from 'three';
 
 export interface BaseVehicleProps {
   /** World-space position of the vehicle's ground center (y = 0) */
@@ -13,6 +14,36 @@ export interface BaseVehicleProps {
   headlightsOn?: boolean;
   /** Wheel rotation angle in radians for driving animations (default: 0) */
   wheelSpin?: number;
+}
+
+/**
+ * Builds a smooth beveled automotive silhouette geometry from a 2D side profile
+ * drawn in (z, y) coordinates where +z is front and +y is up.
+ * Result is centered symmetrically along X with total width ≈ width + 2 * bevel.
+ */
+export function createSmoothProfileGeometry(
+  buildShape: (s: Shape) => void,
+  width: number,
+  bevel = 0.08,
+  bevelSegments = 5,
+  curveSegments = 16
+): ExtrudeGeometry {
+  const shape = new Shape();
+  buildShape(shape);
+  const innerDepth = Math.max(0.02, width - bevel * 2);
+  const geo = new ExtrudeGeometry(shape, {
+    depth: innerDepth,
+    bevelEnabled: bevel > 0,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments,
+    curveSegments,
+  });
+  // Center extrusion depth on local Z, then rotate -90° around Y so local +X -> world +Z (front)
+  geo.translate(0, 0, -innerDepth / 2);
+  geo.rotateY(-Math.PI / 2);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 export interface VehicleWheelProps {

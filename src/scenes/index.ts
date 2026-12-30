@@ -16,3 +16,5 @@ export { TeacherPreviewScene } from './TeacherPreviewScene';
 export { VapePreviewScene } from './VapePreviewScene';
 export type { VapePreviewSceneProps } from './VapePreviewScene';
 export { VehiclesPreviewScene } from './VehiclesPreviewScene';
+export { WeirdAlPreviewScene } from './WeirdAlPreviewScene';
+export type { WeirdAlPreviewSceneProps } from './WeirdAlPreviewScene';

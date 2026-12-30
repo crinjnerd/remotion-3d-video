@@ -21,6 +21,7 @@ import {
   TeacherPreviewScene,
   VapePreviewScene,
   VehiclesPreviewScene,
+  WeirdAlPreviewScene,
 } from './scenes';
 
 export const RemotionRoot: React.FC = () => {
@@ -33,6 +34,20 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="WeirdAlPreview"
+        component={WeirdAlPreviewScene}
+        durationInFrames={360}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showAccordion: true,
+          showMustache: false,
+          showGlasses: false,
+          shirtBaseColor: '#0d7377',
+        }}
       />
       <Composition
         id="JointPreview"

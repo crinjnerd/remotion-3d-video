@@ -28,3 +28,5 @@ export { PlaceholderCharacter } from './PlaceholderCharacter';
 export type { PlaceholderCharacterProps } from './PlaceholderCharacter';
 export { TeacherCharacter } from './TeacherCharacter';
 export type { TeacherCharacterProps } from './TeacherCharacter';
+export { WeirdAlCharacter } from './WeirdAlCharacter';
+export type { WeirdAlCharacterProps } from './WeirdAlCharacter';

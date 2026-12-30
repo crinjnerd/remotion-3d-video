@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
 import { PickupTruck, SedanCar, SportsCar } from '../vehicles';
-import { SupermarketSpark } from './supermarket/SupermarketFixtures';
 import {
   createAsphaltTexture,
   createStoreFacadeSignTexture,
@@ -170,33 +169,32 @@ export const SupermarketExterior: React.FC<SupermarketExteriorProps> = ({
           <meshStandardMaterial color="#ffc220" roughness={0.4} />
         </mesh>
         {/* Raised central parapet crown */}
-        <mesh position={[0, 8.85, 8.6]} castShadow>
-          <boxGeometry args={[15.5, 1.4, 1.4]} />
+        <mesh position={[0, 9.1, 8.6]} castShadow>
+          <boxGeometry args={[16.8, 1.9, 1.4]} />
           <meshStandardMaterial color="#0071ce" roughness={0.45} />
         </mesh>
-        {/* Main SUPERMART brand sign + glowing Spark */}
+        {/* Main SUPERMART brand sign */}
         <FacadeSign
-          position={[-0.9, 8.85, 9.33]}
-          width={10.2}
-          height={1.32}
+          position={[0, 9.1, 9.33]}
+          width={14.8}
+          height={1.85}
           text="SUPERMART"
           bgHex="transparent"
         />
-        <SupermarketSpark position={[5.6, 8.85, 9.38]} scale={0.78} />
 
         {/* Flanking side text signs on blue fascia */}
         <FacadeSign
           position={[-12.2, 7.1, 9.25]}
-          width={7.4}
-          height={1.3}
+          width={9.2}
+          height={1.75}
           text="MARKET"
           bgHex="transparent"
           textHex="#e0f2fe"
         />
         <FacadeSign
           position={[12.2, 7.1, 9.25]}
-          width={7.4}
-          height={1.3}
+          width={9.2}
+          height={1.75}
           text="PHARMACY"
           bgHex="transparent"
           textHex="#e0f2fe"
@@ -223,8 +221,8 @@ export const SupermarketExterior: React.FC<SupermarketExteriorProps> = ({
             {/* Entrance label */}
             <FacadeSign
               position={[0, 4.92, 1.78]}
-              width={6.6}
-              height={0.95}
+              width={7.4}
+              height={1.18}
               text={i === 0 ? 'GROCERY' : 'HOME & TECH'}
               bgHex="transparent"
             />
@@ -265,8 +263,8 @@ export const SupermarketExterior: React.FC<SupermarketExteriorProps> = ({
           <FacadeSign
             position={[3.88, 3.6, 0]}
             rotation={[0, Math.PI / 2, 0]}
-            width={6.8}
-            height={0.56}
+            width={7.8}
+            height={0.72}
             text="PICKUP"
             bgHex="#f97316"
             textHex="#ffffff"
@@ -351,24 +349,18 @@ export const SupermarketExterior: React.FC<SupermarketExteriorProps> = ({
           <boxGeometry args={[5.9, 0.2, 0.72]} />
           <meshStandardMaterial color="#ffc220" roughness={0.4} />
         </mesh>
-        <SupermarketSpark position={[0, 10.45, 0.36]} scale={0.52} />
         <FacadeSign
-          position={[0, 9.0, 0.35]}
-          width={5.4}
-          height={1.1}
+          position={[0, 9.8, 0.35]}
+          width={5.6}
+          height={1.85}
           text="SUPERMART"
           bgHex="transparent"
         />
-        <SupermarketSpark
-          position={[0, 10.45, -0.36]}
-          rotation={[0, Math.PI, 0]}
-          scale={0.52}
-        />
         <FacadeSign
-          position={[0, 9.0, -0.35]}
+          position={[0, 9.8, -0.35]}
           rotation={[0, Math.PI, 0]}
-          width={5.4}
-          height={1.1}
+          width={5.6}
+          height={1.85}
           text="SUPERMART"
           bgHex="transparent"
         />

@@ -5,7 +5,6 @@ import {
   RefrigeratedCase,
   SelfCheckoutPod,
   ShoppingCart,
-  SupermarketSpark,
   CheckoutLane,
 } from './supermarket/SupermarketFixtures';
 import {
@@ -125,8 +124,6 @@ export const SupermarketSet: React.FC = () => {
         <boxGeometry args={[29.8, 0.14, 0.1]} />
         <meshStandardMaterial color="#ffc220" roughness={0.45} />
       </mesh>
-      {/* Large wall spark emblem on center back wall */}
-      <SupermarketSpark position={[0, 4.9, -10.72]} scale={0.62} />
 
       {/* Left wall (X = -15) */}
       <mesh position={[-15, 3.0, 0]} receiveShadow>

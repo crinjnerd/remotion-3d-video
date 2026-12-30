@@ -164,14 +164,14 @@ export function createStoreFacadeSignTexture(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (subtext) {
-      ctx.font = 'bold 116px system-ui, sans-serif';
-      ctx.fillText(text, 512, 108);
+      ctx.font = 'bold 148px system-ui, sans-serif';
+      ctx.fillText(text, 512, 102, 970);
       ctx.fillStyle = '#ffc220';
-      ctx.font = 'bold 42px system-ui, sans-serif';
-      ctx.fillText(subtext, 512, 198);
+      ctx.font = 'bold 48px system-ui, sans-serif';
+      ctx.fillText(subtext, 512, 198, 960);
     } else {
-      ctx.font = 'bold 132px system-ui, sans-serif';
-      ctx.fillText(text, 512, 134);
+      ctx.font = 'bold 196px system-ui, sans-serif';
+      ctx.fillText(text, 512, 134, 976);
     }
   }
 

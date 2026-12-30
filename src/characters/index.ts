@@ -15,5 +15,6 @@ export type {
   HairStyle,
   HairStyleMeshProps,
 } from './HairStyles';
+export { computeAutoBlink, createBloodshotScleraTexture } from './eyeTextures';
 export { PlaceholderCharacter } from './PlaceholderCharacter';
 export type { PlaceholderCharacterProps } from './PlaceholderCharacter';

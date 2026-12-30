@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Color } from 'three';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
+import { computeAutoBlink, createBloodshotScleraTexture } from './eyeTextures';
 import { HairStyleMesh, type HairStyle } from './HairStyles';
 
 export type MouthShape = 'open-oval' | 'smile' | 'flat';
@@ -74,6 +75,22 @@ export interface ChibiCharacterProps {
   showEyelashes?: boolean;
   /** Cheek blush color (default: '#ff9aa2') */
   blushColor?: string;
+  /** Upper eyelid blink closure from 0 (open) to 1 (fully closed) (default: 0) */
+  eyelidClose?: number;
+  /** Symmetric squint amount from 0 (relaxed) to 1 (tight squint) (default: 0) */
+  squint?: number;
+  /** Optional direct override for upper eyelid closure 0..1 */
+  upperLid?: number;
+  /** Optional direct override for lower eyelid raise 0..1 */
+  lowerLid?: number;
+  /** Enable deterministic frame-driven periodic blinking (default: false) */
+  autoBlink?: boolean;
+  /** Seed offset for deterministic autoBlink timing (default: 0) */
+  blinkSeed?: number;
+  /** Allergic/bloodshot eyes: boolean or 0..1 intensity (default: false) */
+  bloodshot?: boolean | number;
+  /** Deterministic seed for branching bloodshot vein patterns (default: 7) */
+  bloodshotSeed?: number;
 }
 
 const HEAD_RADIUS = 0.82;
@@ -110,143 +127,261 @@ interface EyeProps {
   irisColor: string;
   side: -1 | 1;
   showEyelashes: boolean;
+  skinColor: string;
+  upperLid: number;
+  lowerLid: number;
+  bloodshot: number;
+  bloodshotSeed: number;
 }
 
 /**
  * Circular cartoon chibi eye with enlarged iris, harmonious limbal ring & inner glow
  * derived automatically from irisColor, larger glossy dark pupil, triple twinkling
- * catchlights, and optional flared eyelashes.
+ * catchlights, optional flared eyelashes, dynamic hinged upper & lower eyelids
+ * (blink + squint), and optional bloodshot/allergic sclera veins with puffy rosy lids.
  */
 const GlossyBlueEye: React.FC<EyeProps> = ({
   eyeScale,
   irisColor,
   side,
   showEyelashes,
+  skinColor,
+  upperLid,
+  lowerLid,
+  bloodshot,
+  bloodshotSeed,
 }) => {
   const safeScale = Math.max(0.25, eyeScale);
   const zOffset = (safeScale - 1) * 0.032;
+  const clampedUpper = Math.max(0, Math.min(1, upperLid));
+  const clampedLower = Math.max(0, Math.min(1, lowerLid));
+  const clampedBloodshot = Math.max(0, Math.min(1, bloodshot));
 
-  const { ringHex, glowHex } = useMemo(() => {
+  const { ringHex, glowHex, lidHex, puffHex } = useMemo(() => {
     const base = new Color(irisColor);
     const ring = base.clone().multiplyScalar(0.38);
     const glow = base.clone().lerp(new Color('#ffffff'), 0.52);
+    const skin = new Color(skinColor);
+    const lid = skin.clone().lerp(new Color('#dc7882'), clampedBloodshot * 0.42);
+    const puff = skin.clone().lerp(new Color('#c85a68'), 0.25 + clampedBloodshot * 0.35);
     return {
       ringHex: `#${ring.getHexString()}`,
       glowHex: `#${glow.getHexString()}`,
+      lidHex: `#${lid.getHexString()}`,
+      puffHex: `#${puff.getHexString()}`,
     };
-  }, [irisColor]);
+  }, [irisColor, skinColor, clampedBloodshot]);
+
+  const bloodshotTex = useMemo(() => {
+    if (clampedBloodshot <= 0.01) return null;
+    return createBloodshotScleraTexture(clampedBloodshot, bloodshotSeed + (side > 0 ? 5.3 : 0));
+  }, [clampedBloodshot, bloodshotSeed, side]);
+
+  useEffect(() => {
+    return () => {
+      bloodshotTex?.dispose();
+    };
+  }, [bloodshotTex]);
+
+  // Expose slightly more white sclera when bloodshot so red veins & pink corners pop
+  const irisGroupScale = 1 - clampedBloodshot * 0.14;
+
+  // Map 0..1 lid closures onto the hinged spherical-shell eyelid angles
+  // Upper hemisphere (+Y): -0.44*PI = wide open, 0 = half closed, +0.44*PI = sealed shut
+  // Lower hemisphere (-Y): +0.44*PI = wide open, 0 = half closed, -0.44*PI = sealed shut
+  const upperRx = -Math.PI * 0.44 + clampedUpper * Math.PI * 0.86;
+  const lowerRx = Math.PI * 0.44 - clampedLower * Math.PI * 0.86;
+
+  // Hide lower-lid seam once upper lid is essentially blinked shut for a crisp single lash arc
+  const upperActive = clampedUpper > 0.015;
+  const lowerActive = clampedLower > 0.015 && clampedUpper < 0.82;
 
   return (
     <group position={[0, 0, zOffset]} scale={[safeScale, safeScale, safeScale]}>
-      {/* Circular crisp white sclera */}
+      {/* Circular crisp white sclera (front hemisphere when bloodshot for exact UV alignment) */}
       <mesh scale={[0.19, 0.194, 0.072]} castShadow={false}>
-        <sphereGeometry args={[1, 32, 32]} />
+        {bloodshotTex ? (
+          <sphereGeometry args={[1, 36, 28, 0, Math.PI, 0, Math.PI]} />
+        ) : (
+          <sphereGeometry args={[1, 32, 32]} />
+        )}
         <meshPhysicalMaterial
-          color="#fcfdff"
-          roughness={0.14}
+          color={bloodshotTex ? '#ffffff' : '#fcfdff'}
+          map={bloodshotTex ?? undefined}
+          roughness={bloodshotTex ? 0.07 : 0.14}
           metalness={0.02}
-          clearcoat={0.65}
-          clearcoatRoughness={0.1}
+          clearcoat={bloodshotTex ? 1.0 : 0.65}
+          clearcoatRoughness={bloodshotTex ? 0.05 : 0.1}
         />
       </mesh>
 
-      {/* Upper eyelid / lash rim hugging the circular eye */}
-      <mesh position={[0, 0.012, 0.048]} rotation={[0, 0, Math.PI * 0.15]}>
-        <torusGeometry args={[0.184, showEyelashes ? 0.02 : 0.014, 10, 26, Math.PI * 0.7]} />
-        <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
-      </mesh>
+      {/* Subtle dark back-cap when using front-hemisphere sclera */}
+      {bloodshotTex && (
+        <mesh scale={[0.189, 0.193, 0.068]} rotation={[0, Math.PI, 0]} castShadow={false}>
+          <sphereGeometry args={[1, 20, 16, 0, Math.PI, 0, Math.PI]} />
+          <meshStandardMaterial color="#f5e6e8" roughness={0.25} />
+        </mesh>
+      )}
 
-      {/* Optional flared cartoon eyelashes at the outer upper corner */}
-      {showEyelashes && (
-        <group>
-          <mesh
-            position={[side * 0.185, 0.095, 0.048]}
-            rotation={[0, 0, side * -0.95]}
-          >
-            <capsuleGeometry args={[0.014, 0.08, 6, 10]} />
-            <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
-          </mesh>
-          <mesh
-            position={[side * 0.205, 0.038, 0.046]}
-            rotation={[0, 0, side * -1.28]}
-          >
-            <capsuleGeometry args={[0.012, 0.068, 6, 10]} />
-            <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
-          </mesh>
-          <mesh
-            position={[side * 0.148, 0.145, 0.048]}
-            rotation={[0, 0, side * -0.62]}
-          >
-            <capsuleGeometry args={[0.011, 0.056, 6, 10]} />
+      {/* Iris, pupil, lower glow & catchlights */}
+      <group scale={[irisGroupScale, irisGroupScale, 1]}>
+        {/* Enlarged deep limbal ring matching the iris hue */}
+        <mesh position={[0, -0.003, 0.036]} scale={[0.156, 0.16, 0.044]}>
+          <sphereGeometry args={[1, 30, 30]} />
+          <meshPhysicalMaterial
+            color={ringHex}
+            roughness={0.12}
+            metalness={0.04}
+            clearcoat={0.9}
+            clearcoatRoughness={0.05}
+          />
+        </mesh>
+
+        {/* Enlarged vibrant iris */}
+        <mesh position={[0, -0.003, 0.042]} scale={[0.143, 0.147, 0.048]}>
+          <sphereGeometry args={[1, 30, 30]} />
+          <meshPhysicalMaterial
+            color={irisColor}
+            roughness={0.1}
+            metalness={0.04}
+            clearcoat={1.0}
+            clearcoatRoughness={0.04}
+          />
+        </mesh>
+
+        {/* Soft harmonious lower inner glow inside the iris */}
+        <mesh position={[0, -0.066, 0.056]} scale={[0.098, 0.052, 0.038]}>
+          <sphereGeometry args={[1, 20, 16]} />
+          <meshBasicMaterial
+            color={glowHex}
+            transparent
+            opacity={0.76}
+            toneMapped={false}
+          />
+        </mesh>
+
+        {/* Larger glossy dark pupil centered in the iris */}
+        <mesh position={[0, -0.001, 0.062]} scale={[0.098, 0.101, 0.04]}>
+          <sphereGeometry args={[1, 28, 28]} />
+          <meshPhysicalMaterial
+            color={PUPIL_COLOR}
+            roughness={0.03}
+            metalness={0.08}
+            clearcoat={1.0}
+            clearcoatRoughness={0.02}
+          />
+        </mesh>
+
+        {/* Primary white specular catchlight (upper-left twinkle) */}
+        <mesh position={[-0.056, 0.066, 0.098]} scale={[1, 1.02, 0.4]}>
+          <sphereGeometry args={[0.044, 18, 18]} />
+          <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        </mesh>
+
+        {/* Secondary white iris twinkle (lower-right) */}
+        <mesh position={[0.058, -0.06, 0.096]} scale={[1, 1, 0.4]}>
+          <sphereGeometry args={[0.024, 14, 14]} />
+          <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        </mesh>
+
+        {/* Tiny sparkle glint near upper-right edge of iris */}
+        <mesh position={[0.072, 0.042, 0.094]} scale={[1, 1, 0.4]}>
+          <sphereGeometry args={[0.013, 12, 12]} />
+          <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        </mesh>
+      </group>
+
+      {/* Dynamic hinged UPPER eyelid shell (clears catchlights at z <= 0.116) */}
+      <group scale={[0.206, 0.21, 0.128]}>
+        <group rotation={[upperRx, 0, 0]}>
+          {upperActive && (
+            <mesh castShadow={false}>
+              <sphereGeometry args={[1, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2]} />
+              <meshPhysicalMaterial
+                color={lidHex}
+                roughness={0.44}
+                metalness={0.02}
+                clearcoat={0.14}
+                clearcoatRoughness={0.42}
+              />
+            </mesh>
+          )}
+          {/* Upper ink lash rim riding right along the eyelid's front edge */}
+          <mesh rotation={[Math.PI / 2, 0, Math.PI * 0.06]}>
+            <torusGeometry
+              args={[1.0, showEyelashes ? 0.092 : 0.068, 10, 28, Math.PI * 0.88]}
+            />
             <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
           </mesh>
         </group>
+      </group>
+
+      {/* Optional flared cartoon eyelashes attached smoothly to upper eyelid angle */}
+      {showEyelashes && (
+        <group rotation={[upperRx * 0.82, 0, 0]}>
+          <group position={[0, Math.sin(-upperRx * 0.18) * 0.02, 0.05]}>
+            <mesh
+              position={[side * 0.185, 0.095, 0]}
+              rotation={[0, 0, side * -0.95]}
+            >
+              <capsuleGeometry args={[0.014, 0.08, 6, 10]} />
+              <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
+            </mesh>
+            <mesh
+              position={[side * 0.205, 0.038, -0.002]}
+              rotation={[0, 0, side * -1.28]}
+            >
+              <capsuleGeometry args={[0.012, 0.068, 6, 10]} />
+              <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
+            </mesh>
+            <mesh
+              position={[side * 0.148, 0.145, 0]}
+              rotation={[0, 0, side * -0.62]}
+            >
+              <capsuleGeometry args={[0.011, 0.056, 6, 10]} />
+              <meshStandardMaterial color={INK_COLOR} roughness={0.42} />
+            </mesh>
+          </group>
+        </group>
       )}
 
-      {/* Enlarged deep limbal ring matching the iris hue */}
-      <mesh position={[0, -0.003, 0.036]} scale={[0.156, 0.16, 0.044]}>
-        <sphereGeometry args={[1, 30, 30]} />
-        <meshPhysicalMaterial
-          color={ringHex}
-          roughness={0.12}
-          metalness={0.04}
-          clearcoat={0.9}
-          clearcoatRoughness={0.05}
-        />
-      </mesh>
+      {/* Dynamic hinged LOWER eyelid shell for expressive squinting */}
+      {lowerActive && (
+        <group scale={[0.206, 0.21, 0.125]}>
+          <group rotation={[lowerRx, 0, 0]}>
+            <mesh castShadow={false}>
+              <sphereGeometry
+                args={[1, 32, 18, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]}
+              />
+              <meshPhysicalMaterial
+                color={lidHex}
+                roughness={0.44}
+                metalness={0.02}
+                clearcoat={0.14}
+                clearcoatRoughness={0.42}
+              />
+            </mesh>
+            {/* Subtle rosy/shadowed lower eyelid edge rim so squints read crisply */}
+            <mesh rotation={[Math.PI / 2, 0, Math.PI * 0.12]}>
+              <torusGeometry args={[1.0, 0.042, 8, 24, Math.PI * 0.76]} />
+              <meshStandardMaterial color={puffHex} roughness={0.55} />
+            </mesh>
+          </group>
+        </group>
+      )}
 
-      {/* Enlarged vibrant iris */}
-      <mesh position={[0, -0.003, 0.042]} scale={[0.143, 0.147, 0.048]}>
-        <sphereGeometry args={[1, 30, 30]} />
-        <meshPhysicalMaterial
-          color={irisColor}
-          roughness={0.1}
-          metalness={0.04}
-          clearcoat={1.0}
-          clearcoatRoughness={0.04}
-        />
-      </mesh>
-
-      {/* Soft harmonious lower inner glow inside the iris */}
-      <mesh position={[0, -0.066, 0.056]} scale={[0.098, 0.052, 0.038]}>
-        <sphereGeometry args={[1, 20, 16]} />
-        <meshBasicMaterial
-          color={glowHex}
-          transparent
-          opacity={0.76}
-          toneMapped={false}
-        />
-      </mesh>
-
-      {/* Larger glossy dark pupil centered in the iris */}
-      <mesh position={[0, -0.001, 0.062]} scale={[0.098, 0.101, 0.04]}>
-        <sphereGeometry args={[1, 28, 28]} />
-        <meshPhysicalMaterial
-          color={PUPIL_COLOR}
-          roughness={0.03}
-          metalness={0.08}
-          clearcoat={1.0}
-          clearcoatRoughness={0.02}
-        />
-      </mesh>
-
-      {/* Primary white specular catchlight (upper-left twinkle) */}
-      <mesh position={[-0.056, 0.066, 0.098]} scale={[1, 1.02, 0.4]}>
-        <sphereGeometry args={[0.044, 18, 18]} />
-        <meshBasicMaterial color="#ffffff" toneMapped={false} />
-      </mesh>
-
-      {/* Secondary white iris twinkle (lower-right) */}
-      <mesh position={[0.058, -0.06, 0.096]} scale={[1, 1, 0.4]}>
-        <sphereGeometry args={[0.024, 14, 14]} />
-        <meshBasicMaterial color="#ffffff" toneMapped={false} />
-      </mesh>
-
-      {/* Tiny sparkle glint near upper-right edge of iris */}
-      <mesh position={[0.072, 0.042, 0.094]} scale={[1, 1, 0.4]}>
-        <sphereGeometry args={[0.013, 12, 12]} />
-        <meshBasicMaterial color="#ffffff" toneMapped={false} />
-      </mesh>
+      {/* Subtle puffy allergic under-eye bag / irritated crease tucked tightly beneath eye */}
+      {clampedBloodshot > 0.2 && (
+        <mesh position={[0, -0.02, 0.044]} rotation={[0, 0, -Math.PI * 0.8]}>
+          <torusGeometry args={[0.194, 0.01 * clampedBloodshot + 0.004, 8, 24, Math.PI * 0.6]} />
+          <meshStandardMaterial
+            color={puffHex}
+            roughness={0.62}
+            transparent
+            opacity={0.32 * clampedBloodshot}
+          />
+        </mesh>
+      )}
     </group>
   );
 };
@@ -340,9 +475,35 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = ({
   showHair = true,
   showEyelashes = false,
   blushColor = '#ff9aa2',
+  eyelidClose = 0,
+  squint = 0,
+  upperLid,
+  lowerLid,
+  autoBlink = false,
+  blinkSeed = 0,
+  bloodshot = false,
+  bloodshotSeed = 7,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  const blinkAmount = autoBlink ? computeAutoBlink(frame, fps, blinkSeed) : 0;
+  const clampedSquint = Math.max(0, Math.min(1, squint));
+  const clampedBlink = Math.max(0, Math.min(1, Math.max(eyelidClose, blinkAmount)));
+  const resolvedUpperLid =
+    upperLid !== undefined
+      ? Math.max(0, Math.min(1, upperLid))
+      : Math.max(clampedBlink, clampedSquint * 0.41);
+  const resolvedLowerLid =
+    lowerLid !== undefined
+      ? Math.max(0, Math.min(1, lowerLid))
+      : clampedSquint * 0.35;
+  const bloodshotAmount =
+    typeof bloodshot === 'boolean'
+      ? bloodshot
+        ? 1
+        : 0
+      : Math.max(0, Math.min(1, bloodshot));
 
   const t = (frame / fps) * bounceSpeed;
   const bouncePhase = Math.sin(t * Math.PI * 2);
@@ -618,13 +779,18 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = ({
               </HeadSurfaceAnchor>
             ))}
 
-            {/* Oversized circular cartoon blue eyes with larger irises, pupils & twinkle */}
+            {/* Oversized circular cartoon eyes with dynamic eyelids & optional bloodshot veins */}
             <HeadSurfaceAnchor yaw={-0.36} pitch={0.02} radius={HEAD_RADIUS - 0.016}>
               <GlossyBlueEye
                 eyeScale={eyeScale}
                 irisColor={eyeColor}
                 side={-1}
                 showEyelashes={showEyelashes}
+                skinColor={skinColor}
+                upperLid={resolvedUpperLid}
+                lowerLid={resolvedLowerLid}
+                bloodshot={bloodshotAmount}
+                bloodshotSeed={bloodshotSeed}
               />
             </HeadSurfaceAnchor>
             <HeadSurfaceAnchor yaw={0.36} pitch={0.02} radius={HEAD_RADIUS - 0.016}>
@@ -633,6 +799,11 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = ({
                 irisColor={eyeColor}
                 side={1}
                 showEyelashes={showEyelashes}
+                skinColor={skinColor}
+                upperLid={resolvedUpperLid}
+                lowerLid={resolvedLowerLid}
+                bloodshot={bloodshotAmount}
+                bloodshotSeed={bloodshotSeed}
               />
             </HeadSurfaceAnchor>
 

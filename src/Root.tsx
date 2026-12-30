@@ -5,7 +5,12 @@ import {
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
 } from './constants';
-import { HairLineupScene, HouseTourScene, IntroScene } from './scenes';
+import {
+  AllergyPreviewScene,
+  HairLineupScene,
+  HouseTourScene,
+  IntroScene,
+} from './scenes';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -25,6 +30,15 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="AllergyPreview"
+        component={AllergyPreviewScene}
+        durationInFrames={360}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{ seed: 42 }}
       />
       <Composition
         id="HairLineup"

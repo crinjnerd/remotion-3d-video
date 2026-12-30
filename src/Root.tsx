@@ -7,6 +7,7 @@ import {
 } from './constants';
 import {
   AllergyPreviewScene,
+  GrandmaPreviewScene,
   HairLineupScene,
   HouseTourScene,
   IntroScene,
@@ -27,6 +28,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TeacherPreview"
         component={TeacherPreviewScene}
+        durationInFrames={300}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="GrandmaPreview"
+        component={GrandmaPreviewScene}
         durationInFrames={300}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}

@@ -14,39 +14,32 @@ const OrderKiosk: React.FC<{
   screenTex: ReturnType<typeof createKioskScreenTexture>;
 }> = ({ position, rotationY = 0, screenTex }) => (
   <group position={position} rotation={[0, rotationY, 0]}>
-    {/* Heavy dark steel pedestal base */}
     <mesh position={[0, 0.04, 0]} castShadow receiveShadow>
       <boxGeometry args={[0.92, 0.08, 0.68]} />
       <meshStandardMaterial color="#252830" roughness={0.5} metalness={0.5} />
     </mesh>
-    {/* Sleek upright charcoal & red column */}
     <mesh position={[0, 1.04, 0]} castShadow receiveShadow>
       <boxGeometry args={[0.74, 1.98, 0.24]} />
       <meshStandardMaterial color="#24272f" roughness={0.4} metalness={0.3} />
     </mesh>
-    {/* Bright brand red side accent strips */}
     {[-0.38, 0.38].map((x) => (
       <mesh key={x} position={[x, 1.04, 0]}>
         <boxGeometry args={[0.04, 1.94, 0.26]} />
         <meshStandardMaterial color={BRAND_RED} roughness={0.35} />
       </mesh>
     ))}
-    {/* Illuminated top header cap */}
     <mesh position={[0, 2.08, 0]}>
       <boxGeometry args={[0.78, 0.14, 0.26]} />
       <meshStandardMaterial color={BRAND_GOLD} roughness={0.35} />
     </mesh>
-    {/* Glowing front touchscreen facing guests (+Z) */}
     <mesh position={[0, 1.24, 0.125]}>
       <planeGeometry args={[0.62, 1.02]} />
       <meshBasicMaterial map={screenTex} toneMapped={false} />
     </mesh>
-    {/* Payment card reader / receipt slot shelf */}
     <mesh position={[0, 0.6, 0.18]} castShadow>
       <boxGeometry args={[0.56, 0.14, 0.16]} />
       <meshStandardMaterial color="#181b20" roughness={0.45} />
     </mesh>
-    {/* Back touchscreen (double-sided kiosk convenience) */}
     <mesh position={[0, 1.24, -0.125]} rotation={[0, Math.PI, 0]}>
       <planeGeometry args={[0.62, 1.02]} />
       <meshBasicMaterial map={screenTex} toneMapped={false} />
@@ -61,7 +54,6 @@ const RoundTableSet: React.FC<{ position: [number, number, number] }> = ({
   position,
 }) => (
   <group position={position}>
-    {/* Pedestal chrome base */}
     <mesh position={[0, 0.03, 0]} receiveShadow>
       <cylinderGeometry args={[0.42, 0.46, 0.06, 20]} />
       <meshStandardMaterial color="#40454e" roughness={0.4} metalness={0.7} />
@@ -70,15 +62,16 @@ const RoundTableSet: React.FC<{ position: [number, number, number] }> = ({
       <cylinderGeometry args={[0.07, 0.07, 0.9, 14]} />
       <meshStandardMaterial color="#c4ccd4" roughness={0.28} metalness={0.8} />
     </mesh>
-    {/* Round warm wood-laminate tabletop */}
     <mesh position={[0, 0.94, 0]} castShadow receiveShadow>
       <cylinderGeometry args={[0.68, 0.68, 0.07, 28]} />
       <meshStandardMaterial color={WOOD_LAM} roughness={0.55} />
     </mesh>
-    {/* 2 chairs facing each other along X */}
     {([-1, 1] as const).map((side) => (
-      <group key={side} position={[side * 0.98, 0, 0]} rotation={[0, side > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}>
-        {/* 4 tubular chair legs */}
+      <group
+        key={side}
+        position={[side * 0.98, 0, 0]}
+        rotation={[0, side > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}
+      >
         {[
           [-0.2, -0.2],
           [0.2, -0.2],
@@ -90,7 +83,6 @@ const RoundTableSet: React.FC<{ position: [number, number, number] }> = ({
             <meshStandardMaterial color="#363b44" roughness={0.45} metalness={0.65} />
           </mesh>
         ))}
-        {/* Molded red plastic seat & backrest */}
         <mesh position={[0, 0.58, 0]} castShadow receiveShadow>
           <boxGeometry args={[0.52, 0.07, 0.48]} />
           <meshStandardMaterial color={BRAND_RED} roughness={0.42} />
@@ -111,12 +103,10 @@ const SixSeatBooth: React.FC<{ position: [number, number, number] }> = ({
   position,
 }) => (
   <group position={position}>
-    {/* Wide laminate tabletop (length 2.85 seats 3 per side comfortably) */}
     <mesh position={[0, 0.94, 0]} castShadow receiveShadow>
       <boxGeometry args={[2.85, 0.08, 1.18]} />
       <meshStandardMaterial color={WOOD_LAM} roughness={0.52} />
     </mesh>
-    {/* Twin brushed steel table pedestals */}
     {[-0.85, 0.85].map((px) => (
       <group key={px} position={[px, 0, 0]}>
         <mesh position={[0, 0.46, 0]} castShadow>
@@ -130,20 +120,16 @@ const SixSeatBooth: React.FC<{ position: [number, number, number] }> = ({
       </group>
     ))}
 
-    {/* Facing 3-seat red vinyl tufted benches (Z: -1.06 and +1.06) */}
     {([-1, 1] as const).map((side) => (
       <group key={side} position={[0, 0, side * 1.06]}>
-        {/* Dark solid plinth base */}
         <mesh position={[0, 0.24, 0]} castShadow receiveShadow>
           <boxGeometry args={[2.9, 0.48, 0.72]} />
           <meshStandardMaterial color="#2a282c" roughness={0.72} />
         </mesh>
-        {/* Cushioned red vinyl seat bench */}
         <mesh position={[0, 0.56, -side * 0.04]} castShadow receiveShadow>
           <boxGeometry args={[2.92, 0.18, 0.78]} />
           <meshPhysicalMaterial color={BRAND_RED} roughness={0.44} clearcoat={0.22} />
         </mesh>
-        {/* High red vinyl backrest with subtle gold trim bar */}
         <mesh position={[0, 1.06, side * 0.28]} castShadow receiveShadow>
           <boxGeometry args={[2.92, 0.92, 0.22]} />
           <meshPhysicalMaterial color={BRAND_RED} roughness={0.44} clearcoat={0.22} />
@@ -158,12 +144,12 @@ const SixSeatBooth: React.FC<{ position: [number, number, number] }> = ({
 );
 
 /**
- * Dining Area spanning X: [-9.0, 9.0], Z: [0.0, 8.6].
- * Includes 2 self-order kiosks in the front before the counter, 3 round tables
- * with 2 chairs each, 2 six-seat red vinyl booths, and a soda/trash station.
+ * Doubled Dining Area spanning X: [-9.0, 9.0], Z: [0.0, 17.2] (309.6 sq units = 2x original!).
+ * Features 3 self-order kiosks in front before the counter, 6 round tables with 2 chairs each,
+ * 4 large 6-seat red vinyl booths, a soda fountain bar, and a trash/tray return station.
  */
 export const DiningArea: React.FC = () => {
-  const floorTex = useMemo(() => createDiningTileTexture(6, 4), []);
+  const floorTex = useMemo(() => createDiningTileTexture(6, 8), []);
   const kioskTex = useMemo(() => createKioskScreenTexture(), []);
 
   useEffect(() => {
@@ -175,48 +161,68 @@ export const DiningArea: React.FC = () => {
 
   return (
     <group>
-      {/* Warm cream checkerboard tile floor (Z: 0.0 to 8.6) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 4.3]} receiveShadow>
-        <planeGeometry args={[18.0, 8.6]} />
+      {/* Warm cream checkerboard tile floor doubled in depth (Z: 0.0 to 17.2) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 8.6]} receiveShadow>
+        <planeGeometry args={[18.0, 17.2]} />
         <meshStandardMaterial map={floorTex} roughness={0.58} />
       </mesh>
 
-      {/* --- 2 SELF-ORDER KIOSKS IN FRONT BEFORE THE COUNTER --- */}
-      <OrderKiosk position={[-1.4, 0, 4.55]} rotationY={0.1} screenTex={kioskTex} />
-      <OrderKiosk position={[0.45, 0, 4.55]} rotationY={-0.1} screenTex={kioskTex} />
+      {/* --- 3 SELF-ORDER KIOSKS IN FRONT BEFORE THE COUNTER --- */}
+      <OrderKiosk position={[-1.4, 0, 6.2]} rotationY={0.08} screenTex={kioskTex} />
+      <OrderKiosk position={[0.45, 0, 6.2]} rotationY={-0.08} screenTex={kioskTex} />
+      <OrderKiosk position={[-0.45, 0, 11.4]} rotationY={0} screenTex={kioskTex} />
 
-      {/* --- 3 ROUND TABLES WITH 2 CHAIRS EACH (left side) --- */}
-      <RoundTableSet position={[-6.0, 0, 2.55]} />
-      <RoundTableSet position={[-6.0, 0, 5.15]} />
-      <RoundTableSet position={[-3.95, 0, 6.85]} />
+      {/* --- 6 ROUND TABLES WITH 2 CHAIRS EACH (left & center-left dining zone) --- */}
+      <RoundTableSet position={[-6.0, 0, 2.75]} />
+      <RoundTableSet position={[-6.0, 0, 5.75]} />
+      <RoundTableSet position={[-6.0, 0, 8.75]} />
+      <RoundTableSet position={[-6.0, 0, 11.75]} />
+      <RoundTableSet position={[-3.35, 0, 13.8]} />
+      <RoundTableSet position={[-6.0, 0, 14.75]} />
 
-      {/* --- 2 LARGE 6-SEAT BOOTHS (right side) --- */}
-      <SixSeatBooth position={[5.65, 0, 2.6]} />
-      <SixSeatBooth position={[5.65, 0, 6.25]} />
+      {/* --- 4 LARGE 6-SEAT BOOTHS (right wall dining wing) --- */}
+      <SixSeatBooth position={[5.65, 0, 2.7]} />
+      <SixSeatBooth position={[5.65, 0, 6.35]} />
+      <SixSeatBooth position={[5.65, 0, 10.0]} />
+      <SixSeatBooth position={[5.65, 0, 13.65]} />
 
       {/* Self-serve soda fountain drink bar tucked along far-left wall */}
-      <group position={[-8.25, 0, 3.8]} rotation={[0, Math.PI / 2, 0]}>
+      <group position={[-8.25, 0, 7.2]} rotation={[0, Math.PI / 2, 0]}>
         <mesh position={[0, 0.52, 0]} castShadow receiveShadow>
-          <boxGeometry args={[2.8, 1.04, 0.95]} />
+          <boxGeometry args={[3.4, 1.04, 0.95]} />
           <meshStandardMaterial color={BRAND_RED} roughness={0.48} />
         </mesh>
         <mesh position={[0, 1.06, 0]} castShadow>
-          <boxGeometry args={[2.88, 0.08, 1.02]} />
+          <boxGeometry args={[3.48, 0.08, 1.02]} />
           <meshStandardMaterial color="#cfd5dc" roughness={0.32} metalness={0.5} />
         </mesh>
-        {/* Soda dispenser tower */}
-        <mesh position={[-0.45, 1.48, -0.15]} castShadow>
-          <boxGeometry args={[1.1, 0.78, 0.54]} />
+        <mesh position={[-0.5, 1.48, -0.15]} castShadow>
+          <boxGeometry args={[1.2, 0.78, 0.54]} />
           <meshStandardMaterial color="#252930" roughness={0.38} metalness={0.4} />
         </mesh>
-        <mesh position={[-0.45, 1.72, 0.13]}>
-          <boxGeometry args={[0.98, 0.18, 0.03]} />
+        <mesh position={[-0.5, 1.72, 0.13]}>
+          <boxGeometry args={[1.08, 0.18, 0.03]} />
           <meshBasicMaterial color="#e02424" toneMapped={false} />
         </mesh>
-        {/* Stack of cups & napkin box */}
-        <mesh position={[0.75, 1.24, -0.1]}>
+        <mesh position={[0.9, 1.24, -0.1]}>
           <cylinderGeometry args={[0.1, 0.08, 0.34, 14]} />
           <meshStandardMaterial color="#f5f5f5" roughness={0.4} />
+        </mesh>
+      </group>
+
+      {/* Trash & tray return station near the front entrance */}
+      <group position={[2.25, 0, 15.6]}>
+        <mesh position={[0, 0.56, 0]} castShadow receiveShadow>
+          <boxGeometry args={[1.1, 1.12, 0.85]} />
+          <meshStandardMaterial color="#3b3532" roughness={0.62} />
+        </mesh>
+        <mesh position={[0, 0.96, 0.44]}>
+          <boxGeometry args={[0.72, 0.24, 0.04]} />
+          <meshStandardMaterial color="#181a1f" roughness={0.8} />
+        </mesh>
+        <mesh position={[0, 1.15, 0]}>
+          <boxGeometry args={[1.14, 0.06, 0.88]} />
+          <meshStandardMaterial color={BRAND_RED} roughness={0.48} />
         </mesh>
       </group>
     </group>

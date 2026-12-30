@@ -1,5 +1,6 @@
 export { AllergyPreviewScene } from './AllergyPreviewScene';
 export type { AllergyPreviewSceneProps } from './AllergyPreviewScene';
+export { BurgerRestaurantExteriorScene } from './BurgerRestaurantExteriorScene';
 export { BurgerRestaurantScene } from './BurgerRestaurantScene';
 export { GrandmaPreviewScene } from './GrandmaPreviewScene';
 export { HairLineupScene } from './HairLineupScene';

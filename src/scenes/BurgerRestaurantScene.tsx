@@ -28,22 +28,22 @@ interface CameraKeyframe {
 }
 
 const KEYFRAMES: CameraKeyframe[] = [
-  // 1. Full dollhouse overview of dining room, kiosks, counter, kitchen, walk-ins & all 4 staff
-  { frame: 0, pos: [0, 28.5, 30.5], target: [0, 0.4, 0.2], label: 'Burger Restaurant' },
-  { frame: 85, pos: [0, 28.5, 30.5], target: [0, 0.4, 0.2], label: 'Burger Restaurant' },
-  // 2. Front dining room showing self-order kiosks, round 2-chair tables & 6-seat booths
-  { frame: 165, pos: [-2.8, 7.6, 13.8], target: [-0.2, 1.0, 3.6], label: 'Dining & Kiosks' },
-  { frame: 280, pos: [2.8, 7.2, 13.2], target: [2.2, 1.0, 3.6], label: '6-Seat Booths & Tables' },
-  // 3. Order counter with Manager & Cashier wearing red visors + glowing menu boards
-  { frame: 380, pos: [0.2, 4.6, 6.2], target: [0.2, 2.2, -1.2], label: 'Order Counter & Staff' },
-  { frame: 495, pos: [0.8, 4.2, 5.8], target: [0.4, 2.35, -1.4], label: 'Manager & Cashier' },
-  // 4. Back-of-house kitchen: Grill, Deep Fryer, Fries, Ingredients Line & Walk-In Cooler/Freezer
-  { frame: 600, pos: [0.5, 5.8, -1.1], target: [0.4, 1.15, -5.8], label: 'Kitchen & Prep Line' },
-  { frame: 715, pos: [5.4, 5.2, -1.2], target: [1.8, 1.1, -6.2], label: 'Grill & Deep Fryer' },
-  { frame: 805, pos: [-2.2, 4.6, -1.0], target: [-6.1, 1.55, -6.0], label: 'Walk-In Cooler & Freezer' },
-  // 5. Return to full restaurant overview
-  { frame: 880, pos: [0, 28.5, 30.5], target: [0, 0.4, 0.2], label: 'Burger Restaurant' },
-  { frame: 900, pos: [0, 28.5, 30.5], target: [0, 0.4, 0.2], label: 'Burger Restaurant' },
+  // 1. Full dollhouse overview showing doubled dining room, partition wall & kitchen
+  { frame: 0, pos: [0, 38.5, 42.5], target: [0, 0.4, 3.6], label: 'Burger Restaurant' },
+  { frame: 85, pos: [0, 38.5, 42.5], target: [0, 0.4, 3.6], label: 'Burger Restaurant' },
+  // 2. Doubled dining room showing kiosks, 6 round tables & 4 six-seat booths
+  { frame: 165, pos: [-2.4, 11.2, 23.0], target: [0.0, 1.0, 7.2], label: 'Expanded Dining & Kiosks' },
+  { frame: 280, pos: [3.2, 10.2, 21.5], target: [1.8, 1.0, 7.2], label: '4 Booths & 6 Tables' },
+  // 3. Order counter & dividing wall with Manager & Cashier in red visors
+  { frame: 380, pos: [0.2, 4.6, 6.2], target: [0.2, 2.2, -1.5], label: 'Counter & Dividing Wall' },
+  { frame: 495, pos: [0.8, 4.2, 5.8], target: [0.4, 2.35, -1.6], label: 'Manager & Cashier' },
+  // 4. Back-of-house kitchen behind partition wall (shifted -2.0 on Z)
+  { frame: 600, pos: [0.5, 6.2, -3.1], target: [0.4, 1.15, -7.8], label: 'Kitchen & Prep Line' },
+  { frame: 715, pos: [5.4, 5.4, -3.2], target: [1.8, 1.1, -8.2], label: 'Grill & Deep Fryer' },
+  { frame: 805, pos: [-2.2, 4.8, -3.0], target: [-6.1, 1.55, -8.0], label: 'Walk-In Cooler & Freezer' },
+  // 5. Return to full overview
+  { frame: 880, pos: [0, 38.5, 42.5], target: [0, 0.4, 3.6], label: 'Burger Restaurant' },
+  { frame: 900, pos: [0, 38.5, 42.5], target: [0, 0.4, 3.6], label: 'Burger Restaurant' },
 ];
 
 function lerpVec3(a: Vec3, b: Vec3, t: number): Vec3 {
@@ -107,8 +107,8 @@ export const BurgerRestaurantScene: React.FC = () => {
 
         {/* --- 4 EMPLOYEES — ALL WEARING RED VISORS --- */}
 
-        {/* 1. Store Manager behind the counter (distinct black manager blazer + gold accents + red visor) */}
-        <group position={[1.15, 0, -1.72]} rotation={[0, -0.1, 0]} scale={0.62}>
+        {/* 1. Store Manager behind the counter in front of dividing wall + red visor */}
+        <group position={[1.15, 0, -1.52]} rotation={[0, -0.1, 0]} scale={0.62}>
           <TeacherCharacter
             blazerColor="#1e222a"
             blouseColor="#f8fafc"
@@ -126,7 +126,7 @@ export const BurgerRestaurantScene: React.FC = () => {
         </group>
 
         {/* 2. Front Counter Cashier wearing red fast-food crew shirt + red visor */}
-        <group position={[-0.38, 0, -1.76]} rotation={[0, 0.08, 0]} scale={0.78}>
+        <group position={[-0.38, 0, -1.54]} rotation={[0, 0.08, 0]} scale={0.78}>
           <GirlCharacter
             hoodieColor="#d62027"
             pantsColor="#262930"
@@ -145,7 +145,7 @@ export const BurgerRestaurantScene: React.FC = () => {
         </group>
 
         {/* 3. Grill Cook tending sizzling burger patties on the flat-top grill + red visor */}
-        <group position={[-0.45, 0, -5.28]} rotation={[0, Math.PI - 0.15, 0]} scale={0.78}>
+        <group position={[-0.45, 0, -7.28]} rotation={[0, Math.PI - 0.15, 0]} scale={0.78}>
           <ChibiCharacter
             hoodieColor="#252830"
             accentColor="#d62027"
@@ -164,7 +164,7 @@ export const BurgerRestaurantScene: React.FC = () => {
         </group>
 
         {/* 4. Prep & Deep Fryer Line Employee assembling burgers & fries + red visor */}
-        <group position={[2.7, 0, -4.95]} rotation={[0, -0.35, 0]} scale={0.78}>
+        <group position={[2.7, 0, -6.95]} rotation={[0, -0.35, 0]} scale={0.78}>
           <GirlCharacter
             hoodieColor="#d62027"
             pantsColor="#262930"

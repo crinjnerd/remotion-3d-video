@@ -1,0 +1,5 @@
+export const VIDEO_WIDTH = 1080;
+export const VIDEO_HEIGHT = 1920;
+export const VIDEO_FPS = 60;
+export const VIDEO_DURATION_IN_SECONDS = 5;
+export const VIDEO_DURATION_IN_FRAMES = VIDEO_FPS * VIDEO_DURATION_IN_SECONDS;

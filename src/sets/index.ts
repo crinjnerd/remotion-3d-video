@@ -1,0 +1,14 @@
+export { ClassroomSet } from './ClassroomSet';
+export type { ClassroomSetProps } from './ClassroomSet';
+export { StudioSet } from './StudioSet';
+export type { StudioSetProps } from './StudioSet';
+export { Chalkboard } from './classroom/Chalkboard';
+export type { ChalkboardProps } from './classroom/Chalkboard';
+export { DepthOfField } from './classroom/DepthOfField';
+export type { DepthOfFieldProps } from './classroom/DepthOfField';
+export { DeskProp, DESK_HEIGHT, Eraser, Pencil } from './classroom/DeskProp';
+export type { DeskPropProps, EraserProps, PencilProps } from './classroom/DeskProp';
+export { DigitalWallClock } from './classroom/DigitalWallClock';
+export type { DigitalWallClockProps } from './classroom/DigitalWallClock';
+export { OverheadStripLights } from './classroom/OverheadStripLights';
+export type { OverheadStripLightsProps } from './classroom/OverheadStripLights';

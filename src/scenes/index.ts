@@ -7,3 +7,4 @@ export { HouseTourScene } from './HouseTourScene';
 export { IntroScene } from './IntroScene';
 export { LivingRoomPetsScene } from './LivingRoomPetsScene';
 export { TeacherPreviewScene } from './TeacherPreviewScene';
+export { VehiclesPreviewScene } from './VehiclesPreviewScene';

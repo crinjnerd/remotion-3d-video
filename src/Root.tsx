@@ -18,6 +18,7 @@ import {
   SupermarketExteriorScene,
   SupermarketScene,
   TeacherPreviewScene,
+  VapePreviewScene,
   VehiclesPreviewScene,
 } from './scenes';
 
@@ -31,6 +32,19 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="VapePreview"
+        component={VapePreviewScene}
+        durationInFrames={360}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          batteryPercent: 86,
+          bodyColor: '#2c3647',
+          accentColor: '#38bdf8',
+        }}
       />
       <Composition
         id="SupermarketExterior"

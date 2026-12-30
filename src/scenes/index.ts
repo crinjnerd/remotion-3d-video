@@ -11,4 +11,6 @@ export { LivingRoomPetsScene } from './LivingRoomPetsScene';
 export { SupermarketExteriorScene } from './SupermarketExteriorScene';
 export { SupermarketScene } from './SupermarketScene';
 export { TeacherPreviewScene } from './TeacherPreviewScene';
+export { VapePreviewScene } from './VapePreviewScene';
+export type { VapePreviewSceneProps } from './VapePreviewScene';
 export { VehiclesPreviewScene } from './VehiclesPreviewScene';

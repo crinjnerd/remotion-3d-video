@@ -40,16 +40,16 @@ function createWhiteboardTexture(): CanvasTexture {
     // Title
     ctx.fillStyle = '#1d4ed8';
     ctx.font = 'bold 58px system-ui, sans-serif';
-    ctx.fillText('SPRING ALLERGY UNIT', 72, 108);
+    ctx.fillText('ALGEBRA REVIEW', 72, 108);
 
     // Underline
     ctx.fillStyle = '#ef4444';
-    ctx.fillRect(72, 126, 620, 8);
+    ctx.fillRect(72, 126, 540, 8);
 
     // Bullet points
     ctx.fillStyle = '#1e293b';
     ctx.font = 'bold 38px system-ui, sans-serif';
-    ctx.fillText('•  Pollen count today: HIGH', 84, 212);
+    ctx.fillText('•  Linear equations: solve for x', 84, 212);
     ctx.fillText('•  2x + 4 = 12   →   x = 4', 84, 290);
     ctx.fillText('•  Chapter 5 Quiz: Friday', 84, 368);
 
@@ -131,7 +131,7 @@ interface Shot {
 }
 
 function getCameraShot(frame: number): Shot {
-  // Shot 1 (0..150): High wide center-aisle classroom view showing back-row boy, classmates & Teacher at whiteboard
+  // Shot 1 (0..150): Extra-wide center-aisle classroom view showing back-row boy, all classmates, full whiteboard & Teacher
   if (frame < 150) {
     const t = interpolate(frame, [0, 150], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
@@ -140,15 +140,15 @@ function getCameraShot(frame: number): Shot {
     });
     return {
       pos: [
-        interpolate(t, [0, 1], [-0.2, 0.1]),
-        interpolate(t, [0, 1], [4.15, 3.7]),
-        interpolate(t, [0, 1], [5.25, 4.45]),
+        interpolate(t, [0, 1], [-0.25, 0.15]),
+        interpolate(t, [0, 1], [4.6, 4.1]),
+        interpolate(t, [0, 1], [6.8, 5.7]),
       ],
-      target: [0.0, 1.72, -3.8],
+      target: [0.0, 1.85, -4.0],
     };
   }
 
-  // Shot 2 (150..320): Medium close-up facing hero boy showing BOTH hazel allergy eyes, messy hair, light brown skin & desk pouch
+  // Shot 2 (150..320): Wider medium close-up showing hero boy's full face, hazel allergy eyes, messy hair, hoodie & desk pouch
   if (frame < 320) {
     const t = interpolate(frame, [150, 320], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
@@ -157,15 +157,15 @@ function getCameraShot(frame: number): Shot {
     });
     return {
       pos: [
-        interpolate(t, [0, 1], [-0.88, -1.08]),
-        interpolate(t, [0, 1], [2.12, 2.02]),
-        interpolate(t, [0, 1], [-1.05, -0.78]),
+        interpolate(t, [0, 1], [-0.85, -1.08]),
+        interpolate(t, [0, 1], [2.32, 2.15]),
+        interpolate(t, [0, 1], [-1.75, -1.35]),
       ],
-      target: [-1.46, 1.78, 1.6],
+      target: [-1.45, 1.72, 1.6],
     };
   }
 
-  // Shot 3 (320..480): Overhead close-up framing the full open pencil pouch with glowing vape tucked inside
+  // Shot 3 (320..480): Wider overhead shot framing the full open pencil pouch with glowing vape on the desk
   const t = interpolate(frame, [320, 479], [0, 1], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
@@ -173,9 +173,9 @@ function getCameraShot(frame: number): Shot {
   });
   return {
     pos: [
-      interpolate(t, [0, 1], [-0.9, -1.08]),
-      interpolate(t, [0, 1], [1.96, 1.78]),
-      interpolate(t, [0, 1], [0.22, 0.48]),
+      interpolate(t, [0, 1], [-0.78, -0.98]),
+      interpolate(t, [0, 1], [2.25, 1.98]),
+      interpolate(t, [0, 1], [-0.15, 0.18]),
     ],
     target: [-1.24, DESK_HEIGHT + 0.1, 1.18],
   };
@@ -209,7 +209,7 @@ export const ClassroomAllergyScene: React.FC = () => {
         width={width}
         height={height}
         shadows
-        camera={{ fov: 44, position: shot.pos, near: 0.15, far: 60 }}
+        camera={{ fov: 54, position: shot.pos, near: 0.15, far: 60 }}
       >
         <DynamicCamera shot={shot} />
         <ClassroomSet enableDof={false} clockTime="10:15" />

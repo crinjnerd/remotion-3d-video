@@ -18,3 +18,5 @@ export type {
 export { computeAutoBlink, createBloodshotScleraTexture } from './eyeTextures';
 export { PlaceholderCharacter } from './PlaceholderCharacter';
 export type { PlaceholderCharacterProps } from './PlaceholderCharacter';
+export { TeacherCharacter } from './TeacherCharacter';
+export type { TeacherCharacterProps } from './TeacherCharacter';

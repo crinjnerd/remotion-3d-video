@@ -10,6 +10,7 @@ import {
   HairLineupScene,
   HouseTourScene,
   IntroScene,
+  TeacherPreviewScene,
 } from './scenes';
 
 export const RemotionRoot: React.FC = () => {
@@ -19,6 +20,14 @@ export const RemotionRoot: React.FC = () => {
         id="MainVideo"
         component={IntroScene}
         durationInFrames={VIDEO_DURATION_IN_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="TeacherPreview"
+        component={TeacherPreviewScene}
+        durationInFrames={300}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}

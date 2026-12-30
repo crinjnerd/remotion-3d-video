@@ -109,7 +109,7 @@ interface SurfaceAnchorProps {
  * Places children flush and perpendicular to the front hemisphere of the head
  * using nested Y (yaw) -> X (pitch) rotations around the head center.
  */
-const HeadSurfaceAnchor: React.FC<SurfaceAnchorProps> = ({
+export const HeadSurfaceAnchor: React.FC<SurfaceAnchorProps> = ({
   yaw,
   pitch,
   radius,
@@ -140,7 +140,7 @@ interface EyeProps {
  * catchlights, optional flared eyelashes, dynamic hinged upper & lower eyelids
  * (blink + squint), and optional bloodshot/allergic sclera veins with puffy rosy lids.
  */
-const GlossyBlueEye: React.FC<EyeProps> = ({
+export const GlossyBlueEye: React.FC<EyeProps> = ({
   eyeScale,
   irisColor,
   side,
@@ -390,7 +390,7 @@ interface MouthProps {
   shape: MouthShape;
 }
 
-const Mouth: React.FC<MouthProps> = ({ shape }) => {
+export const Mouth: React.FC<MouthProps> = ({ shape }) => {
   if (shape === 'open-oval') {
     return (
       <group position={[0, -0.015, 0.014]}>

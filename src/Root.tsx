@@ -14,6 +14,7 @@ import {
   HouseExteriorPreviewScene,
   HouseTourScene,
   IntroScene,
+  JointPreviewScene,
   LivingRoomPetsScene,
   SupermarketExteriorScene,
   SupermarketScene,
@@ -32,6 +33,19 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="JointPreview"
+        component={JointPreviewScene}
+        durationInFrames={360}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          isLit: true,
+          burnProgress: 0,
+          showTipLabel: true,
+        }}
       />
       <Composition
         id="VapePreview"

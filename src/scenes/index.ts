@@ -7,6 +7,8 @@ export { HairLineupScene } from './HairLineupScene';
 export { HouseExteriorPreviewScene } from './HouseExteriorPreviewScene';
 export { HouseTourScene } from './HouseTourScene';
 export { IntroScene } from './IntroScene';
+export { JointPreviewScene } from './JointPreviewScene';
+export type { JointPreviewSceneProps } from './JointPreviewScene';
 export { LivingRoomPetsScene } from './LivingRoomPetsScene';
 export { SupermarketExteriorScene } from './SupermarketExteriorScene';
 export { SupermarketScene } from './SupermarketScene';

@@ -461,3 +461,132 @@ export function createHallRunnerTexture(): CanvasTexture {
   texture.needsUpdate = true;
   return texture;
 }
+
+/**
+ * Generates horizontal lap vinyl siding for the suburban manufactured home exterior.
+ */
+export function createVinylSidingTexture(
+  baseHex = '#dce4ec',
+  shadowHex = '#b8c4d0',
+  repeatX = 4,
+  repeatY = 2
+): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.fillStyle = baseHex;
+    ctx.fillRect(0, 0, 512, 512);
+
+    const courses = 10;
+    const h = 512 / courses;
+    for (let i = 0; i < courses; i++) {
+      const y = i * h;
+      const grad = ctx.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, 'rgba(255,255,255,0.22)');
+      grad.addColorStop(0.76, 'rgba(255,255,255,0)');
+      grad.addColorStop(1, 'rgba(40,56,74,0.16)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, y, 512, h);
+
+      ctx.fillStyle = shadowHex;
+      ctx.fillRect(0, y + h - 4, 512, 4);
+    }
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.repeat.set(repeatX, repeatY);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates staggered charcoal asphalt roof shingles.
+ */
+export function createRoofShingleTexture(
+  repeatX = 6,
+  repeatY = 4
+): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.fillStyle = '#3d424b';
+    ctx.fillRect(0, 0, 512, 512);
+
+    const rows = 10;
+    const cols = 6;
+    const rh = 512 / rows;
+    const cw = 512 / cols;
+    const shades = ['#484e58', '#3f454f', '#505662', '#3a4048'];
+
+    for (let r = 0; r < rows; r++) {
+      const offset = (r % 2) * (cw / 2);
+      for (let c = -1; c <= cols; c++) {
+        ctx.fillStyle = shades[(r * 3 + c + 6) % shades.length];
+        ctx.fillRect(c * cw + offset + 2, r * rh + 2, cw - 4, rh - 4);
+        ctx.fillStyle = 'rgba(18, 22, 28, 0.35)';
+        ctx.fillRect(c * cw + offset, r * rh + rh - 4, cw, 4);
+      }
+    }
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.repeat.set(repeatX, repeatY);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a bright, softly striped suburban grass lawn texture.
+ */
+export function createGrassLawnTexture(
+  repeatX = 8,
+  repeatY = 8
+): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    ctx.fillStyle = '#6da853';
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Subtle alternating lawn-mower stripes
+    const stripes = 4;
+    const sw = 512 / stripes;
+    for (let i = 0; i < stripes; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#74b059' : '#659f4b';
+      ctx.fillRect(i * sw, 0, sw, 512);
+    }
+
+    // Deterministic soft grass tufts
+    for (let i = 0; i < 420; i++) {
+      const hx = Math.abs(Math.sin(i * 12.9898) * 43758.5453);
+      const hy = Math.abs(Math.sin(i * 78.233 + 1.7) * 24634.6345);
+      const x = (hx - Math.floor(hx)) * 512;
+      const y = (hy - Math.floor(hy)) * 512;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(138, 198, 98, 0.36)' : 'rgba(66, 114, 48, 0.25)';
+      ctx.fillRect(x, y, 4 + (i % 4), 10 + (i % 6));
+    }
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.repeat.set(repeatX, repeatY);
+  texture.needsUpdate = true;
+  return texture;
+}

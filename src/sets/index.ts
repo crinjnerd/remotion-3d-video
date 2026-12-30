@@ -1,5 +1,7 @@
 export { ClassroomSet } from './ClassroomSet';
 export type { ClassroomSetProps } from './ClassroomSet';
+export { HouseExterior } from './HouseExterior';
+export type { HouseExteriorProps } from './HouseExterior';
 export { HouseSet } from './HouseSet';
 export type { HouseDeviceStates, HouseSetProps } from './HouseSet';
 export { Bathroom } from './house/Bathroom';

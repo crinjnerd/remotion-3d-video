@@ -24,6 +24,7 @@ import {
   VehiclesPreviewScene,
   WeirdAlPreviewScene,
 } from './scenes';
+import { CLASSROOM_ALLERGY_TIMINGS } from './scenes/classroomAllergyVoiceover';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -39,7 +40,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ClassroomAllergy"
         component={ClassroomAllergyScene}
-        durationInFrames={480}
+        durationInFrames={CLASSROOM_ALLERGY_TIMINGS.totalFrames}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}

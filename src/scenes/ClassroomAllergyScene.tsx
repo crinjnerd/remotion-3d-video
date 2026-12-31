@@ -4,8 +4,11 @@ import { useThree } from '@react-three/fiber';
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
 import {
   AbsoluteFill,
+  Audio,
   Easing,
+  Sequence,
   interpolate,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
@@ -18,6 +21,12 @@ import {
 } from '../characters';
 import { PencilPouchProp } from '../props';
 import { ClassroomSet, DESK_HEIGHT, DeskProp } from '../sets';
+import {
+  CAPTION_CHUNKS,
+  CLASSROOM_ALLERGY_CLIPS,
+  CLASSROOM_ALLERGY_TIMINGS,
+} from './classroomAllergyVoiceover';
+import { WordCaptions } from './WordCaptions';
 
 /**
  * Generates a wood plank texture matching ClassroomSet for the rear classroom extension.
@@ -305,10 +314,12 @@ const HERO_BOY_Z = 1.88;
 const HERO_POUCH_Z = 1.18;
 
 function getCameraShot(frame: number): Shot {
-  // Shot 1 (0..150): Wide elevated rear view showing the hero boy centered in Row 3
+  const { shot1End, shot2End, totalFrames } = CLASSROOM_ALLERGY_TIMINGS;
+
+  // Shot 1 (0..shot1End): Wide elevated rear view showing the hero boy centered in Row 3
   // with spread-out classmates to his sides and two full rows ahead facing the Teacher & whiteboard.
-  if (frame < 150) {
-    const t = interpolate(frame, [0, 150], [0, 1], {
+  if (frame < shot1End) {
+    const t = interpolate(frame, [0, shot1End], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
@@ -323,11 +334,11 @@ function getCameraShot(frame: number): Shot {
     };
   }
 
-  // Shot 2 (150..320): Wider medium shot facing the hero boy in Row 3 center (positioned back in the open
+  // Shot 2 (shot1End..shot2End): Wider medium shot facing the hero boy in Row 3 center (positioned back in the open
   // aisle between Row 2 center and right, clear of all heads), showing his full desk, pouch, light brown
   // skin, hazel allergy eyes, messy hair, and the rear wall & bulletin board behind him.
-  if (frame < 320) {
-    const t = interpolate(frame, [150, 320], [0, 1], {
+  if (frame < shot2End) {
+    const t = interpolate(frame, [shot1End, shot2End], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
@@ -342,8 +353,8 @@ function getCameraShot(frame: number): Shot {
     };
   }
 
-  // Shot 3 (320..480): Overhead close-up framing the open pencil pouch with glowing vape on the hero boy's desk
-  const t = interpolate(frame, [320, 479], [0, 1], {
+  // Shot 3 (shot2End..totalFrames): Overhead close-up framing the open pencil pouch with glowing vape on the hero boy's desk
+  const t = interpolate(frame, [shot2End, totalFrames - 1], [0, 1], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -589,6 +600,18 @@ export const ClassroomAllergyScene: React.FC = () => {
           idleBounce
         />
       </ThreeCanvas>
+
+      {CLASSROOM_ALLERGY_CLIPS.map((clip) => (
+        <Sequence
+          key={clip.fileName}
+          from={clip.startFrame}
+          durationInFrames={clip.durationFrames}
+        >
+          <Audio src={staticFile(`audio/${clip.fileName}`)} />
+        </Sequence>
+      ))}
+
+      <WordCaptions chunks={CAPTION_CHUNKS} />
     </AbsoluteFill>
   );
 };

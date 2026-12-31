@@ -607,7 +607,11 @@ export const ClassroomAllergyScene: React.FC = () => {
           from={clip.startFrame}
           durationInFrames={clip.durationFrames}
         >
-          <Audio src={staticFile(`audio/${clip.fileName}`)} />
+          <Audio
+            src={staticFile(`audio/${clip.fileName}`)}
+            startFrom={clip.startFrom ?? 0}
+            volume={clip.volume ?? 1}
+          />
         </Sequence>
       ))}
 

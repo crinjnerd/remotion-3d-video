@@ -21,26 +21,27 @@ export interface CaptionChunk {
 
 const FPS = 60;
 
-// Exact durations & last-word timestamps from ElevenLabs Liam (eleven_v3) /with-timestamps + ffprobe:
-// All 3 clips use eleven_v3 with "[cool, nonchalant, slightly slurred]" (stability: 0.5, similarity_boost: 0.78)
-// Clip 1: mp3 = 2.4294s, onset ~0.14s, trimmed 7 frames (0.1167s), lastWordEnd = 2.401s
-// Clip 2 ("so"): mp3 = 2.5078s, firstWordStart = 0.133s, trimmed 8 frames (0.1333s), lastWordEnd = 2.513s
-// Clip 3: mp3 = 2.1159s, onset ~0.10s, trimmed 3 frames (0.0500s), lastWordEnd = 2.115s
-const CLIP1_START_FROM_FRAMES = 7;
+// Exact durations & last-word timestamps from ElevenLabs Brian (eleven_v3) /with-timestamps + ffprobe:
+// All 3 clips use Brian (nPczCjzI2devNBz1zQrb), eleven_v3, "[cool, nonchalant, slightly slurred]"
+// (stability: 0.5, similarity_boost: 0.78)
+// Clip 1: mp3 = 2.5078s, onset ~0.10s, trimmed 6 frames (0.1000s), lastWordEnd = 2.481s
+// Clip 2 ("so"): mp3 = 2.6906s, firstWordStart = 0.133s, trimmed 8 frames (0.1333s), lastWordEnd = 2.673s
+// Clip 3: mp3 = 2.1943s, firstWordStart = 0.181s, trimmed 10 frames (0.1667s), lastWordEnd = 2.161s
+const CLIP1_START_FROM_FRAMES = 6;
 const CLIP1_TRIM_SEC = CLIP1_START_FROM_FRAMES / FPS;
-const CLIP1_MP3_SEC = 2.4294 - CLIP1_TRIM_SEC;
-const CLIP1_LAST_WORD_END_SEC = 2.401 - CLIP1_TRIM_SEC;
+const CLIP1_MP3_SEC = 2.5078 - CLIP1_TRIM_SEC;
+const CLIP1_LAST_WORD_END_SEC = 2.481 - CLIP1_TRIM_SEC;
 
 const CLIP2_START_FROM_FRAMES = 8;
 const CLIP2_TRIM_SEC = CLIP2_START_FROM_FRAMES / FPS;
 const CLIP2_PLAYBACK_RATE = 1.0;
-const CLIP2_MP3_SEC = (2.5078 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE;
-const CLIP2_LAST_WORD_END_SEC = (2.513 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE;
+const CLIP2_MP3_SEC = (2.6906 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE;
+const CLIP2_LAST_WORD_END_SEC = (2.673 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE;
 
-const CLIP3_START_FROM_FRAMES = 3;
+const CLIP3_START_FROM_FRAMES = 10;
 const CLIP3_TRIM_SEC = CLIP3_START_FROM_FRAMES / FPS;
-const CLIP3_MP3_SEC = 2.1159 - CLIP3_TRIM_SEC;
-const CLIP3_LAST_WORD_END_SEC = 2.115 - CLIP3_TRIM_SEC;
+const CLIP3_MP3_SEC = 2.1943 - CLIP3_TRIM_SEC;
+const CLIP3_LAST_WORD_END_SEC = 2.161 - CLIP3_TRIM_SEC;
 
 const SCENE_GAP_SEC = 0.45; // Breathing room pause between scenes (27 frames @ 60fps)
 const END_HOLD_SEC = 0.7; // Final hold after Scene 3 finishes (42 frames @ 60fps)
@@ -48,21 +49,21 @@ const END_HOLD_SEC = 0.7; // Final hold after Scene 3 finishes (42 frames @ 60fp
 const SHOT1_START = 0;
 const SHOT1_END = Math.ceil(
   (Math.max(CLIP1_MP3_SEC, CLIP1_LAST_WORD_END_SEC) + SCENE_GAP_SEC) * FPS
-); // 166
+); // 172
 
 const SHOT2_START = SHOT1_END;
 const SHOT2_END =
   SHOT2_START +
   Math.ceil(
     (Math.max(CLIP2_MP3_SEC, CLIP2_LAST_WORD_END_SEC) + SCENE_GAP_SEC) * FPS
-  ); // 336
+  ); // 353
 
 const SHOT3_START = SHOT2_END;
 const TOTAL_FRAMES =
   SHOT3_START +
   Math.ceil(
     (Math.max(CLIP3_MP3_SEC, CLIP3_LAST_WORD_END_SEC) + END_HOLD_SEC) * FPS
-  ); // 502
+  ); // 517
 
 export const CLASSROOM_ALLERGY_TIMINGS = {
   shot1End: SHOT1_END,
@@ -75,7 +76,7 @@ export const CLASSROOM_ALLERGY_CLIPS: VoiceoverClip[] = [
     fileName: 'classroom-scene-1.mp3',
     startFrame: SHOT1_START,
     startFrom: CLIP1_START_FROM_FRAMES,
-    volume: 1.55,
+    volume: 1.0,
     durationFrames: Math.min(
       TOTAL_FRAMES - SHOT1_START,
       Math.ceil(CLIP1_MP3_SEC * FPS) + 6
@@ -85,7 +86,7 @@ export const CLASSROOM_ALLERGY_CLIPS: VoiceoverClip[] = [
     fileName: 'classroom-scene-2.mp3',
     startFrame: SHOT2_START,
     startFrom: CLIP2_START_FROM_FRAMES,
-    volume: 1.33,
+    volume: 1.0,
     playbackRate: CLIP2_PLAYBACK_RATE,
     durationFrames: Math.min(
       TOTAL_FRAMES - SHOT2_START,
@@ -96,7 +97,7 @@ export const CLASSROOM_ALLERGY_CLIPS: VoiceoverClip[] = [
     fileName: 'classroom-scene-3.mp3',
     startFrame: SHOT3_START,
     startFrom: CLIP3_START_FROM_FRAMES,
-    volume: 1.55,
+    volume: 1.0,
     durationFrames: Math.min(
       TOTAL_FRAMES - SHOT3_START,
       Math.ceil(CLIP3_MP3_SEC * FPS) + 6
@@ -130,47 +131,47 @@ function buildSceneChunks(
 }
 
 export const CAPTION_CHUNKS: CaptionChunk[] = [
-  // Scene 1: "You're so fucking geeked in math" (eleven_v3)
+  // Scene 1: "You're so fucking geeked in math" (Brian, eleven_v3)
   ...buildSceneChunks(SHOT1_END, [
     [
-      absWord(SHOT1_START, "You're", 0.0, 0.241 - CLIP1_TRIM_SEC),
+      absWord(SHOT1_START, "You're", 0.0, 0.401 - CLIP1_TRIM_SEC),
       absWord(
         SHOT1_START,
         'so',
-        0.321 - CLIP1_TRIM_SEC,
-        0.481 - CLIP1_TRIM_SEC
+        0.534 - CLIP1_TRIM_SEC,
+        0.801 - CLIP1_TRIM_SEC
       ),
     ],
     [
       absWord(
         SHOT1_START,
         'fucking',
-        0.561 - CLIP1_TRIM_SEC,
-        1.201 - CLIP1_TRIM_SEC
+        0.897 - CLIP1_TRIM_SEC,
+        1.561 - CLIP1_TRIM_SEC
       ),
       absWord(
         SHOT1_START,
         'geeked',
-        1.249 - CLIP1_TRIM_SEC,
-        1.521 - CLIP1_TRIM_SEC
+        1.601 - CLIP1_TRIM_SEC,
+        1.841 - CLIP1_TRIM_SEC
       ),
     ],
     [
       absWord(
         SHOT1_START,
         'in',
-        1.574 - CLIP1_TRIM_SEC,
-        1.681 - CLIP1_TRIM_SEC
+        1.868 - CLIP1_TRIM_SEC,
+        1.921 - CLIP1_TRIM_SEC
       ),
       absWord(
         SHOT1_START,
         'math',
-        1.809 - CLIP1_TRIM_SEC,
-        2.401 - CLIP1_TRIM_SEC
+        2.017 - CLIP1_TRIM_SEC,
+        2.481 - CLIP1_TRIM_SEC
       ),
     ],
   ]),
-  // Scene 2: "You're sitting in the back so the teacher can't see you" (eleven_v3, natural 1.0x)
+  // Scene 2: "You're sitting in the back so the teacher can't see you" (Brian, eleven_v3)
   ...buildSceneChunks(SHOT2_END, [
     [
       absWord(
@@ -182,108 +183,108 @@ export const CAPTION_CHUNKS: CaptionChunk[] = [
       absWord(
         SHOT2_START,
         'sitting',
-        (0.303 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (0.513 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (0.313 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (0.593 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
     ],
     [
       absWord(
         SHOT2_START,
         'in',
-        (0.54 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (0.593 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (0.62 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (0.673 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
       absWord(
         SHOT2_START,
         'the',
-        (0.633 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (0.753 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (0.713 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (0.833 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
       absWord(
         SHOT2_START,
         'back',
-        (0.817 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (1.073 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (0.897 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (1.153 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
     ],
     [
       absWord(
         SHOT2_START,
         'so',
-        (1.126 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (1.233 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (1.206 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (1.313 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
       absWord(
         SHOT2_START,
         'the',
-        (1.273 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (1.393 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (1.353 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (1.473 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
       absWord(
         SHOT2_START,
         'teacher',
-        (1.433 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (1.713 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (1.513 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (1.793 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
     ],
     [
       absWord(
         SHOT2_START,
         "can't",
-        (1.773 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (2.033 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (1.853 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (2.113 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
       absWord(
         SHOT2_START,
         'see',
-        (2.093 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (2.273 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (2.193 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (2.433 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
       absWord(
         SHOT2_START,
         'you',
-        (2.313 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
-        (2.513 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
+        (2.473 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE,
+        (2.673 - CLIP2_TRIM_SEC) / CLIP2_PLAYBACK_RATE
       ),
     ],
   ]),
-  // Scene 3: "You've been ripping blinkers since 7" (eleven_v3)
+  // Scene 3: "You've been ripping blinkers since 7" (Brian, eleven_v3)
   ...buildSceneChunks(TOTAL_FRAMES, [
     [
-      absWord(SHOT3_START, "You've", 0.0, 0.195 - CLIP3_TRIM_SEC),
+      absWord(SHOT3_START, "You've", 0.0, 0.321 - CLIP3_TRIM_SEC),
       absWord(
         SHOT3_START,
         'been',
-        0.227 - CLIP3_TRIM_SEC,
-        0.355 - CLIP3_TRIM_SEC
+        0.337 - CLIP3_TRIM_SEC,
+        0.401 - CLIP3_TRIM_SEC
       ),
     ],
     [
       absWord(
         SHOT3_START,
         'ripping',
-        0.405 - CLIP3_TRIM_SEC,
-        0.755 - CLIP3_TRIM_SEC
+        0.451 - CLIP3_TRIM_SEC,
+        0.801 - CLIP3_TRIM_SEC
       ),
       absWord(
         SHOT3_START,
         'blinkers',
-        0.808 - CLIP3_TRIM_SEC,
-        1.315 - CLIP3_TRIM_SEC
+        0.868 - CLIP3_TRIM_SEC,
+        1.361 - CLIP3_TRIM_SEC
       ),
     ],
     [
       absWord(
         SHOT3_START,
         'since',
-        1.355 - CLIP3_TRIM_SEC,
-        1.555 - CLIP3_TRIM_SEC
+        1.401 - CLIP3_TRIM_SEC,
+        1.601 - CLIP3_TRIM_SEC
       ),
       absWord(
         SHOT3_START,
         '7',
-        1.635 - CLIP3_TRIM_SEC,
-        2.115 - CLIP3_TRIM_SEC
+        1.681 - CLIP3_TRIM_SEC,
+        2.161 - CLIP3_TRIM_SEC
       ),
     ],
   ]),

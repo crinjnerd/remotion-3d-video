@@ -42,20 +42,27 @@ const CLIP3_TRIM_SEC = CLIP3_START_FROM_FRAMES / FPS;
 const CLIP3_MP3_SEC = 2.1159 - CLIP3_TRIM_SEC;
 const CLIP3_LAST_WORD_END_SEC = 2.115 - CLIP3_TRIM_SEC;
 
+const SCENE_GAP_SEC = 0.45; // Breathing room pause between scenes (27 frames @ 60fps)
+const END_HOLD_SEC = 0.7; // Final hold after Scene 3 finishes (42 frames @ 60fps)
+
 const SHOT1_START = 0;
 const SHOT1_END = Math.ceil(
-  Math.min(CLIP1_MP3_SEC, CLIP1_LAST_WORD_END_SEC + 0.28) * FPS
-); // 139
+  (Math.max(CLIP1_MP3_SEC, CLIP1_LAST_WORD_END_SEC) + SCENE_GAP_SEC) * FPS
+); // 166
 
 const SHOT2_START = SHOT1_END;
 const SHOT2_END =
   SHOT2_START +
-  Math.ceil(Math.min(CLIP2_MP3_SEC, CLIP2_LAST_WORD_END_SEC + 0.28) * FPS); // 282
+  Math.ceil(
+    (Math.max(CLIP2_MP3_SEC, CLIP2_LAST_WORD_END_SEC) + SCENE_GAP_SEC) * FPS
+  ); // 336
 
 const SHOT3_START = SHOT2_END;
 const TOTAL_FRAMES =
   SHOT3_START +
-  Math.ceil(Math.max(CLIP3_MP3_SEC, CLIP3_LAST_WORD_END_SEC + 0.65) * FPS); // 445
+  Math.ceil(
+    (Math.max(CLIP3_MP3_SEC, CLIP3_LAST_WORD_END_SEC) + END_HOLD_SEC) * FPS
+  ); // 502
 
 export const CLASSROOM_ALLERGY_TIMINGS = {
   shot1End: SHOT1_END,

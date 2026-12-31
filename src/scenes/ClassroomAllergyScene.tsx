@@ -439,8 +439,8 @@ export const ClassroomAllergyScene: React.FC = () => {
           pantsColor="#283448"
           bloodshot={0.95}
           bloodshotSeed={13}
-          squint={0.42}
-          mouthShape="flat"
+          squint={0.58}
+          mouthShape="wide-thin-smile"
           headTilt={[0.08, 0.06, -0.05]}
           autoBlink
           blinkSeed={2}
@@ -611,6 +611,7 @@ export const ClassroomAllergyScene: React.FC = () => {
             src={staticFile(`audio/${clip.fileName}`)}
             startFrom={clip.startFrom ?? 0}
             volume={clip.volume ?? 1}
+            playbackRate={clip.playbackRate ?? 1}
           />
         </Sequence>
       ))}

@@ -4,7 +4,7 @@ import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { computeAutoBlink, createBloodshotScleraTexture } from './eyeTextures';
 import { HairStyleMesh, type HairStyle } from './HairStyles';
 
-export type MouthShape = 'open-oval' | 'smile' | 'flat';
+export type MouthShape = 'open-oval' | 'smile' | 'flat' | 'wide-thin-smile';
 export type OutfitStyle = 'hoodie' | 'shirt';
 
 export const SKIN_TONES = {
@@ -413,6 +413,31 @@ export const Mouth: React.FC<MouthProps> = ({ shape }) => {
       <group position={[0, 0, 0.018]} rotation={[0, 0, Math.PI / 2]}>
         <mesh>
           <capsuleGeometry args={[0.021, 0.14, 10, 18]} />
+          <meshStandardMaterial color={INK_COLOR} roughness={0.45} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (shape === 'wide-thin-smile') {
+    const wideRadius = 0.28;
+    const thinTube = 0.012;
+    const wideArc = Math.PI * 0.42;
+    const endX = wideRadius * Math.sin(wideArc / 2);
+    const endY = -wideRadius * Math.cos(wideArc / 2);
+
+    return (
+      <group position={[0, wideRadius * 0.88, 0.018]}>
+        <mesh rotation={[0, 0, -(Math.PI / 2 + wideArc / 2)]}>
+          <torusGeometry args={[wideRadius, thinTube, 12, 36, wideArc]} />
+          <meshStandardMaterial color={INK_COLOR} roughness={0.45} />
+        </mesh>
+        <mesh position={[-endX, endY, 0]}>
+          <sphereGeometry args={[thinTube, 10, 10]} />
+          <meshStandardMaterial color={INK_COLOR} roughness={0.45} />
+        </mesh>
+        <mesh position={[endX, endY, 0]}>
+          <sphereGeometry args={[thinTube, 10, 10]} />
           <meshStandardMaterial color={INK_COLOR} roughness={0.45} />
         </mesh>
       </group>

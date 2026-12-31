@@ -19,6 +19,8 @@ export interface ClassroomSetProps {
   dofAperture?: number;
   /** Maximum bokeh blur radius in UV units (default: 0.009) */
   dofMaxBlur?: number;
+  /** Render the default built-in desk layout (default: true) */
+  showDesks?: boolean;
 }
 
 function createWoodFloorTexture(): CanvasTexture {
@@ -96,6 +98,7 @@ export const ClassroomSet: React.FC<ClassroomSetProps> = ({
   dofFocus = 4.8,
   dofAperture = 0.0024,
   dofMaxBlur = 0.009,
+  showDesks = true,
 }) => {
   const floorTexture = useMemo(() => createWoodFloorTexture(), []);
 
@@ -259,15 +262,16 @@ export const ClassroomSet: React.FC<ClassroomSetProps> = ({
       <OverheadStripLights ceilingY={roomHeight} fixtureY={5.42} />
 
       {/* Low-poly wooden student desks with pencils, erasers, and chairs */}
-      {DESK_LAYOUT.map((desk, i) => (
-        <DeskProp
-          key={i}
-          position={desk.pos}
-          rotation={[0, desk.rotY, 0]}
-          supplyVariant={desk.variant}
-          pencilColor={desk.pencilColor}
-        />
-      ))}
+      {showDesks &&
+        DESK_LAYOUT.map((desk, i) => (
+          <DeskProp
+            key={i}
+            position={desk.pos}
+            rotation={[0, desk.rotY, 0]}
+            supplyVariant={desk.variant}
+            pencilColor={desk.pencilColor}
+          />
+        ))}
 
       {/* Subtle depth-of-field blur keeping background characters softly out of focus */}
       {enableDof && (

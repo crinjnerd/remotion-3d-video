@@ -26,23 +26,31 @@ function eyeXYToCanvas(
   return [(phi / Math.PI) * width, (theta / Math.PI) * height];
 }
 
+const bloodshotTextureCache = new Map<string, CanvasTexture>();
+
 /**
- * Generates a stylized, deterministic bloodshot sclera CanvasTexture mapped to
- * the front hemisphere of a chibi eye (phi: 0..PI, theta: 0..PI).
+ * Generates (and caches) a stylized, deterministic bloodshot sclera CanvasTexture
+ * mapped to the front hemisphere of a chibi eye (phi: 0..PI, theta: 0..PI).
  * Uses seeded veins so Remotion frame renders stay 100% reproducible.
  */
 export function createBloodshotScleraTexture(
   intensity = 1,
   seed = 7
 ): CanvasTexture {
-  const width = 512;
-  const height = 512;
+  const k = Math.max(0, Math.min(1, intensity));
+  const cacheKey = `${k.toFixed(3)}|${seed.toFixed(3)}`;
+  const cached = bloodshotTextureCache.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
+  const width = 256;
+  const height = 256;
+  const widthScale = width / 512;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-
-  const k = Math.max(0, Math.min(1, intensity));
 
   if (ctx) {
     // Faint warm-pink irritated sclera base (crisp enough to pop in vinyl style)
@@ -173,7 +181,7 @@ export function createBloodshotScleraTexture(
         v.angle + jitter,
         0.99,
         Math.max(0.5, Math.min(0.76, v.reach + reachJitter)),
-        v.width,
+        v.width * widthScale,
         seed * 101 + idx * 17.3,
         0
       );
@@ -183,6 +191,7 @@ export function createBloodshotScleraTexture(
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   texture.needsUpdate = true;
+  bloodshotTextureCache.set(cacheKey, texture);
   return texture;
 }
 

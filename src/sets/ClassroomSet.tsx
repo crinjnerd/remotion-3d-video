@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
 import { Chalkboard } from './classroom/Chalkboard';
 import { DepthOfField } from './classroom/DepthOfField';
@@ -21,9 +21,16 @@ export interface ClassroomSetProps {
   dofMaxBlur?: number;
   /** Render the default built-in desk layout (default: true) */
   showDesks?: boolean;
+  /** Render the default chalkboard on the front wall (default: true) */
+  showChalkboard?: boolean;
 }
 
-function createWoodFloorTexture(): CanvasTexture {
+let cachedWoodFloorTex: CanvasTexture | null = null;
+
+function getWoodFloorTexture(): CanvasTexture {
+  if (cachedWoodFloorTex) {
+    return cachedWoodFloorTex;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
@@ -62,6 +69,7 @@ function createWoodFloorTexture(): CanvasTexture {
   texture.wrapT = RepeatWrapping;
   texture.repeat.set(6, 7);
   texture.needsUpdate = true;
+  cachedWoodFloorTex = texture;
   return texture;
 }
 
@@ -91,52 +99,50 @@ const WINDOW_Z_POSITIONS = [-3.9, 0.2];
  * wooden desks with pencils and erasers, chalkboard, glowing digital wall clock,
  * overhead strip lights, and subtle depth-of-field blur.
  */
-export const ClassroomSet: React.FC<ClassroomSetProps> = ({
-  clockTime = '09:41',
-  clockGlowColor = '#ff784f',
-  enableDof = true,
-  dofFocus = 4.8,
-  dofAperture = 0.0024,
-  dofMaxBlur = 0.009,
-  showDesks = true,
-}) => {
-  const floorTexture = useMemo(() => createWoodFloorTexture(), []);
+export const ClassroomSet: React.FC<ClassroomSetProps> = React.memo(
+  ({
+    clockTime = '09:41',
+    clockGlowColor = '#ff784f',
+    enableDof = true,
+    dofFocus = 4.8,
+    dofAperture = 0.0024,
+    dofMaxBlur = 0.009,
+    showDesks = true,
+    showChalkboard = true,
+  }) => {
+    const floorTexture = useMemo(() => getWoodFloorTexture(), []);
 
-  useEffect(() => {
-    return () => floorTexture.dispose();
-  }, [floorTexture]);
+    const roomWidth = 13;
+    const roomDepth = 17;
+    const roomHeight = 6.2;
+    const backZ = -7.5;
+    const centerZ = 1.0;
 
-  const roomWidth = 13;
-  const roomDepth = 17;
-  const roomHeight = 6.2;
-  const backZ = -7.5;
-  const centerZ = 1.0;
+    return (
+      <group>
+        {/* Warm cream background & gentle atmospheric depth haze */}
+        <color attach="background" args={['#eadbc2']} />
+        <fog attach="fog" args={['#ecdec6', 11.5, 25]} />
 
-  return (
-    <group>
-      {/* Warm cream background & gentle atmospheric depth haze */}
-      <color attach="background" args={['#eadbc2']} />
-      <fog attach="fog" args={['#ecdec6', 11.5, 25]} />
-
-      {/* Warm key + soft ambient fill lighting rig */}
-      <hemisphereLight args={['#fff3db', '#8f6f52', 0.95]} />
-      <ambientLight color="#ffefd6" intensity={0.28} />
-      <directionalLight
-        position={[-5.5, 6.8, 4.8]}
-        color="#ffd69c"
-        intensity={2.05}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-8}
-        shadow-camera-right={8}
-        shadow-camera-top={8}
-        shadow-camera-bottom={-8}
-        shadow-camera-near={1}
-        shadow-camera-far={26}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.03}
-        shadow-radius={4}
-      />
+        {/* Warm key + soft ambient fill lighting rig */}
+        <hemisphereLight args={['#fff3db', '#8f6f52', 0.95]} />
+        <ambientLight color="#ffefd6" intensity={0.28} />
+        <directionalLight
+          position={[-5.5, 6.8, 4.8]}
+          color="#ffd69c"
+          intensity={2.05}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+          shadow-camera-left={-8}
+          shadow-camera-right={8}
+          shadow-camera-top={8}
+          shadow-camera-bottom={-8}
+          shadow-camera-near={1}
+          shadow-camera-far={26}
+          shadow-bias={-0.0005}
+          shadow-normalBias={0.03}
+          shadow-radius={3}
+        />
       {/* Subtle cool fill from opposite side for warm/cool separation */}
       <directionalLight position={[6, 4.2, -1.5]} color="#cbe2ff" intensity={0.5} />
       {/* Soft warm overhead classroom bounce */}
@@ -253,7 +259,7 @@ export const ClassroomSet: React.FC<ClassroomSetProps> = ({
       </mesh>
 
       {/* Hero architectural props */}
-      <Chalkboard position={[0, 2.58, backZ + 0.05]} />
+      {showChalkboard && <Chalkboard position={[0, 2.58, backZ + 0.05]} />}
       <DigitalWallClock
         position={[0, 4.42, backZ + 0.12]}
         time={clockTime}
@@ -284,4 +290,4 @@ export const ClassroomSet: React.FC<ClassroomSetProps> = ({
       )}
     </group>
   );
-};
+});

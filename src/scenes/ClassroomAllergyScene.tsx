@@ -1,7 +1,13 @@
-import React, { useEffect, useLayoutEffect, useMemo } from 'react';
+import React, { useLayoutEffect, useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
-import { useThree } from '@react-three/fiber';
-import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three';
+import { useThree, type Camera } from '@react-three/fiber';
+import {
+  CanvasTexture,
+  CylinderGeometry,
+  PlaneGeometry,
+  RepeatWrapping,
+  SRGBColorSpace,
+} from 'three';
 import {
   AbsoluteFill,
   Audio,
@@ -19,6 +25,7 @@ import {
   SKIN_TONES,
   TeacherCharacter,
 } from '../characters';
+import { getStandardMat } from '../characters/sharedResources';
 import { PencilPouchProp } from '../props';
 import { ClassroomSet, DESK_HEIGHT, DeskProp } from '../sets';
 import {
@@ -28,10 +35,16 @@ import {
 } from './classroomAllergyVoiceover';
 import { WordCaptions } from './WordCaptions';
 
+let cachedRearFloorTex: CanvasTexture | null = null;
+let cachedWhiteboardTex: CanvasTexture | null = null;
+
 /**
- * Generates a wood plank texture matching ClassroomSet for the rear classroom extension.
+ * Generates (and caches) a wood plank texture matching ClassroomSet for the rear classroom extension.
  */
-function createRearFloorTexture(): CanvasTexture {
+function getRearFloorTexture(): CanvasTexture {
+  if (cachedRearFloorTex) {
+    return cachedRearFloorTex;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
@@ -62,19 +75,29 @@ function createRearFloorTexture(): CanvasTexture {
   texture.wrapT = RepeatWrapping;
   texture.repeat.set(6, 2);
   texture.needsUpdate = true;
+  cachedRearFloorTex = texture;
   return texture;
 }
 
+const BULLETIN_NOTES: ReadonlyArray<{
+  pos: [number, number, number];
+  c: string;
+}> = [
+  { pos: [-0.85, 0.22, -0.06], c: '#fef08a' },
+  { pos: [0.0, 0.18, -0.06], c: '#bfdbfe' },
+  { pos: [0.85, 0.24, -0.06], c: '#bbf7d0' },
+  { pos: [-0.42, -0.34, -0.06], c: '#fecaca' },
+  { pos: [0.52, -0.3, -0.06], c: '#f8fafc' },
+];
+
+const NOTE_GEO = new PlaneGeometry(0.56, 0.42);
+
 /**
- * Extends the rear of the classroom (z = 9.5 .. 13.5) with matching wood floor,
- * walls, sage wainscoting, ceiling, and rear bulletin board so the back of the room
- * has generous space behind the student rows.
+ * Extends the rear of the classroom (z = 9.5 .. 14.1) with matching wood floor,
+ * walls, sage wainscoting, ceiling, and rear bulletin board.
  */
-const ClassroomRearExtension: React.FC = () => {
-  const floorTex = useMemo(() => createRearFloorTexture(), []);
-  useEffect(() => {
-    return () => floorTex.dispose();
-  }, [floorTex]);
+const ClassroomRearExtension: React.FC = React.memo(() => {
+  const floorTex = useMemo(() => getRearFloorTexture(), []);
 
   const extDepth = 4.6;
   const extCenterZ = 9.5 + extDepth / 2; // 11.8
@@ -84,17 +107,19 @@ const ClassroomRearExtension: React.FC = () => {
 
   return (
     <group>
-      {/* Extended wood plank floor */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0, extCenterZ]}
         receiveShadow
       >
         <planeGeometry args={[roomWidth, extDepth]} />
-        <meshStandardMaterial map={floorTex} roughness={0.78} metalness={0.02} />
+        <meshStandardMaterial
+          map={floorTex}
+          roughness={0.78}
+          metalness={0.02}
+        />
       </mesh>
 
-      {/* Extended ceiling */}
       <mesh
         rotation={[Math.PI / 2, 0, 0]}
         position={[0, roomHeight, extCenterZ]}
@@ -145,7 +170,7 @@ const ClassroomRearExtension: React.FC = () => {
         <meshStandardMaterial color="#b47c4b" roughness={0.68} />
       </mesh>
 
-      {/* Rear classroom wall (visible behind the hero boy in front-facing close-ups) */}
+      {/* Rear classroom wall */}
       <mesh
         position={[0, roomHeight / 2, rearWallZ]}
         rotation={[0, Math.PI, 0]}
@@ -170,7 +195,7 @@ const ClassroomRearExtension: React.FC = () => {
         <meshStandardMaterial color="#9a683e" roughness={0.7} />
       </mesh>
 
-      {/* Cork bulletin board on rear wall so the back of the classroom reads clearly */}
+      {/* Cork bulletin board on rear wall */}
       <group position={[-2.2, 2.75, rearWallZ - 0.06]}>
         <mesh>
           <boxGeometry args={[3.1, 1.65, 0.08]} />
@@ -180,21 +205,18 @@ const ClassroomRearExtension: React.FC = () => {
           <boxGeometry args={[2.9, 1.45, 0.02]} />
           <meshStandardMaterial color="#c89666" roughness={0.88} />
         </mesh>
-        {[
-          { pos: [-0.85, 0.22, -0.06] as [number, number, number], c: '#fef08a' },
-          { pos: [0.0, 0.18, -0.06] as [number, number, number], c: '#bfdbfe' },
-          { pos: [0.85, 0.24, -0.06] as [number, number, number], c: '#bbf7d0' },
-          { pos: [-0.42, -0.34, -0.06] as [number, number, number], c: '#fecaca' },
-          { pos: [0.52, -0.3, -0.06] as [number, number, number], c: '#f8fafc' },
-        ].map((note, idx) => (
-          <mesh key={idx} position={note.pos} rotation={[0, Math.PI, 0]}>
-            <planeGeometry args={[0.56, 0.42]} />
-            <meshStandardMaterial color={note.c} roughness={0.85} />
-          </mesh>
+        {BULLETIN_NOTES.map((note, idx) => (
+          <mesh
+            key={idx}
+            position={note.pos}
+            rotation={[0, Math.PI, 0]}
+            geometry={NOTE_GEO}
+            material={getStandardMat(note.c, 0.85, 0.01)}
+          />
         ))}
       </group>
 
-      {/* Warm fill light in rear area so back-row hero boy is evenly lit */}
+      {/* Warm fill light in rear area */}
       <pointLight
         position={[0, 4.75, 7.6]}
         color="#ffecc7"
@@ -204,12 +226,15 @@ const ClassroomRearExtension: React.FC = () => {
       />
     </group>
   );
-};
+});
 
 /**
- * Generates a clean glossy whiteboard texture with colorful dry-erase lesson notes.
+ * Generates (and caches) a clean glossy whiteboard texture with colorful dry-erase lesson notes.
  */
-function createWhiteboardTexture(): CanvasTexture {
+function getWhiteboardTexture(): CanvasTexture {
+  if (cachedWhiteboardTex) {
+    return cachedWhiteboardTex;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 512;
@@ -253,158 +278,166 @@ function createWhiteboardTexture(): CanvasTexture {
   const tex = new CanvasTexture(canvas);
   tex.colorSpace = SRGBColorSpace;
   tex.needsUpdate = true;
+  cachedWhiteboardTex = tex;
   return tex;
 }
 
-const ClassroomWhiteboard: React.FC<{ position: [number, number, number] }> = ({
-  position,
-}) => {
-  const tex = useMemo(() => createWhiteboardTexture(), []);
-  useEffect(() => {
-    return () => tex.dispose();
-  }, [tex]);
+const MARKER_GEO = new CylinderGeometry(0.025, 0.025, 0.24, 8);
+const MARKERS: ReadonlyArray<{ x: number; c: string }> = [
+  { x: -1.1, c: '#2563eb' },
+  { x: -0.75, c: '#dc2626' },
+  { x: -0.4, c: '#16a34a' },
+  { x: -0.05, c: '#111827' },
+];
 
-  return (
-    <group position={position}>
-      <mesh castShadow receiveShadow>
-        <boxGeometry args={[6.55, 2.78, 0.12]} />
-        <meshStandardMaterial color="#cbd5e1" metalness={0.7} roughness={0.28} />
-      </mesh>
-      <mesh position={[0, 0, 0.068]}>
-        <planeGeometry args={[6.28, 2.52]} />
-        <meshStandardMaterial map={tex} roughness={0.18} metalness={0.04} />
-      </mesh>
-      <mesh position={[0, -1.36, 0.16]} castShadow>
-        <boxGeometry args={[4.8, 0.09, 0.22]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.65} roughness={0.3} />
-      </mesh>
-      {[
-        { x: -1.1, c: '#2563eb' },
-        { x: -0.75, c: '#dc2626' },
-        { x: -0.4, c: '#16a34a' },
-        { x: -0.05, c: '#111827' },
-      ].map((m) => (
-        <mesh
-          key={m.x}
-          position={[m.x, -1.29, 0.18]}
-          rotation={[0, 0, Math.PI / 2]}
-        >
-          <cylinderGeometry args={[0.025, 0.025, 0.24, 10]} />
-          <meshStandardMaterial color={m.c} roughness={0.35} />
+const ClassroomWhiteboard: React.FC<{ position: [number, number, number] }> =
+  React.memo(({ position }) => {
+    const tex = useMemo(() => getWhiteboardTexture(), []);
+
+    return (
+      <group position={position}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[6.55, 2.78, 0.12]} />
+          <meshStandardMaterial
+            color="#cbd5e1"
+            metalness={0.7}
+            roughness={0.28}
+          />
         </mesh>
-      ))}
-      <mesh position={[0.65, -1.28, 0.18]}>
-        <boxGeometry args={[0.26, 0.08, 0.11]} />
-        <meshStandardMaterial color="#334155" roughness={0.85} />
-      </mesh>
-    </group>
-  );
-};
+        <mesh position={[0, 0, 0.068]}>
+          <planeGeometry args={[6.28, 2.52]} />
+          <meshStandardMaterial map={tex} roughness={0.18} metalness={0.04} />
+        </mesh>
+        <mesh position={[0, -1.36, 0.16]}>
+          <boxGeometry args={[4.8, 0.09, 0.22]} />
+          <meshStandardMaterial
+            color="#94a3b8"
+            metalness={0.65}
+            roughness={0.3}
+          />
+        </mesh>
+        {MARKERS.map((m) => (
+          <mesh
+            key={m.x}
+            position={[m.x, -1.29, 0.18]}
+            rotation={[0, 0, Math.PI / 2]}
+            geometry={MARKER_GEO}
+            material={getStandardMat(m.c, 0.35, 0.02)}
+          />
+        ))}
+        <mesh position={[0.65, -1.28, 0.18]}>
+          <boxGeometry args={[0.26, 0.08, 0.11]} />
+          <meshStandardMaterial color="#334155" roughness={0.85} />
+        </mesh>
+      </group>
+    );
+  });
 
-interface Shot {
-  pos: [number, number, number];
-  target: [number, number, number];
-}
-
-// Hero boy sits in the center of Row 3 (where the dark-haired ponytail girl in green hoodie sat),
-// with all classmates spread out wider across the classroom in 3 rows.
-// Row 1 (front): desk z = -4.45 | Row 2 (mid): desk z = -1.65 | Row 3 (back): desk z = 1.15
+// Hero boy sits in the center of Row 3, with all classmates spread out wider across 3 rows.
 const HERO_DESK_Z = 1.15;
 const HERO_BOY_Z = 1.88;
 const HERO_POUCH_Z = 1.18;
 
-function getCameraShot(frame: number): Shot {
+const CUBIC_IN_OUT = Easing.inOut(Easing.cubic);
+const CLAMP_OPTS = {
+  easing: CUBIC_IN_OUT,
+  extrapolateLeft: 'clamp' as const,
+  extrapolateRight: 'clamp' as const,
+};
+
+const INITIAL_CAMERA_POS: [number, number, number] = [0.85, 5.0, 11.8];
+const GL_CONFIG = { powerPreference: 'high-performance' as const };
+const CAMERA_CONFIG = {
+  fov: 58,
+  position: INITIAL_CAMERA_POS,
+  near: 0.15,
+  far: 60,
+};
+const BG_STYLE: React.CSSProperties = { backgroundColor: '#eadbc2' };
+
+function applyCameraForFrame(camera: Camera, frame: number): void {
   const { shot1End, shot2End, totalFrames } = CLASSROOM_ALLERGY_TIMINGS;
 
-  // Shot 1 (0..shot1End): Wide elevated rear view showing the hero boy centered in Row 3
-  // with spread-out classmates to his sides and two full rows ahead facing the Teacher & whiteboard.
   if (frame < shot1End) {
-    const t = interpolate(frame, [0, shot1End], [0, 1], {
-      easing: Easing.inOut(Easing.cubic),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
-    return {
-      pos: [
-        interpolate(t, [0, 1], [0.85, 0.45]),
-        interpolate(t, [0, 1], [5.0, 4.6]),
-        interpolate(t, [0, 1], [11.8, 11.0]),
-      ],
-      target: [0.0, 1.25, -1.55],
-    };
+    const t = interpolate(frame, [0, shot1End], [0, 1], CLAMP_OPTS);
+    camera.position.set(
+      0.85 + (0.45 - 0.85) * t,
+      5.0 + (4.6 - 5.0) * t,
+      11.8 + (11.0 - 11.8) * t
+    );
+    camera.lookAt(0.0, 1.25, -1.55);
+    camera.updateProjectionMatrix();
+    return;
   }
 
-  // Shot 2 (shot1End..shot2End): Wider medium shot facing the hero boy in Row 3 center (positioned back in the open
-  // aisle between Row 2 center and right, clear of all heads), showing his full desk, pouch, light brown
-  // skin, hazel allergy eyes, messy hair, and the rear wall & bulletin board behind him.
   if (frame < shot2End) {
-    const t = interpolate(frame, [shot1End, shot2End], [0, 1], {
-      easing: Easing.inOut(Easing.cubic),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
-    return {
-      pos: [
-        interpolate(t, [0, 1], [1.65, 1.25]),
-        interpolate(t, [0, 1], [2.65, 2.42]),
-        interpolate(t, [0, 1], [-1.55, -1.15]),
-      ],
-      target: [0.0, 1.48, HERO_BOY_Z - 0.3],
-    };
+    const t = interpolate(frame, [shot1End, shot2End], [0, 1], CLAMP_OPTS);
+    camera.position.set(
+      1.65 + (1.25 - 1.65) * t,
+      2.65 + (2.42 - 2.65) * t,
+      -1.55 + (-1.15 - -1.55) * t
+    );
+    camera.lookAt(0.0, 1.48, HERO_BOY_Z - 0.3);
+    camera.updateProjectionMatrix();
+    return;
   }
 
-  // Shot 3 (shot2End..totalFrames): Overhead close-up framing the open pencil pouch with glowing vape on the hero boy's desk
-  const t = interpolate(frame, [shot2End, totalFrames - 1], [0, 1], {
-    easing: Easing.inOut(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  return {
-    pos: [
-      interpolate(t, [0, 1], [0.68, 0.48]),
-      interpolate(t, [0, 1], [2.25, 1.98]),
-      interpolate(t, [0, 1], [-0.15, 0.18]),
-    ],
-    target: [0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z],
-  };
+  const t = interpolate(frame, [shot2End, totalFrames - 1], [0, 1], CLAMP_OPTS);
+  camera.position.set(
+    0.68 + (0.48 - 0.68) * t,
+    2.25 + (1.98 - 2.25) * t,
+    -0.15 + (0.18 - -0.15) * t
+  );
+  camera.lookAt(0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z);
+  camera.updateProjectionMatrix();
 }
 
-const DynamicCamera: React.FC<{ shot: Shot }> = ({ shot }) => {
+/**
+ * Zero-reconciliation leaf camera controller: subscribes to useCurrentFrame()
+ * internally so ClassroomAllergyScene never re-renders its 3D JSX tree per frame.
+ */
+const DynamicCamera: React.FC = () => {
+  const frame = useCurrentFrame();
   const { camera } = useThree();
+
   useLayoutEffect(() => {
-    camera.position.set(shot.pos[0], shot.pos[1], shot.pos[2]);
-    camera.lookAt(shot.target[0], shot.target[1], shot.target[2]);
-    camera.updateProjectionMatrix();
-  }, [camera, shot]);
+    applyCameraForFrame(camera, frame);
+  }, [camera, frame]);
+
   return null;
 };
 
 /**
- * 8-second (480-frame @ 60fps) classroom render featuring:
+ * ClassroomAllergy composition featuring:
  * - 3 spread-out rows of students (8 classmates + hero boy = 9 total).
- * - Hero boy in the center of Row 3 (where the ponytail girl in green hoodie was):
- *   light brown skin, hazel allergy eyes (bloodshot + squinted), boy-messy hair,
- *   with a glowing vape tucked inside his open pencil pouch on the desk.
+ * - Hero boy in the center of Row 3: light brown skin, hazel allergy eyes
+ *   (bloodshot + squinted + wide thin smile), boy-messy hair, and glowing vape
+ *   inside his open pencil pouch.
  * - Teacher standing at the glossy whiteboard at the front.
+ * - ElevenLabs Brian voiceover + synced word-by-word captions.
  */
 export const ClassroomAllergyScene: React.FC = () => {
-  const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const shot = getCameraShot(frame);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#eadbc2' }}>
+    <AbsoluteFill style={BG_STYLE}>
       <ThreeCanvas
         width={width}
         height={height}
         shadows
-        camera={{ fov: 58, position: shot.pos, near: 0.15, far: 60 }}
+        gl={GL_CONFIG}
+        camera={CAMERA_CONFIG}
       >
-        <DynamicCamera shot={shot} />
-        <ClassroomSet enableDof={false} clockTime="10:15" showDesks={false} />
+        <DynamicCamera />
+        <ClassroomSet
+          enableDof={false}
+          clockTime="10:15"
+          showDesks={false}
+          showChalkboard={false}
+        />
         <ClassroomRearExtension />
 
-        {/* Glossy Whiteboard mounted cleanly over the front wall board */}
+        {/* Glossy Whiteboard mounted cleanly over the front wall */}
         <ClassroomWhiteboard position={[0, 2.58, -7.36]} />
 
         {/* Teacher standing at the whiteboard at the front of the room */}
@@ -418,7 +451,7 @@ export const ClassroomAllergyScene: React.FC = () => {
           idleBounce
         />
 
-        {/* --- HERO BOY: isolated far at the back of the classroom behind all 3 student rows --- */}
+        {/* --- HERO BOY (center of Row 3) --- */}
         <DeskProp
           position={[0.0, 0, HERO_DESK_Z]}
           rotation={[0, 0, 0]}
@@ -459,7 +492,12 @@ export const ClassroomAllergyScene: React.FC = () => {
         />
 
         {/* --- ROW 1 (Front row, desk z = -4.45, student z = -3.72, spread x = ±2.85) --- */}
-        <DeskProp position={[-2.85, 0, -4.45]} rotation={[0, -0.03, 0]} supplyVariant={1} pencilColor="#6bbf8a" />
+        <DeskProp
+          position={[-2.85, 0, -4.45]}
+          rotation={[0, -0.03, 0]}
+          supplyVariant={1}
+          pencilColor="#6bbf8a"
+        />
         <GirlCharacter
           position={[-2.85, 0, -3.72]}
           rotation={[0, Math.PI - 0.06, 0]}
@@ -476,7 +514,12 @@ export const ClassroomAllergyScene: React.FC = () => {
           blinkSeed={17}
           idleBounce
         />
-        <DeskProp position={[0.0, 0, -4.45]} rotation={[0, 0.01, 0]} supplyVariant={2} pencilColor="#f4b942" />
+        <DeskProp
+          position={[0.0, 0, -4.45]}
+          rotation={[0, 0.01, 0]}
+          supplyVariant={2}
+          pencilColor="#f4b942"
+        />
         <ChibiCharacter
           position={[0.0, 0, -3.72]}
           rotation={[0, Math.PI, 0]}
@@ -493,7 +536,12 @@ export const ClassroomAllergyScene: React.FC = () => {
           blinkSeed={26}
           idleBounce
         />
-        <DeskProp position={[2.85, 0, -4.45]} rotation={[0, 0.02, 0]} supplyVariant={0} pencilColor="#5c9de6" />
+        <DeskProp
+          position={[2.85, 0, -4.45]}
+          rotation={[0, 0.02, 0]}
+          supplyVariant={0}
+          pencilColor="#5c9de6"
+        />
         <ChibiCharacter
           position={[2.85, 0, -3.72]}
           rotation={[0, Math.PI + 0.06, 0]}
@@ -512,7 +560,12 @@ export const ClassroomAllergyScene: React.FC = () => {
         />
 
         {/* --- ROW 2 (Middle row, desk z = -1.65, student z = -0.92, spread x = ±2.85) --- */}
-        <DeskProp position={[-2.85, 0, -1.65]} rotation={[0, 0.02, 0]} supplyVariant={2} pencilColor="#f4b942" />
+        <DeskProp
+          position={[-2.85, 0, -1.65]}
+          rotation={[0, 0.02, 0]}
+          supplyVariant={2}
+          pencilColor="#f4b942"
+        />
         <GirlCharacter
           position={[-2.85, 0, -0.92]}
           rotation={[0, Math.PI - 0.05, 0]}
@@ -529,7 +582,12 @@ export const ClassroomAllergyScene: React.FC = () => {
           blinkSeed={8}
           idleBounce
         />
-        <DeskProp position={[0.0, 0, -1.65]} rotation={[0, -0.02, 0]} supplyVariant={0} pencilColor="#f08a6b" />
+        <DeskProp
+          position={[0.0, 0, -1.65]}
+          rotation={[0, -0.02, 0]}
+          supplyVariant={0}
+          pencilColor="#f08a6b"
+        />
         <ChibiCharacter
           position={[0.0, 0, -0.92]}
           rotation={[0, Math.PI, 0]}
@@ -546,7 +604,12 @@ export const ClassroomAllergyScene: React.FC = () => {
           blinkSeed={11}
           idleBounce
         />
-        <DeskProp position={[2.85, 0, -1.65]} rotation={[0, 0.03, 0]} supplyVariant={1} pencilColor="#f4b942" />
+        <DeskProp
+          position={[2.85, 0, -1.65]}
+          rotation={[0, 0.03, 0]}
+          supplyVariant={1}
+          pencilColor="#f4b942"
+        />
         <GirlCharacter
           position={[2.85, 0, -0.92]}
           rotation={[0, Math.PI + 0.04, 0]}
@@ -565,7 +628,12 @@ export const ClassroomAllergyScene: React.FC = () => {
         />
 
         {/* --- ROW 3 (Back row, desk z = 1.15, student z = 1.88, hero boy sits in the center) --- */}
-        <DeskProp position={[-2.65, 0, 1.15]} rotation={[0, 0.05, 0]} supplyVariant={0} pencilColor="#f4b942" />
+        <DeskProp
+          position={[-2.65, 0, 1.15]}
+          rotation={[0, 0.05, 0]}
+          supplyVariant={0}
+          pencilColor="#f4b942"
+        />
         <GirlCharacter
           position={[-2.65, 0, 1.88]}
           rotation={[0, Math.PI - 0.05, 0]}
@@ -582,7 +650,12 @@ export const ClassroomAllergyScene: React.FC = () => {
           blinkSeed={3}
           idleBounce
         />
-        <DeskProp position={[2.65, 0, 1.15]} rotation={[0, -0.06, 0]} supplyVariant={1} pencilColor="#6bbf8a" />
+        <DeskProp
+          position={[2.65, 0, 1.15]}
+          rotation={[0, -0.06, 0]}
+          supplyVariant={1}
+          pencilColor="#6bbf8a"
+        />
         <ChibiCharacter
           position={[2.65, 0, 1.88]}
           rotation={[0, Math.PI + 0.08, 0]}

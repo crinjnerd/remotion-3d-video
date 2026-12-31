@@ -323,9 +323,9 @@ function getCameraShot(frame: number): Shot {
     };
   }
 
-  // Shot 2 (150..320): Medium shot facing the hero boy in Row 3 center (positioned in front of him
-  // clear of Row 2 students, rear wall & bulletin board behind him), showcasing his light brown skin,
-  // hazel allergy eyes, messy hair & desk pouch.
+  // Shot 2 (150..320): Wider medium shot facing the hero boy in Row 3 center (positioned back in the open
+  // aisle between Row 2 center and right, clear of all heads), showing his full desk, pouch, light brown
+  // skin, hazel allergy eyes, messy hair, and the rear wall & bulletin board behind him.
   if (frame < 320) {
     const t = interpolate(frame, [150, 320], [0, 1], {
       easing: Easing.inOut(Easing.cubic),
@@ -334,11 +334,11 @@ function getCameraShot(frame: number): Shot {
     });
     return {
       pos: [
-        interpolate(t, [0, 1], [0.95, 0.52]),
-        interpolate(t, [0, 1], [2.28, 2.12]),
-        interpolate(t, [0, 1], [-0.45, -0.1]),
+        interpolate(t, [0, 1], [1.65, 1.25]),
+        interpolate(t, [0, 1], [2.65, 2.42]),
+        interpolate(t, [0, 1], [-1.55, -1.15]),
       ],
-      target: [0.05, 1.62, HERO_BOY_Z - 0.25],
+      target: [0.0, 1.48, HERO_BOY_Z - 0.3],
     };
   }
 

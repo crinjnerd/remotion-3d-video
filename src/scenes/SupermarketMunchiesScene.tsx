@@ -275,9 +275,9 @@ function applyCameraForFrame(camera: Camera, frame: number): void {
       look = [-8.5, 1.5, 5.55];
       break;
     case 19:
-      // Tense standoff between Manager and Hero
-      pos = lerpVec([-12.35, 2.12, 6.25], [-12.0, 2.04, 6.1], t);
-      look = [-9.65, 1.55, 6.2];
+      // Tense standoff — zoomed out and clear of the snack cart so both faces are visible
+      pos = lerpVec([-10.1, 2.65, 2.8], [-9.95, 2.48, 3.3], t);
+      look = [-9.8, 1.52, 6.35];
       break;
     case 20:
       // Store manager pulls out his own vape & rips a massive blinker + exhale!

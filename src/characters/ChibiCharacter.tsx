@@ -155,10 +155,10 @@ export function applyEyeLidPose(
 ): void {
   const clampedUpper = Math.max(0, Math.min(1, upperLidVal));
   const clampedLower = Math.max(0, Math.min(1, lowerLidVal));
-  const upperRx = -Math.PI * 0.44 + clampedUpper * Math.PI * 0.86;
-  const lowerRx = Math.PI * 0.44 - clampedLower * Math.PI * 0.86;
+  const upperRx = -Math.PI * 0.46 + clampedUpper * Math.PI * 0.96;
+  const lowerRx = Math.PI * 0.46 - clampedLower * Math.PI * 0.92;
   const upperActive = clampedUpper > 0.015;
-  const lowerActive = clampedLower > 0.015 && clampedUpper < 0.82;
+  const lowerActive = clampedLower > 0.015;
 
   if (refs.upperGroup.current) {
     refs.upperGroup.current.rotation.x = upperRx;
@@ -167,10 +167,10 @@ export function applyEyeLidPose(
     refs.upperShellMesh.current.visible = upperActive;
   }
   if (refs.lashOuterGroup.current) {
-    refs.lashOuterGroup.current.rotation.x = upperRx * 0.82;
+    refs.lashOuterGroup.current.rotation.x = upperRx;
   }
   if (refs.lashInnerGroup.current) {
-    refs.lashInnerGroup.current.position.y = Math.sin(-upperRx * 0.18) * 0.02;
+    refs.lashInnerGroup.current.position.y = Math.sin(-upperRx * 0.14) * 0.014;
   }
   if (refs.lowerGroup.current) {
     refs.lowerGroup.current.visible = lowerActive;
@@ -337,10 +337,10 @@ export const GlossyBlueEye: React.FC<EyeProps> = ({
   );
 
   const irisGroupScale = 1 - clampedBloodshot * 0.14;
-  const upperRx = -Math.PI * 0.44 + clampedUpper * Math.PI * 0.86;
-  const lowerRx = Math.PI * 0.44 - clampedLower * Math.PI * 0.86;
+  const upperRx = -Math.PI * 0.46 + clampedUpper * Math.PI * 0.96;
+  const lowerRx = Math.PI * 0.46 - clampedLower * Math.PI * 0.92;
   const upperActive = clampedUpper > 0.015;
-  const lowerActive = clampedLower > 0.015 && clampedUpper < 0.82;
+  const lowerActive = clampedLower > 0.015;
 
   return (
     <group position={[0, 0, zOffset]} scale={[safeScale, safeScale, safeScale]}>
@@ -412,7 +412,7 @@ export const GlossyBlueEye: React.FC<EyeProps> = ({
       </group>
 
       {/* Dynamic hinged UPPER eyelid shell (kept mounted with visible flag to avoid blink churn) */}
-      <group scale={[0.206, 0.21, 0.128]}>
+      <group scale={[0.208, 0.212, 0.148]}>
         <group ref={lidRefs?.upperGroup} rotation={[upperRx, 0, 0]}>
           <mesh
             ref={lidRefs?.upperShellMesh}
@@ -434,10 +434,10 @@ export const GlossyBlueEye: React.FC<EyeProps> = ({
 
       {/* Optional flared cartoon eyelashes attached smoothly to upper eyelid angle */}
       {showEyelashes && (
-        <group ref={lidRefs?.lashOuterGroup} rotation={[upperRx * 0.82, 0, 0]}>
+        <group ref={lidRefs?.lashOuterGroup} rotation={[upperRx, 0, 0]}>
           <group
             ref={lidRefs?.lashInnerGroup}
-            position={[0, Math.sin(-upperRx * 0.18) * 0.02, 0.05]}
+            position={[0, Math.sin(-upperRx * 0.14) * 0.014, 0.05]}
           >
             <mesh
               position={[side * 0.185, 0.095, 0]}
@@ -465,7 +465,7 @@ export const GlossyBlueEye: React.FC<EyeProps> = ({
       <group
         ref={lidRefs?.lowerGroup}
         visible={lowerActive}
-        scale={[0.206, 0.21, 0.125]}
+        scale={[0.208, 0.212, 0.144]}
         rotation={[lowerRx, 0, 0]}
       >
         <mesh geometry={SHARED_GEO.eyeLowerLidShell} material={lidMat} />
@@ -749,7 +749,7 @@ const ChibiFrameAnimator: React.FC<ChibiFrameAnimatorProps> = ({
     const resolvedLower =
       lowerLid !== undefined
         ? Math.max(0, Math.min(1, lowerLid))
-        : clampedSquint * 0.35;
+        : Math.max(clampedSquint * 0.28, clampedBlink * 0.22);
 
     applyEyeLidPose(leftEyeRefs, resolvedUpper, resolvedLower);
     applyEyeLidPose(rightEyeRefs, resolvedUpper, resolvedLower);
@@ -876,8 +876,16 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
       []
     );
 
+    const currentFrame = useCurrentFrame();
+    const { fps: currentFps } = useVideoConfig();
     const clampedSquint = Math.max(0, Math.min(1, squint));
-    const clampedClose = Math.max(0, Math.min(1, eyelidClose));
+    const currentBlink = autoBlink
+      ? computeAutoBlink(currentFrame, currentFps, blinkSeed)
+      : 0;
+    const clampedClose = Math.max(
+      0,
+      Math.min(1, Math.max(eyelidClose, currentBlink))
+    );
     const initialUpperLid =
       upperLid !== undefined
         ? Math.max(0, Math.min(1, upperLid))
@@ -885,7 +893,7 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
     const initialLowerLid =
       lowerLid !== undefined
         ? Math.max(0, Math.min(1, lowerLid))
-        : clampedSquint * 0.35;
+        : Math.max(clampedSquint * 0.28, clampedClose * 0.22);
     const bloodshotAmount =
       typeof bloodshot === 'boolean'
         ? bloodshot

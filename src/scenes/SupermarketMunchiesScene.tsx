@@ -1083,7 +1083,7 @@ export const SupermarketMunchiesScene: React.FC = () => {
       {/* Synced vape inhale/exhale SFX */}
       {vapeSfxFrames.map((sf, idx) => (
         <Sequence key={`vape-sfx-${idx}`} from={sf} durationInFrames={135}>
-          <Audio src={staticFile('audio/sm-sfx-vape.mp3')} volume={0.55} />
+          <Audio src={staticFile('audio/sm-sfx-vape.mp3')} volume={0.2} />
         </Sequence>
       ))}
 

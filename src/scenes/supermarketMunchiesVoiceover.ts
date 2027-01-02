@@ -19,102 +19,102 @@ export interface VapeHitWindow {
   character: 'hero' | 'friend' | 'manager';
 }
 
-// Full 22-beat SupermarketMunchies script @ 60fps (6759 frames = 112.65s)
+// Full 22-beat SupermarketMunchies script @ 60fps (7275 frames = 121.25s)
 // Voices: Narrator=Eric, Hero=Liam, Friend=Will, Grandma=Matilda, Cashier=Laura, Manager=Bill
 export const SUPERMARKET_TIMINGS = {
-  totalFrames: 6759,
-  bgmStopFrame: 4340,
-  bgmResumeFrame: 5754,
+  totalFrames: 7275,
+  bgmStopFrame: 4640,
+  bgmResumeFrame: 6240,
 } as const;
 
 export const BEAT_TIMINGS: Record<number, BeatRange> = {
   "1": {
     "start": 0,
-    "end": 361
+    "end": 372
   },
   "2": {
-    "start": 361,
-    "end": 849
+    "start": 372,
+    "end": 904
   },
   "3": {
-    "start": 849,
-    "end": 1047
+    "start": 904,
+    "end": 1114
   },
   "4": {
-    "start": 1047,
-    "end": 1326
+    "start": 1114,
+    "end": 1393
   },
   "5": {
-    "start": 1326,
-    "end": 1591
+    "start": 1393,
+    "end": 1658
   },
   "6": {
-    "start": 1591,
-    "end": 2044
+    "start": 1658,
+    "end": 2111
   },
   "7": {
-    "start": 2044,
-    "end": 2381
+    "start": 2111,
+    "end": 2523
   },
   "8": {
-    "start": 2381,
-    "end": 2668
+    "start": 2523,
+    "end": 2810
   },
   "9": {
-    "start": 2668,
-    "end": 2974
+    "start": 2810,
+    "end": 3152
   },
   "10": {
-    "start": 2974,
-    "end": 3360
+    "start": 3152,
+    "end": 3558
   },
   "11": {
-    "start": 3360,
-    "end": 3689
+    "start": 3558,
+    "end": 3898
   },
   "12": {
-    "start": 3689,
-    "end": 3921
+    "start": 3898,
+    "end": 4141
   },
   "13": {
-    "start": 3921,
-    "end": 4103
+    "start": 4141,
+    "end": 4384
   },
   "14": {
-    "start": 4103,
-    "end": 4340
+    "start": 4384,
+    "end": 4640
   },
   "15": {
-    "start": 4340,
-    "end": 4544
+    "start": 4640,
+    "end": 4838
   },
   "16": {
-    "start": 4544,
-    "end": 4702
+    "start": 4838,
+    "end": 4996
   },
   "17": {
-    "start": 4702,
-    "end": 5016
+    "start": 4996,
+    "end": 5310
   },
   "18": {
-    "start": 5016,
-    "end": 5189
+    "start": 5310,
+    "end": 5497
   },
   "19": {
-    "start": 5189,
-    "end": 5433
+    "start": 5497,
+    "end": 5849
   },
   "20": {
-    "start": 5433,
-    "end": 5754
+    "start": 5849,
+    "end": 6240
   },
   "21": {
-    "start": 5754,
-    "end": 6218
+    "start": 6240,
+    "end": 6704
   },
   "22": {
-    "start": 6218,
-    "end": 6759
+    "start": 6704,
+    "end": 7275
   }
 };
 
@@ -125,27 +125,27 @@ export const VAPE_HIT_WINDOWS: Record<string, VapeHitWindow> = {
     "character": "hero"
   },
   "b02Friend": {
-    "start": 373,
+    "start": 384,
     "duration": 155,
     "character": "friend"
   },
   "b06Friend": {
-    "start": 1609,
+    "start": 1676,
     "duration": 155,
     "character": "friend"
   },
   "b11Hero": {
-    "start": 3455,
+    "start": 3653,
     "duration": 155,
     "character": "hero"
   },
   "b20Manager": {
-    "start": 5511,
+    "start": 5927,
     "duration": 170,
     "character": "manager"
   },
   "b22Hero": {
-    "start": 6502,
+    "start": 7018,
     "duration": 155,
     "character": "hero"
   }
@@ -155,22 +155,22 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   {
     "fileName": "sm-beat-01.mp3",
     "startFrame": 0,
-    "durationFrames": 292,
+    "durationFrames": 303,
     "volume": 1.0,
     "beat": 1,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-02a.mp3",
-    "startFrame": 361,
-    "durationFrames": 248,
+    "startFrame": 372,
+    "durationFrames": 292,
     "volume": 1.0,
     "beat": 2,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-02b.mp3",
-    "startFrame": 654,
+    "startFrame": 709,
     "durationFrames": 173,
     "volume": 1.0,
     "beat": 2,
@@ -178,15 +178,15 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-03.mp3",
-    "startFrame": 849,
-    "durationFrames": 178,
+    "startFrame": 904,
+    "durationFrames": 190,
     "volume": 1.0,
     "beat": 3,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-04.mp3",
-    "startFrame": 1047,
+    "startFrame": 1114,
     "durationFrames": 259,
     "volume": 1.0,
     "beat": 4,
@@ -194,7 +194,7 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-05.mp3",
-    "startFrame": 1326,
+    "startFrame": 1393,
     "durationFrames": 245,
     "volume": 1.0,
     "beat": 5,
@@ -202,7 +202,7 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-06a.mp3",
-    "startFrame": 1591,
+    "startFrame": 1658,
     "durationFrames": 223,
     "volume": 1.0,
     "beat": 6,
@@ -210,7 +210,7 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-06b.mp3",
-    "startFrame": 1852,
+    "startFrame": 1919,
     "durationFrames": 170,
     "volume": 1.0,
     "beat": 6,
@@ -218,15 +218,15 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-07.mp3",
-    "startFrame": 2044,
-    "durationFrames": 317,
+    "startFrame": 2111,
+    "durationFrames": 392,
     "volume": 1.0,
     "beat": 7,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-08.mp3",
-    "startFrame": 2381,
+    "startFrame": 2523,
     "durationFrames": 267,
     "volume": 1.0,
     "beat": 8,
@@ -234,15 +234,15 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-09a.mp3",
-    "startFrame": 2668,
-    "durationFrames": 131,
+    "startFrame": 2810,
+    "durationFrames": 167,
     "volume": 1.0,
     "beat": 9,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-09b.mp3",
-    "startFrame": 2809,
+    "startFrame": 2987,
     "durationFrames": 145,
     "volume": 1.0,
     "beat": 9,
@@ -250,15 +250,15 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-10a.mp3",
-    "startFrame": 2974,
-    "durationFrames": 153,
+    "startFrame": 3152,
+    "durationFrames": 173,
     "volume": 1.0,
     "beat": 10,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-10b.mp3",
-    "startFrame": 3137,
+    "startFrame": 3335,
     "durationFrames": 201,
     "volume": 1.0,
     "beat": 10,
@@ -266,47 +266,47 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-11.mp3",
-    "startFrame": 3360,
-    "durationFrames": 262,
+    "startFrame": 3558,
+    "durationFrames": 273,
     "volume": 1.0,
     "beat": 11,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-12.mp3",
-    "startFrame": 3689,
-    "durationFrames": 212,
+    "startFrame": 3898,
+    "durationFrames": 223,
     "volume": 1.0,
     "beat": 12,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-13.mp3",
-    "startFrame": 3921,
-    "durationFrames": 162,
+    "startFrame": 4141,
+    "durationFrames": 223,
     "volume": 1.0,
     "beat": 13,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-14.mp3",
-    "startFrame": 4103,
-    "durationFrames": 215,
+    "startFrame": 4384,
+    "durationFrames": 234,
     "volume": 1.0,
     "beat": 14,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-15.mp3",
-    "startFrame": 4340,
-    "durationFrames": 176,
+    "startFrame": 4640,
+    "durationFrames": 170,
     "volume": 1.0,
     "beat": 15,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-16.mp3",
-    "startFrame": 4544,
+    "startFrame": 4838,
     "durationFrames": 140,
     "volume": 1.0,
     "beat": 16,
@@ -314,7 +314,7 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-17.mp3",
-    "startFrame": 4702,
+    "startFrame": 4996,
     "durationFrames": 292,
     "volume": 1.0,
     "beat": 17,
@@ -322,31 +322,31 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-18.mp3",
-    "startFrame": 5016,
-    "durationFrames": 153,
+    "startFrame": 5310,
+    "durationFrames": 167,
     "volume": 1.0,
     "beat": 18,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-19.mp3",
-    "startFrame": 5189,
-    "durationFrames": 220,
+    "startFrame": 5497,
+    "durationFrames": 328,
     "volume": 1.0,
     "beat": 19,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-20.mp3",
-    "startFrame": 5433,
-    "durationFrames": 242,
+    "startFrame": 5849,
+    "durationFrames": 312,
     "volume": 1.0,
     "beat": 20,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-21.mp3",
-    "startFrame": 5754,
+    "startFrame": 6240,
     "durationFrames": 442,
     "volume": 1.0,
     "beat": 21,
@@ -354,15 +354,15 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
   },
   {
     "fileName": "sm-beat-22a.mp3",
-    "startFrame": 6218,
-    "durationFrames": 248,
+    "startFrame": 6704,
+    "durationFrames": 278,
     "volume": 1.0,
     "beat": 22,
     "role": "narrator"
   },
   {
     "fileName": "sm-beat-22b.mp3",
-    "startFrame": 6478,
+    "startFrame": 6994,
     "durationFrames": 176,
     "volume": 1.0,
     "beat": 22,
@@ -373,7 +373,7 @@ export const SUPERMARKET_CLIPS: SupermarketVoiceoverClip[] = [
 export const CAPTION_CHUNKS: CaptionChunk[] = [
   {
     "startFrame": 0,
-    "endFrame": 56,
+    "endFrame": 65,
     "words": [
       {
         "word": "You're",
@@ -382,2340 +382,2340 @@ export const CAPTION_CHUNKS: CaptionChunk[] = [
       },
       {
         "word": "so",
-        "startFrame": 20,
-        "endFrame": 29
+        "startFrame": 22,
+        "endFrame": 36
       },
       {
         "word": "fucking",
-        "startFrame": 33,
-        "endFrame": 52
+        "startFrame": 41,
+        "endFrame": 61
       }
     ]
   },
   {
-    "startFrame": 56,
-    "endFrame": 87,
+    "startFrame": 64,
+    "endFrame": 92,
     "words": [
       {
         "word": "fried",
-        "startFrame": 56,
-        "endFrame": 72
+        "startFrame": 64,
+        "endFrame": 78
       },
       {
         "word": "in",
-        "startFrame": 74,
-        "endFrame": 77
+        "startFrame": 79,
+        "endFrame": 82
       },
       {
         "word": "the",
-        "startFrame": 79,
-        "endFrame": 83
+        "startFrame": 84,
+        "endFrame": 88
       }
     ]
   },
   {
-    "startFrame": 85,
-    "endFrame": 178,
+    "startFrame": 91,
+    "endFrame": 189,
     "words": [
       {
         "word": "Supermart",
-        "startFrame": 85,
-        "endFrame": 113
+        "startFrame": 91,
+        "endFrame": 118
       },
       {
         "word": "parking",
-        "startFrame": 116,
-        "endFrame": 137
+        "startFrame": 121,
+        "endFrame": 139
       },
       {
         "word": "lot,",
-        "startFrame": 139,
+        "startFrame": 143,
         "endFrame": 161
       }
     ]
   },
   {
-    "startFrame": 178,
-    "endFrame": 216,
+    "startFrame": 192,
+    "endFrame": 230,
     "words": [
       {
         "word": "you",
-        "startFrame": 178,
-        "endFrame": 184
+        "startFrame": 192,
+        "endFrame": 197
       },
       {
         "word": "forgot",
-        "startFrame": 189,
-        "endFrame": 204
+        "startFrame": 202,
+        "endFrame": 218
       },
       {
         "word": "why",
-        "startFrame": 206,
-        "endFrame": 212
+        "startFrame": 220,
+        "endFrame": 226
       }
     ]
   },
   {
-    "startFrame": 215,
-    "endFrame": 261,
+    "startFrame": 228,
+    "endFrame": 269,
     "words": [
       {
         "word": "you",
-        "startFrame": 215,
-        "endFrame": 220
+        "startFrame": 228,
+        "endFrame": 233
       },
       {
         "word": "even",
-        "startFrame": 224,
-        "endFrame": 235
+        "startFrame": 237,
+        "endFrame": 247
       },
       {
         "word": "drove",
-        "startFrame": 238,
-        "endFrame": 257
+        "startFrame": 249,
+        "endFrame": 265
       }
     ]
   },
   {
-    "startFrame": 260,
-    "endFrame": 294,
+    "startFrame": 267,
+    "endFrame": 305,
     "words": [
       {
         "word": "here.",
-        "startFrame": 260,
-        "endFrame": 290
+        "startFrame": 267,
+        "endFrame": 301
       }
     ]
   },
   {
-    "startFrame": 361,
-    "endFrame": 408,
+    "startFrame": 372,
+    "endFrame": 424,
     "words": [
       {
         "word": "Your",
-        "startFrame": 361,
-        "endFrame": 374
+        "startFrame": 372,
+        "endFrame": 385
       },
       {
         "word": "friend",
-        "startFrame": 377,
-        "endFrame": 388
+        "startFrame": 388,
+        "endFrame": 401
       },
       {
         "word": "rips",
-        "startFrame": 391,
-        "endFrame": 404
+        "startFrame": 405,
+        "endFrame": 420
       }
     ]
   },
   {
-    "startFrame": 406,
-    "endFrame": 456,
+    "startFrame": 423,
+    "endFrame": 493,
     "words": [
       {
         "word": "a",
-        "startFrame": 406,
-        "endFrame": 409
+        "startFrame": 423,
+        "endFrame": 426
       },
       {
         "word": "blinker,",
-        "startFrame": 410,
-        "endFrame": 433
+        "startFrame": 429,
+        "endFrame": 462
       },
       {
         "word": "blows",
-        "startFrame": 436,
-        "endFrame": 452
+        "startFrame": 471,
+        "endFrame": 489
       }
     ]
   },
   {
-    "startFrame": 454,
-    "endFrame": 488,
+    "startFrame": 492,
+    "endFrame": 529,
     "words": [
       {
         "word": "a",
-        "startFrame": 454,
-        "endFrame": 457
+        "startFrame": 492,
+        "endFrame": 495
       },
       {
         "word": "cloud",
-        "startFrame": 459,
-        "endFrame": 475
+        "startFrame": 497,
+        "endFrame": 513
       },
       {
         "word": "into",
-        "startFrame": 477,
-        "endFrame": 484
+        "startFrame": 516,
+        "endFrame": 525
       }
     ]
   },
   {
-    "startFrame": 487,
-    "endFrame": 525,
+    "startFrame": 529,
+    "endFrame": 581,
     "words": [
       {
         "word": "the",
-        "startFrame": 487,
-        "endFrame": 491
+        "startFrame": 529,
+        "endFrame": 533
       },
       {
         "word": "sky,",
-        "startFrame": 493,
-        "endFrame": 514
+        "startFrame": 535,
+        "endFrame": 564
       },
       {
         "word": "and",
-        "startFrame": 516,
-        "endFrame": 521
+        "startFrame": 568,
+        "endFrame": 577
       }
     ]
   },
   {
-    "startFrame": 524,
-    "endFrame": 561,
+    "startFrame": 580,
+    "endFrame": 618,
     "words": [
       {
         "word": "looks",
-        "startFrame": 524,
-        "endFrame": 537
+        "startFrame": 580,
+        "endFrame": 591
       },
       {
         "word": "dead",
-        "startFrame": 541,
-        "endFrame": 553
+        "startFrame": 596,
+        "endFrame": 609
       },
       {
         "word": "in",
-        "startFrame": 554,
-        "endFrame": 557
+        "startFrame": 610,
+        "endFrame": 614
       }
     ]
   },
   {
-    "startFrame": 560,
-    "endFrame": 610,
+    "startFrame": 616,
+    "endFrame": 666,
     "words": [
       {
         "word": "your",
-        "startFrame": 560,
-        "endFrame": 567
+        "startFrame": 616,
+        "endFrame": 623
       },
       {
         "word": "soul.",
-        "startFrame": 570,
-        "endFrame": 606
+        "startFrame": 626,
+        "endFrame": 662
       }
     ]
   },
   {
-    "startFrame": 654,
-    "endFrame": 697,
+    "startFrame": 709,
+    "endFrame": 752,
     "words": [
       {
         "word": "Bro...",
-        "startFrame": 654,
-        "endFrame": 678
+        "startFrame": 709,
+        "endFrame": 733
       }
     ]
   },
   {
-    "startFrame": 697,
-    "endFrame": 739,
+    "startFrame": 752,
+    "endFrame": 794,
     "words": [
       {
         "word": "my",
-        "startFrame": 697,
-        "endFrame": 703
+        "startFrame": 752,
+        "endFrame": 758
       },
       {
         "word": "stomach",
-        "startFrame": 706,
-        "endFrame": 725
+        "startFrame": 761,
+        "endFrame": 780
       },
       {
         "word": "just",
-        "startFrame": 727,
-        "endFrame": 735
+        "startFrame": 782,
+        "endFrame": 790
       }
     ]
   },
   {
-    "startFrame": 739,
-    "endFrame": 828,
+    "startFrame": 794,
+    "endFrame": 883,
     "words": [
       {
         "word": "growled",
-        "startFrame": 739,
-        "endFrame": 765
+        "startFrame": 794,
+        "endFrame": 820
       },
       {
         "word": "in",
-        "startFrame": 767,
-        "endFrame": 770
+        "startFrame": 822,
+        "endFrame": 825
       },
       {
         "word": "cursive.",
-        "startFrame": 775,
-        "endFrame": 824
+        "startFrame": 830,
+        "endFrame": 879
       }
     ]
   },
   {
-    "startFrame": 849,
-    "endFrame": 882,
+    "startFrame": 904,
+    "endFrame": 939,
     "words": [
       {
         "word": "The",
-        "startFrame": 849,
-        "endFrame": 857
+        "startFrame": 904,
+        "endFrame": 913
       },
       {
         "word": "plan",
-        "startFrame": 860,
-        "endFrame": 871
+        "startFrame": 916,
+        "endFrame": 928
       },
       {
         "word": "is",
-        "startFrame": 875,
-        "endFrame": 878
+        "startFrame": 931,
+        "endFrame": 935
       }
     ]
   },
   {
-    "startFrame": 880,
-    "endFrame": 903,
+    "startFrame": 938,
+    "endFrame": 964,
     "words": [
       {
         "word": "simple.",
-        "startFrame": 880,
-        "endFrame": 899
+        "startFrame": 938,
+        "endFrame": 960
       }
     ]
   },
   {
-    "startFrame": 901,
-    "endFrame": 956,
+    "startFrame": 963,
+    "endFrame": 1027,
     "words": [
       {
         "word": "Grab",
-        "startFrame": 901,
-        "endFrame": 916
+        "startFrame": 963,
+        "endFrame": 978
       },
       {
         "word": "one",
-        "startFrame": 921,
-        "endFrame": 930
+        "startFrame": 983,
+        "endFrame": 991
       },
       {
         "word": "water,",
-        "startFrame": 932,
-        "endFrame": 951
+        "startFrame": 993,
+        "endFrame": 1014
       }
     ]
   },
   {
-    "startFrame": 956,
-    "endFrame": 1029,
+    "startFrame": 1027,
+    "endFrame": 1095,
     "words": [
       {
         "word": "leave",
-        "startFrame": 956,
-        "endFrame": 971
+        "startFrame": 1027,
+        "endFrame": 1040
       },
       {
         "word": "immediately.",
-        "startFrame": 973,
-        "endFrame": 1025
+        "startFrame": 1041,
+        "endFrame": 1091
       }
     ]
   },
   {
-    "startFrame": 1047,
-    "endFrame": 1087,
+    "startFrame": 1114,
+    "endFrame": 1152,
     "words": [
       {
         "word": "Then",
-        "startFrame": 1047,
-        "endFrame": 1060
+        "startFrame": 1114,
+        "endFrame": 1125
       },
       {
         "word": "you",
-        "startFrame": 1063,
-        "endFrame": 1068
+        "startFrame": 1128,
+        "endFrame": 1132
       },
       {
         "word": "step",
-        "startFrame": 1071,
-        "endFrame": 1083
+        "startFrame": 1135,
+        "endFrame": 1147
       }
     ]
   },
   {
-    "startFrame": 1086,
-    "endFrame": 1179,
+    "startFrame": 1152,
+    "endFrame": 1237,
     "words": [
       {
         "word": "into",
-        "startFrame": 1086,
-        "endFrame": 1096
+        "startFrame": 1152,
+        "endFrame": 1161
       },
       {
         "word": "Aisle",
-        "startFrame": 1101,
-        "endFrame": 1119
+        "startFrame": 1166,
+        "endFrame": 1184
       },
       {
         "word": "Two...",
-        "startFrame": 1122,
-        "endFrame": 1156
+        "startFrame": 1186,
+        "endFrame": 1218
       }
     ]
   },
   {
-    "startFrame": 1179,
-    "endFrame": 1221,
+    "startFrame": 1237,
+    "endFrame": 1284,
     "words": [
       {
         "word": "and",
-        "startFrame": 1179,
-        "endFrame": 1188
+        "startFrame": 1237,
+        "endFrame": 1246
       },
       {
         "word": "the",
-        "startFrame": 1191,
-        "endFrame": 1195
+        "startFrame": 1248,
+        "endFrame": 1253
       },
       {
         "word": "munchies",
-        "startFrame": 1197,
-        "endFrame": 1217
+        "startFrame": 1256,
+        "endFrame": 1280
       }
     ]
   },
   {
-    "startFrame": 1220,
-    "endFrame": 1245,
+    "startFrame": 1283,
+    "endFrame": 1316,
     "words": [
       {
         "word": "hit",
-        "startFrame": 1220,
-        "endFrame": 1226
+        "startFrame": 1283,
+        "endFrame": 1294
       },
       {
         "word": "like",
-        "startFrame": 1228,
-        "endFrame": 1236
+        "startFrame": 1298,
+        "endFrame": 1307
       },
       {
         "word": "a",
-        "startFrame": 1237,
-        "endFrame": 1240
+        "startFrame": 1309,
+        "endFrame": 1312
       }
     ]
   },
   {
-    "startFrame": 1245,
-    "endFrame": 1307,
+    "startFrame": 1315,
+    "endFrame": 1374,
     "words": [
       {
         "word": "freight",
-        "startFrame": 1245,
-        "endFrame": 1264
+        "startFrame": 1315,
+        "endFrame": 1330
       },
       {
         "word": "train.",
-        "startFrame": 1266,
-        "endFrame": 1303
+        "startFrame": 1332,
+        "endFrame": 1370
       }
     ]
   },
   {
-    "startFrame": 1326,
-    "endFrame": 1378,
+    "startFrame": 1393,
+    "endFrame": 1445,
     "words": [
       {
         "word": "Wait...",
-        "startFrame": 1326,
-        "endFrame": 1351
+        "startFrame": 1393,
+        "endFrame": 1418
       }
     ]
   },
   {
-    "startFrame": 1378,
-    "endFrame": 1409,
+    "startFrame": 1445,
+    "endFrame": 1476,
     "words": [
       {
         "word": "why",
-        "startFrame": 1378,
-        "endFrame": 1387
+        "startFrame": 1445,
+        "endFrame": 1454
       },
       {
         "word": "do",
-        "startFrame": 1389,
-        "endFrame": 1393
+        "startFrame": 1456,
+        "endFrame": 1460
       },
       {
         "word": "these",
-        "startFrame": 1396,
-        "endFrame": 1405
+        "startFrame": 1463,
+        "endFrame": 1472
       }
     ]
   },
   {
-    "startFrame": 1409,
-    "endFrame": 1460,
+    "startFrame": 1476,
+    "endFrame": 1527,
     "words": [
       {
         "word": "nacho",
-        "startFrame": 1409,
-        "endFrame": 1427
+        "startFrame": 1476,
+        "endFrame": 1494
       },
       {
         "word": "chips",
-        "startFrame": 1430,
-        "endFrame": 1445
+        "startFrame": 1497,
+        "endFrame": 1512
       },
       {
         "word": "look",
-        "startFrame": 1448,
-        "endFrame": 1456
+        "startFrame": 1515,
+        "endFrame": 1523
       }
     ]
   },
   {
-    "startFrame": 1459,
-    "endFrame": 1500,
+    "startFrame": 1526,
+    "endFrame": 1567,
     "words": [
       {
         "word": "like",
-        "startFrame": 1459,
-        "endFrame": 1466
+        "startFrame": 1526,
+        "endFrame": 1533
       },
       {
         "word": "they're",
-        "startFrame": 1467,
-        "endFrame": 1478
+        "startFrame": 1534,
+        "endFrame": 1545
       },
       {
         "word": "calling",
-        "startFrame": 1480,
-        "endFrame": 1496
+        "startFrame": 1547,
+        "endFrame": 1563
       }
     ]
   },
   {
-    "startFrame": 1499,
-    "endFrame": 1572,
+    "startFrame": 1566,
+    "endFrame": 1639,
     "words": [
       {
         "word": "my",
-        "startFrame": 1499,
-        "endFrame": 1503
+        "startFrame": 1566,
+        "endFrame": 1570
       },
       {
         "word": "government",
-        "startFrame": 1508,
-        "endFrame": 1529
+        "startFrame": 1575,
+        "endFrame": 1596
       },
       {
         "word": "name?",
-        "startFrame": 1532,
-        "endFrame": 1568
+        "startFrame": 1599,
+        "endFrame": 1635
       }
     ]
   },
   {
-    "startFrame": 1591,
-    "endFrame": 1637,
+    "startFrame": 1658,
+    "endFrame": 1703,
     "words": [
       {
         "word": "Your",
-        "startFrame": 1591,
-        "endFrame": 1603
+        "startFrame": 1658,
+        "endFrame": 1671
       },
       {
         "word": "friend",
-        "startFrame": 1606,
-        "endFrame": 1619
+        "startFrame": 1673,
+        "endFrame": 1685
       },
       {
         "word": "isn't",
-        "startFrame": 1622,
-        "endFrame": 1633
+        "startFrame": 1688,
+        "endFrame": 1699
       }
     ]
   },
   {
-    "startFrame": 1636,
-    "endFrame": 1659,
+    "startFrame": 1702,
+    "endFrame": 1746,
     "words": [
       {
         "word": "helping.",
-        "startFrame": 1636,
-        "endFrame": 1655
+        "startFrame": 1702,
+        "endFrame": 1731
       }
     ]
   },
   {
-    "startFrame": 1656,
-    "endFrame": 1711,
+    "startFrame": 1746,
+    "endFrame": 1794,
     "words": [
       {
         "word": "He's",
-        "startFrame": 1656,
-        "endFrame": 1666
+        "startFrame": 1746,
+        "endFrame": 1757
       },
       {
         "word": "already",
-        "startFrame": 1670,
-        "endFrame": 1689
+        "startFrame": 1759,
+        "endFrame": 1774
       },
       {
         "word": "ripping",
-        "startFrame": 1692,
-        "endFrame": 1707
+        "startFrame": 1776,
+        "endFrame": 1790
       }
     ]
   },
   {
-    "startFrame": 1710,
-    "endFrame": 1759,
+    "startFrame": 1793,
+    "endFrame": 1828,
     "words": [
       {
         "word": "the",
-        "startFrame": 1710,
-        "endFrame": 1714
+        "startFrame": 1793,
+        "endFrame": 1797
       },
       {
         "word": "pen",
-        "startFrame": 1717,
-        "endFrame": 1734
+        "startFrame": 1799,
+        "endFrame": 1808
       },
       {
         "word": "behind",
-        "startFrame": 1739,
-        "endFrame": 1755
+        "startFrame": 1811,
+        "endFrame": 1824
       }
     ]
   },
   {
-    "startFrame": 1757,
-    "endFrame": 1815,
+    "startFrame": 1827,
+    "endFrame": 1882,
     "words": [
       {
         "word": "the",
-        "startFrame": 1757,
-        "endFrame": 1762
+        "startFrame": 1827,
+        "endFrame": 1831
       },
       {
         "word": "Cheetos.",
-        "startFrame": 1764,
-        "endFrame": 1811
+        "startFrame": 1832,
+        "endFrame": 1878
       }
     ]
   },
   {
-    "startFrame": 1852,
-    "endFrame": 1910,
+    "startFrame": 1919,
+    "endFrame": 1977,
     "words": [
       {
         "word": "Get",
-        "startFrame": 1852,
-        "endFrame": 1865
+        "startFrame": 1919,
+        "endFrame": 1932
       },
       {
         "word": "four",
-        "startFrame": 1869,
-        "endFrame": 1882
+        "startFrame": 1936,
+        "endFrame": 1949
       },
       {
         "word": "bags,",
-        "startFrame": 1886,
-        "endFrame": 1906
+        "startFrame": 1953,
+        "endFrame": 1973
       }
     ]
   },
   {
-    "startFrame": 1907,
-    "endFrame": 1928,
+    "startFrame": 1974,
+    "endFrame": 1995,
     "words": [
       {
         "word": "bro.",
-        "startFrame": 1907,
-        "endFrame": 1924
+        "startFrame": 1974,
+        "endFrame": 1991
       }
     ]
   },
   {
-    "startFrame": 1926,
-    "endFrame": 1972,
+    "startFrame": 1993,
+    "endFrame": 2039,
     "words": [
       {
         "word": "It's",
-        "startFrame": 1926,
-        "endFrame": 1936
+        "startFrame": 1993,
+        "endFrame": 2003
       },
       {
         "word": "basically",
-        "startFrame": 1938,
-        "endFrame": 1963
+        "startFrame": 2005,
+        "endFrame": 2030
       },
       {
         "word": "a",
-        "startFrame": 1965,
-        "endFrame": 1968
+        "startFrame": 2032,
+        "endFrame": 2035
       }
     ]
   },
   {
-    "startFrame": 1970,
-    "endFrame": 2023,
+    "startFrame": 2037,
+    "endFrame": 2090,
     "words": [
       {
         "word": "vegetable.",
-        "startFrame": 1970,
-        "endFrame": 2019
+        "startFrame": 2037,
+        "endFrame": 2086
       }
     ]
   },
   {
-    "startFrame": 2044,
-    "endFrame": 2091,
+    "startFrame": 2111,
+    "endFrame": 2162,
     "words": [
       {
         "word": "Two",
-        "startFrame": 2044,
-        "endFrame": 2054
+        "startFrame": 2111,
+        "endFrame": 2124
       },
       {
         "word": "minutes",
-        "startFrame": 2057,
-        "endFrame": 2070
-      },
-      {
-        "word": "later,",
-        "startFrame": 2073,
-        "endFrame": 2087
-      }
-    ]
-  },
-  {
-    "startFrame": 2089,
-    "endFrame": 2126,
-    "words": [
-      {
-        "word": "you've",
-        "startFrame": 2089,
-        "endFrame": 2098
-      },
-      {
-        "word": "got",
-        "startFrame": 2100,
-        "endFrame": 2108
-      },
-      {
-        "word": "six",
-        "startFrame": 2111,
-        "endFrame": 2122
-      }
-    ]
-  },
-  {
-    "startFrame": 2125,
-    "endFrame": 2172,
-    "words": [
-      {
-        "word": "bags",
-        "startFrame": 2125,
+        "startFrame": 2127,
         "endFrame": 2141
       },
       {
+        "word": "later,",
+        "startFrame": 2144,
+        "endFrame": 2158
+      }
+    ]
+  },
+  {
+    "startFrame": 2160,
+    "endFrame": 2203,
+    "words": [
+      {
+        "word": "you've",
+        "startFrame": 2160,
+        "endFrame": 2170
+      },
+      {
+        "word": "got",
+        "startFrame": 2172,
+        "endFrame": 2181
+      },
+      {
+        "word": "six",
+        "startFrame": 2185,
+        "endFrame": 2199
+      }
+    ]
+  },
+  {
+    "startFrame": 2203,
+    "endFrame": 2275,
+    "words": [
+      {
+        "word": "bags",
+        "startFrame": 2203,
+        "endFrame": 2220
+      },
+      {
         "word": "of",
-        "startFrame": 2143,
-        "endFrame": 2146
+        "startFrame": 2222,
+        "endFrame": 2225
       },
       {
         "word": "chips,",
-        "startFrame": 2148,
-        "endFrame": 2168
+        "startFrame": 2229,
+        "endFrame": 2260
       }
     ]
   },
   {
-    "startFrame": 2170,
-    "endFrame": 2214,
+    "startFrame": 2275,
+    "endFrame": 2328,
     "words": [
       {
         "word": "three",
-        "startFrame": 2170,
-        "endFrame": 2183
+        "startFrame": 2275,
+        "endFrame": 2289
       },
       {
         "word": "boxes",
-        "startFrame": 2185,
-        "endFrame": 2205
+        "startFrame": 2291,
+        "endFrame": 2317
       },
       {
         "word": "of",
-        "startFrame": 2207,
-        "endFrame": 2210
+        "startFrame": 2320,
+        "endFrame": 2323
       }
     ]
   },
   {
-    "startFrame": 2213,
-    "endFrame": 2258,
+    "startFrame": 2328,
+    "endFrame": 2390,
     "words": [
       {
         "word": "cereal,",
-        "startFrame": 2213,
-        "endFrame": 2237
+        "startFrame": 2328,
+        "endFrame": 2364
       },
       {
         "word": "and",
-        "startFrame": 2240,
-        "endFrame": 2248
+        "startFrame": 2372,
+        "endFrame": 2380
       },
       {
         "word": "a",
-        "startFrame": 2251,
-        "endFrame": 2254
+        "startFrame": 2383,
+        "endFrame": 2386
       }
     ]
   },
   {
-    "startFrame": 2256,
-    "endFrame": 2315,
+    "startFrame": 2390,
+    "endFrame": 2455,
     "words": [
       {
         "word": "family-size",
-        "startFrame": 2256,
-        "endFrame": 2291
+        "startFrame": 2390,
+        "endFrame": 2432
       },
       {
         "word": "tub",
-        "startFrame": 2293,
-        "endFrame": 2304
+        "startFrame": 2434,
+        "endFrame": 2445
       },
       {
         "word": "of",
-        "startFrame": 2307,
-        "endFrame": 2310
+        "startFrame": 2447,
+        "endFrame": 2451
       }
     ]
   },
   {
-    "startFrame": 2315,
-    "endFrame": 2363,
+    "startFrame": 2455,
+    "endFrame": 2505,
     "words": [
       {
         "word": "ice",
-        "startFrame": 2315,
-        "endFrame": 2323
+        "startFrame": 2455,
+        "endFrame": 2465
       },
       {
         "word": "cream.",
-        "startFrame": 2326,
-        "endFrame": 2359
+        "startFrame": 2467,
+        "endFrame": 2501
       }
     ]
   },
   {
-    "startFrame": 2381,
-    "endFrame": 2421,
+    "startFrame": 2523,
+    "endFrame": 2563,
     "words": [
       {
         "word": "You",
-        "startFrame": 2381,
-        "endFrame": 2391
+        "startFrame": 2523,
+        "endFrame": 2532
       },
       {
         "word": "didn't",
-        "startFrame": 2394,
-        "endFrame": 2405
+        "startFrame": 2536,
+        "endFrame": 2547
       },
       {
         "word": "even",
-        "startFrame": 2407,
-        "endFrame": 2417
+        "startFrame": 2549,
+        "endFrame": 2559
       }
     ]
   },
   {
-    "startFrame": 2420,
-    "endFrame": 2445,
+    "startFrame": 2563,
+    "endFrame": 2588,
     "words": [
       {
         "word": "make",
-        "startFrame": 2420,
-        "endFrame": 2430
-      },
-      {
-        "word": "it",
-        "startFrame": 2432,
-        "endFrame": 2436
-      },
-      {
-        "word": "to",
-        "startFrame": 2438,
-        "endFrame": 2441
-      }
-    ]
-  },
-  {
-    "startFrame": 2444,
-    "endFrame": 2504,
-    "words": [
-      {
-        "word": "checkout.",
-        "startFrame": 2444,
-        "endFrame": 2476
-      }
-    ]
-  },
-  {
-    "startFrame": 2506,
-    "endFrame": 2559,
-    "words": [
-      {
-        "word": "You're",
-        "startFrame": 2506,
-        "endFrame": 2522
-      },
-      {
-        "word": "already",
-        "startFrame": 2525,
-        "endFrame": 2541
-      },
-      {
-        "word": "eating",
-        "startFrame": 2544,
-        "endFrame": 2555
-      }
-    ]
-  },
-  {
-    "startFrame": 2557,
-    "endFrame": 2582,
-    "words": [
-      {
-        "word": "a",
-        "startFrame": 2557,
-        "endFrame": 2560
-      },
-      {
-        "word": "bag",
-        "startFrame": 2561,
+        "startFrame": 2563,
         "endFrame": 2572
       },
       {
-        "word": "you",
-        "startFrame": 2574,
-        "endFrame": 2578
+        "word": "it",
+        "startFrame": 2575,
+        "endFrame": 2579
+      },
+      {
+        "word": "to",
+        "startFrame": 2580,
+        "endFrame": 2584
       }
     ]
   },
   {
-    "startFrame": 2582,
-    "endFrame": 2650,
+    "startFrame": 2587,
+    "endFrame": 2643,
+    "words": [
+      {
+        "word": "checkout.",
+        "startFrame": 2587,
+        "endFrame": 2616
+      }
+    ]
+  },
+  {
+    "startFrame": 2643,
+    "endFrame": 2697,
+    "words": [
+      {
+        "word": "You're",
+        "startFrame": 2643,
+        "endFrame": 2657
+      },
+      {
+        "word": "already",
+        "startFrame": 2658,
+        "endFrame": 2678
+      },
+      {
+        "word": "eating",
+        "startFrame": 2680,
+        "endFrame": 2693
+      }
+    ]
+  },
+  {
+    "startFrame": 2696,
+    "endFrame": 2724,
+    "words": [
+      {
+        "word": "a",
+        "startFrame": 2696,
+        "endFrame": 2699
+      },
+      {
+        "word": "bag",
+        "startFrame": 2701,
+        "endFrame": 2713
+      },
+      {
+        "word": "you",
+        "startFrame": 2716,
+        "endFrame": 2720
+      }
+    ]
+  },
+  {
+    "startFrame": 2724,
+    "endFrame": 2792,
     "words": [
       {
         "word": "haven't",
-        "startFrame": 2582,
-        "endFrame": 2595
+        "startFrame": 2724,
+        "endFrame": 2737
       },
       {
         "word": "paid",
-        "startFrame": 2597,
-        "endFrame": 2609
+        "startFrame": 2739,
+        "endFrame": 2751
       },
       {
         "word": "for.",
-        "startFrame": 2613,
-        "endFrame": 2646
+        "startFrame": 2754,
+        "endFrame": 2788
       }
     ]
   },
   {
-    "startFrame": 2668,
-    "endFrame": 2705,
+    "startFrame": 2810,
+    "endFrame": 2850,
     "words": [
       {
         "word": "An",
-        "startFrame": 2668,
-        "endFrame": 2676
+        "startFrame": 2810,
+        "endFrame": 2818
       },
       {
         "word": "old",
-        "startFrame": 2679,
-        "endFrame": 2687
+        "startFrame": 2821,
+        "endFrame": 2830
       },
       {
         "word": "lady",
-        "startFrame": 2690,
-        "endFrame": 2701
+        "startFrame": 2832,
+        "endFrame": 2846
       }
     ]
   },
   {
-    "startFrame": 2705,
-    "endFrame": 2752,
+    "startFrame": 2850,
+    "endFrame": 2900,
     "words": [
       {
         "word": "rolls",
-        "startFrame": 2705,
-        "endFrame": 2717
+        "startFrame": 2850,
+        "endFrame": 2863
       },
       {
         "word": "up",
-        "startFrame": 2720,
-        "endFrame": 2725
+        "startFrame": 2866,
+        "endFrame": 2871
       },
       {
         "word": "beside",
-        "startFrame": 2728,
-        "endFrame": 2748
+        "startFrame": 2874,
+        "endFrame": 2896
       }
     ]
   },
   {
-    "startFrame": 2749,
-    "endFrame": 2760,
+    "startFrame": 2898,
+    "endFrame": 2918,
     "words": [
       {
         "word": "you.",
-        "startFrame": 2749,
-        "endFrame": 2756
+        "startFrame": 2898,
+        "endFrame": 2911
       }
     ]
   },
   {
-    "startFrame": 2759,
-    "endFrame": 2800,
+    "startFrame": 2918,
+    "endFrame": 2978,
     "words": [
       {
         "word": "You",
-        "startFrame": 2759,
-        "endFrame": 2764
+        "startFrame": 2918,
+        "endFrame": 2926
       },
       {
         "word": "freeze.",
-        "startFrame": 2768,
-        "endFrame": 2796
+        "startFrame": 2931,
+        "endFrame": 2974
       }
     ]
   },
   {
-    "startFrame": 2809,
-    "endFrame": 2878,
+    "startFrame": 2987,
+    "endFrame": 3056,
     "words": [
       {
         "word": "Act",
-        "startFrame": 2809,
-        "endFrame": 2824
+        "startFrame": 2987,
+        "endFrame": 3002
       },
       {
         "word": "normal,",
-        "startFrame": 2828,
-        "endFrame": 2847
+        "startFrame": 3006,
+        "endFrame": 3025
       },
       {
         "word": "bro.",
-        "startFrame": 2849,
-        "endFrame": 2867
+        "startFrame": 3027,
+        "endFrame": 3045
       }
     ]
   },
   {
-    "startFrame": 2878,
-    "endFrame": 2955,
+    "startFrame": 3056,
+    "endFrame": 3133,
     "words": [
       {
         "word": "She",
-        "startFrame": 2878,
-        "endFrame": 2886
+        "startFrame": 3056,
+        "endFrame": 3064
       },
       {
         "word": "definitely",
-        "startFrame": 2890,
-        "endFrame": 2913
+        "startFrame": 3068,
+        "endFrame": 3091
       },
       {
         "word": "knows.",
-        "startFrame": 2915,
-        "endFrame": 2951
+        "startFrame": 3093,
+        "endFrame": 3129
       }
     ]
   },
   {
-    "startFrame": 2974,
-    "endFrame": 3005,
+    "startFrame": 3152,
+    "endFrame": 3186,
     "words": [
       {
         "word": "Then",
-        "startFrame": 2974,
-        "endFrame": 2985
+        "startFrame": 3152,
+        "endFrame": 3163
       },
       {
         "word": "you",
-        "startFrame": 2987,
-        "endFrame": 2991
+        "startFrame": 3166,
+        "endFrame": 3170
       },
       {
         "word": "look",
-        "startFrame": 2994,
-        "endFrame": 3001
+        "startFrame": 3174,
+        "endFrame": 3182
       }
     ]
   },
   {
-    "startFrame": 3004,
-    "endFrame": 3044,
+    "startFrame": 3184,
+    "endFrame": 3233,
     "words": [
       {
         "word": "at",
-        "startFrame": 3004,
-        "endFrame": 3007
+        "startFrame": 3184,
+        "endFrame": 3187
       },
       {
         "word": "her",
-        "startFrame": 3009,
-        "endFrame": 3014
+        "startFrame": 3189,
+        "endFrame": 3193
       },
       {
         "word": "eyes.",
-        "startFrame": 3019,
-        "endFrame": 3037
+        "startFrame": 3198,
+        "endFrame": 3218
       }
     ]
   },
   {
-    "startFrame": 3044,
-    "endFrame": 3082,
+    "startFrame": 3233,
+    "endFrame": 3275,
     "words": [
       {
         "word": "Grandma",
-        "startFrame": 3044,
-        "endFrame": 3062
+        "startFrame": 3233,
+        "endFrame": 3253
       },
       {
         "word": "is",
-        "startFrame": 3063,
-        "endFrame": 3067
+        "startFrame": 3256,
+        "endFrame": 3260
       },
       {
         "word": "on",
-        "startFrame": 3072,
-        "endFrame": 3078
+        "startFrame": 3264,
+        "endFrame": 3270
       }
     ]
   },
   {
-    "startFrame": 3081,
-    "endFrame": 3128,
+    "startFrame": 3275,
+    "endFrame": 3326,
     "words": [
       {
         "word": "Mars.",
-        "startFrame": 3081,
-        "endFrame": 3124
+        "startFrame": 3275,
+        "endFrame": 3322
       }
     ]
   },
   {
-    "startFrame": 3137,
-    "endFrame": 3200,
+    "startFrame": 3335,
+    "endFrame": 3398,
     "words": [
       {
         "word": "Sweetie...",
-        "startFrame": 3137,
-        "endFrame": 3174
+        "startFrame": 3335,
+        "endFrame": 3372
       }
     ]
   },
   {
-    "startFrame": 3200,
-    "endFrame": 3251,
-    "words": [
-      {
-        "word": "do",
-        "startFrame": 3200,
-        "endFrame": 3207
-      },
-      {
-        "word": "these",
-        "startFrame": 3211,
-        "endFrame": 3221
-      },
-      {
-        "word": "frosted",
-        "startFrame": 3223,
-        "endFrame": 3247
-      }
-    ]
-  },
-  {
-    "startFrame": 3249,
-    "endFrame": 3287,
-    "words": [
-      {
-        "word": "flakes",
-        "startFrame": 3249,
-        "endFrame": 3267
-      },
-      {
-        "word": "come",
-        "startFrame": 3269,
-        "endFrame": 3278
-      },
-      {
-        "word": "in",
-        "startFrame": 3280,
-        "endFrame": 3283
-      }
-    ]
-  },
-  {
-    "startFrame": 3285,
-    "endFrame": 3339,
-    "words": [
-      {
-        "word": "spicy?",
-        "startFrame": 3285,
-        "endFrame": 3335
-      }
-    ]
-  },
-  {
-    "startFrame": 3360,
-    "endFrame": 3392,
-    "words": [
-      {
-        "word": "You",
-        "startFrame": 3360,
-        "endFrame": 3370
-      },
-      {
-        "word": "hit",
-        "startFrame": 3375,
-        "endFrame": 3382
-      },
-      {
-        "word": "the",
-        "startFrame": 3384,
-        "endFrame": 3388
-      }
-    ]
-  },
-  {
-    "startFrame": 3391,
-    "endFrame": 3422,
-    "words": [
-      {
-        "word": "bakery.",
-        "startFrame": 3391,
-        "endFrame": 3418
-      }
-    ]
-  },
-  {
-    "startFrame": 3422,
+    "startFrame": 3398,
     "endFrame": 3449,
     "words": [
       {
-        "word": "You",
-        "startFrame": 3422,
-        "endFrame": 3429
+        "word": "do",
+        "startFrame": 3398,
+        "endFrame": 3405
       },
       {
-        "word": "hit",
-        "startFrame": 3432,
-        "endFrame": 3439
+        "word": "these",
+        "startFrame": 3409,
+        "endFrame": 3419
       },
       {
-        "word": "the",
-        "startFrame": 3441,
+        "word": "frosted",
+        "startFrame": 3421,
         "endFrame": 3445
       }
     ]
   },
   {
     "startFrame": 3447,
-    "endFrame": 3486,
+    "endFrame": 3485,
     "words": [
       {
-        "word": "freezer.",
+        "word": "flakes",
         "startFrame": 3447,
+        "endFrame": 3465
+      },
+      {
+        "word": "come",
+        "startFrame": 3467,
         "endFrame": 3476
-      }
-    ]
-  },
-  {
-    "startFrame": 3486,
-    "endFrame": 3534,
-    "words": [
-      {
-        "word": "You",
-        "startFrame": 3486,
-        "endFrame": 3494
-      },
-      {
-        "word": "sneak",
-        "startFrame": 3497,
-        "endFrame": 3512
-      },
-      {
-        "word": "one",
-        "startFrame": 3519,
-        "endFrame": 3530
-      }
-    ]
-  },
-  {
-    "startFrame": 3532,
-    "endFrame": 3579,
-    "words": [
-      {
-        "word": "more",
-        "startFrame": 3532,
-        "endFrame": 3542
-      },
-      {
-        "word": "blinker",
-        "startFrame": 3545,
-        "endFrame": 3566
-      },
-      {
-        "word": "by",
-        "startFrame": 3570,
-        "endFrame": 3575
-      }
-    ]
-  },
-  {
-    "startFrame": 3578,
-    "endFrame": 3623,
-    "words": [
-      {
-        "word": "the",
-        "startFrame": 3578,
-        "endFrame": 3582
-      },
-      {
-        "word": "milk.",
-        "startFrame": 3584,
-        "endFrame": 3619
-      }
-    ]
-  },
-  {
-    "startFrame": 3689,
-    "endFrame": 3740,
-    "words": [
-      {
-        "word": "You",
-        "startFrame": 3689,
-        "endFrame": 3699
-      },
-      {
-        "word": "finally",
-        "startFrame": 3703,
-        "endFrame": 3721
-      },
-      {
-        "word": "roll",
-        "startFrame": 3725,
-        "endFrame": 3736
-      }
-    ]
-  },
-  {
-    "startFrame": 3739,
-    "endFrame": 3782,
-    "words": [
-      {
-        "word": "up",
-        "startFrame": 3739,
-        "endFrame": 3744
-      },
-      {
-        "word": "to",
-        "startFrame": 3747,
-        "endFrame": 3750
-      },
-      {
-        "word": "checkout",
-        "startFrame": 3754,
-        "endFrame": 3778
-      }
-    ]
-  },
-  {
-    "startFrame": 3780,
-    "endFrame": 3812,
-    "words": [
-      {
-        "word": "with",
-        "startFrame": 3780,
-        "endFrame": 3787
-      },
-      {
-        "word": "a",
-        "startFrame": 3789,
-        "endFrame": 3792
-      },
-      {
-        "word": "cart",
-        "startFrame": 3794,
-        "endFrame": 3808
-      }
-    ]
-  },
-  {
-    "startFrame": 3811,
-    "endFrame": 3853,
-    "words": [
-      {
-        "word": "that",
-        "startFrame": 3811,
-        "endFrame": 3818
-      },
-      {
-        "word": "requires",
-        "startFrame": 3821,
-        "endFrame": 3844
-      },
-      {
-        "word": "a",
-        "startFrame": 3846,
-        "endFrame": 3849
-      }
-    ]
-  },
-  {
-    "startFrame": 3850,
-    "endFrame": 3902,
-    "words": [
-      {
-        "word": "forklift.",
-        "startFrame": 3850,
-        "endFrame": 3898
-      }
-    ]
-  },
-  {
-    "startFrame": 3921,
-    "endFrame": 3974,
-    "words": [
-      {
-        "word": "The",
-        "startFrame": 3921,
-        "endFrame": 3930
-      },
-      {
-        "word": "cashier",
-        "startFrame": 3933,
-        "endFrame": 3952
-      },
-      {
-        "word": "starts",
-        "startFrame": 3955,
-        "endFrame": 3970
-      }
-    ]
-  },
-  {
-    "startFrame": 3973,
-    "endFrame": 4004,
-    "words": [
-      {
-        "word": "scanning.",
-        "startFrame": 3973,
-        "endFrame": 4000
-      }
-    ]
-  },
-  {
-    "startFrame": 4001,
-    "endFrame": 4023,
-    "words": [
-      {
-        "word": "Beep.",
-        "startFrame": 4001,
-        "endFrame": 4019
-      }
-    ]
-  },
-  {
-    "startFrame": 4020,
-    "endFrame": 4043,
-    "words": [
-      {
-        "word": "Beep.",
-        "startFrame": 4020,
-        "endFrame": 4039
-      }
-    ]
-  },
-  {
-    "startFrame": 4042,
-    "endFrame": 4084,
-    "words": [
-      {
-        "word": "Beep.",
-        "startFrame": 4042,
-        "endFrame": 4080
-      }
-    ]
-  },
-  {
-    "startFrame": 4103,
-    "endFrame": 4168,
-    "words": [
-      {
-        "word": "You're",
-        "startFrame": 4103,
-        "endFrame": 4120
-      },
-      {
-        "word": "so",
-        "startFrame": 4125,
-        "endFrame": 4141
-      },
-      {
-        "word": "geeked,",
-        "startFrame": 4146,
-        "endFrame": 4164
-      }
-    ]
-  },
-  {
-    "startFrame": 4168,
-    "endFrame": 4218,
-    "words": [
-      {
-        "word": "you",
-        "startFrame": 4168,
-        "endFrame": 4173
-      },
-      {
-        "word": "accidentally",
-        "startFrame": 4178,
-        "endFrame": 4205
-      },
-      {
-        "word": "put",
-        "startFrame": 4207,
-        "endFrame": 4214
-      }
-    ]
-  },
-  {
-    "startFrame": 4217,
-    "endFrame": 4252,
-    "words": [
-      {
-        "word": "your",
-        "startFrame": 4217,
-        "endFrame": 4223
-      },
-      {
-        "word": "vape",
-        "startFrame": 4227,
-        "endFrame": 4242
-      },
-      {
-        "word": "on",
-        "startFrame": 4244,
-        "endFrame": 4248
-      }
-    ]
-  },
-  {
-    "startFrame": 4250,
-    "endFrame": 4319,
-    "words": [
-      {
-        "word": "the",
-        "startFrame": 4250,
-        "endFrame": 4254
-      },
-      {
-        "word": "conveyor",
-        "startFrame": 4256,
-        "endFrame": 4279
-      },
-      {
-        "word": "belt.",
-        "startFrame": 4281,
-        "endFrame": 4315
-      }
-    ]
-  },
-  {
-    "startFrame": 4340,
-    "endFrame": 4408,
-    "words": [
-      {
-        "word": "Everything",
-        "startFrame": 4340,
-        "endFrame": 4364
-      },
-      {
-        "word": "stops.",
-        "startFrame": 4367,
-        "endFrame": 4399
-      }
-    ]
-  },
-  {
-    "startFrame": 4408,
-    "endFrame": 4450,
-    "words": [
-      {
-        "word": "Even",
-        "startFrame": 4408,
-        "endFrame": 4421
-      },
-      {
-        "word": "the",
-        "startFrame": 4423,
-        "endFrame": 4427
-      },
-      {
-        "word": "store",
-        "startFrame": 4429,
-        "endFrame": 4446
-      }
-    ]
-  },
-  {
-    "startFrame": 4449,
-    "endFrame": 4517,
-    "words": [
-      {
-        "word": "music",
-        "startFrame": 4449,
-        "endFrame": 4466
-      },
-      {
-        "word": "cuts",
-        "startFrame": 4469,
-        "endFrame": 4481
-      },
-      {
-        "word": "out.",
-        "startFrame": 4484,
-        "endFrame": 4513
-      }
-    ]
-  },
-  {
-    "startFrame": 4544,
-    "endFrame": 4574,
-    "words": [
-      {
-        "word": "Sir...",
-        "startFrame": 4544,
-        "endFrame": 4570
-      }
-    ]
-  },
-  {
-    "startFrame": 4573,
-    "endFrame": 4627,
-    "words": [
-      {
-        "word": "your",
-        "startFrame": 4573,
-        "endFrame": 4582
-      },
-      {
-        "word": "mango",
-        "startFrame": 4584,
-        "endFrame": 4600
-      },
-      {
-        "word": "blinker",
-        "startFrame": 4602,
-        "endFrame": 4623
-      }
-    ]
-  },
-  {
-    "startFrame": 4626,
-    "endFrame": 4685,
-    "words": [
-      {
-        "word": "isn't",
-        "startFrame": 4626,
-        "endFrame": 4639
-      },
-      {
-        "word": "ringing",
-        "startFrame": 4641,
-        "endFrame": 4656
-      },
-      {
-        "word": "up.",
-        "startFrame": 4660,
-        "endFrame": 4681
-      }
-    ]
-  },
-  {
-    "startFrame": 4702,
-    "endFrame": 4735,
-    "words": [
-      {
-        "word": "Uh...",
-        "startFrame": 4702,
-        "endFrame": 4722
-      }
-    ]
-  },
-  {
-    "startFrame": 4735,
-    "endFrame": 4825,
-    "words": [
-      {
-        "word": "that's",
-        "startFrame": 4735,
-        "endFrame": 4751
-      },
-      {
-        "word": "my",
-        "startFrame": 4754,
-        "endFrame": 4761
-      },
-      {
-        "word": "inhaler.",
-        "startFrame": 4765,
-        "endFrame": 4797
-      }
-    ]
-  },
-  {
-    "startFrame": 4839,
-    "endFrame": 4913,
-    "words": [
-      {
-        "word": "For",
-        "startFrame": 4839,
-        "endFrame": 4850
-      },
-      {
-        "word": "my...",
-        "startFrame": 4854,
-        "endFrame": 4885
-      }
-    ]
-  },
-  {
-    "startFrame": 4926,
-    "endFrame": 4996,
-    "words": [
-      {
-        "word": "snack",
-        "startFrame": 4926,
-        "endFrame": 4948
-      },
-      {
-        "word": "asthma.",
-        "startFrame": 4952,
-        "endFrame": 4992
-      }
-    ]
-  },
-  {
-    "startFrame": 5016,
-    "endFrame": 5051,
-    "words": [
-      {
-        "word": "Uh",
-        "startFrame": 5016,
-        "endFrame": 5026
-      },
-      {
-        "word": "oh.",
-        "startFrame": 5029,
-        "endFrame": 5045
-      }
-    ]
-  },
-  {
-    "startFrame": 5051,
-    "endFrame": 5099,
-    "words": [
-      {
-        "word": "The",
-        "startFrame": 5051,
-        "endFrame": 5058
-      },
-      {
-        "word": "store",
-        "startFrame": 5060,
-        "endFrame": 5072
-      },
-      {
-        "word": "manager",
-        "startFrame": 5074,
-        "endFrame": 5095
-      }
-    ]
-  },
-  {
-    "startFrame": 5097,
-    "endFrame": 5170,
-    "words": [
-      {
-        "word": "walks",
-        "startFrame": 5097,
-        "endFrame": 5111
-      },
-      {
-        "word": "straight",
-        "startFrame": 5113,
-        "endFrame": 5130
-      },
-      {
-        "word": "over.",
-        "startFrame": 5132,
-        "endFrame": 5166
-      }
-    ]
-  },
-  {
-    "startFrame": 5189,
-    "endFrame": 5219,
-    "words": [
-      {
-        "word": "He",
-        "startFrame": 5189,
-        "endFrame": 5197
-      },
-      {
-        "word": "looks",
-        "startFrame": 5199,
-        "endFrame": 5210
-      },
-      {
-        "word": "at",
-        "startFrame": 5212,
-        "endFrame": 5215
-      }
-    ]
-  },
-  {
-    "startFrame": 5217,
-    "endFrame": 5243,
-    "words": [
-      {
-        "word": "the",
-        "startFrame": 5217,
-        "endFrame": 5221
-      },
-      {
-        "word": "vape.",
-        "startFrame": 5223,
-        "endFrame": 5239
-      }
-    ]
-  },
-  {
-    "startFrame": 5241,
-    "endFrame": 5267,
-    "words": [
-      {
-        "word": "He",
-        "startFrame": 5241,
-        "endFrame": 5244
-      },
-      {
-        "word": "looks",
-        "startFrame": 5247,
-        "endFrame": 5258
-      },
-      {
-        "word": "at",
-        "startFrame": 5260,
-        "endFrame": 5263
-      }
-    ]
-  },
-  {
-    "startFrame": 5265,
-    "endFrame": 5327,
-    "words": [
-      {
-        "word": "your",
-        "startFrame": 5265,
-        "endFrame": 5271
-      },
-      {
-        "word": "forty-two",
-        "startFrame": 5274,
-        "endFrame": 5296
-      },
-      {
-        "word": "snacks.",
-        "startFrame": 5300,
-        "endFrame": 5323
-      }
-    ]
-  },
-  {
-    "startFrame": 5325,
-    "endFrame": 5358,
-    "words": [
-      {
-        "word": "Then",
-        "startFrame": 5325,
-        "endFrame": 5333
-      },
-      {
-        "word": "he",
-        "startFrame": 5335,
-        "endFrame": 5338
-      },
-      {
-        "word": "locks",
-        "startFrame": 5340,
-        "endFrame": 5354
-      }
-    ]
-  },
-  {
-    "startFrame": 5358,
-    "endFrame": 5410,
-    "words": [
-      {
-        "word": "eyes",
-        "startFrame": 5358,
-        "endFrame": 5368
-      },
-      {
-        "word": "with",
-        "startFrame": 5369,
-        "endFrame": 5378
-      },
-      {
-        "word": "you.",
-        "startFrame": 5380,
-        "endFrame": 5406
-      }
-    ]
-  },
-  {
-    "startFrame": 5433,
-    "endFrame": 5470,
-    "words": [
-      {
-        "word": "He",
-        "startFrame": 5433,
-        "endFrame": 5441
-      },
-      {
-        "word": "doesn't",
-        "startFrame": 5443,
-        "endFrame": 5457
-      },
-      {
-        "word": "say",
-        "startFrame": 5459,
-        "endFrame": 5466
-      }
-    ]
-  },
-  {
-    "startFrame": 5469,
-    "endFrame": 5490,
-    "words": [
-      {
-        "word": "a",
-        "startFrame": 5469,
-        "endFrame": 5472
-      },
-      {
-        "word": "word.",
-        "startFrame": 5473,
-        "endFrame": 5486
-      }
-    ]
-  },
-  {
-    "startFrame": 5487,
-    "endFrame": 5518,
-    "words": [
-      {
-        "word": "He",
-        "startFrame": 5487,
-        "endFrame": 5491
-      },
-      {
-        "word": "pulls",
-        "startFrame": 5494,
-        "endFrame": 5505
-      },
-      {
-        "word": "out",
-        "startFrame": 5508,
-        "endFrame": 5514
-      }
-    ]
-  },
-  {
-    "startFrame": 5517,
-    "endFrame": 5556,
-    "words": [
-      {
-        "word": "his",
-        "startFrame": 5517,
-        "endFrame": 5521
-      },
-      {
-        "word": "own",
-        "startFrame": 5524,
-        "endFrame": 5531
-      },
-      {
-        "word": "vape...",
-        "startFrame": 5535,
-        "endFrame": 5552
-      }
-    ]
-  },
-  {
-    "startFrame": 5554,
-    "endFrame": 5597,
-    "words": [
-      {
-        "word": "and",
-        "startFrame": 5554,
-        "endFrame": 5566
-      },
-      {
-        "word": "rips",
-        "startFrame": 5572,
-        "endFrame": 5586
-      },
-      {
-        "word": "an",
-        "startFrame": 5588,
-        "endFrame": 5593
-      }
-    ]
-  },
-  {
-    "startFrame": 5597,
-    "endFrame": 5677,
-    "words": [
-      {
-        "word": "absolute",
-        "startFrame": 5597,
-        "endFrame": 5629
-      },
-      {
-        "word": "blinker.",
-        "startFrame": 5631,
-        "endFrame": 5673
-      }
-    ]
-  },
-  {
-    "startFrame": 5754,
-    "endFrame": 5823,
-    "words": [
-      {
-        "word": "Bro...",
-        "startFrame": 5754,
-        "endFrame": 5800
-      }
-    ]
-  },
-  {
-    "startFrame": 5823,
-    "endFrame": 5868,
-    "words": [
-      {
-        "word": "you",
-        "startFrame": 5823,
-        "endFrame": 5829
-      },
-      {
-        "word": "forgot",
-        "startFrame": 5835,
-        "endFrame": 5856
-      },
-      {
-        "word": "the",
-        "startFrame": 5858,
-        "endFrame": 5863
-      }
-    ]
-  },
-  {
-    "startFrame": 5868,
-    "endFrame": 5940,
-    "words": [
-      {
-        "word": "Oreos.",
-        "startFrame": 5868,
-        "endFrame": 5917
-      }
-    ]
-  },
-  {
-    "startFrame": 5940,
-    "endFrame": 6024,
-    "words": [
-      {
-        "word": "Grab",
-        "startFrame": 5940,
-        "endFrame": 5961
-      },
-      {
-        "word": "two",
-        "startFrame": 5965,
-        "endFrame": 5976
-      },
-      {
-        "word": "packs",
-        "startFrame": 5981,
-        "endFrame": 6010
-      }
-    ]
-  },
-  {
-    "startFrame": 6024,
-    "endFrame": 6070,
-    "words": [
-      {
-        "word": "and",
-        "startFrame": 6024,
-        "endFrame": 6039
-      },
-      {
-        "word": "I'll",
-        "startFrame": 6043,
-        "endFrame": 6053
-      },
-      {
-        "word": "give",
-        "startFrame": 6056,
-        "endFrame": 6066
-      }
-    ]
-  },
-  {
-    "startFrame": 6068,
-    "endFrame": 6134,
-    "words": [
-      {
-        "word": "you",
-        "startFrame": 6068,
-        "endFrame": 6074
-      },
-      {
-        "word": "my",
-        "startFrame": 6079,
-        "endFrame": 6088
-      },
-      {
-        "word": "employee",
-        "startFrame": 6093,
-        "endFrame": 6129
-      }
-    ]
-  },
-  {
-    "startFrame": 6134,
-    "endFrame": 6198,
-    "words": [
-      {
-        "word": "discount.",
-        "startFrame": 6134,
-        "endFrame": 6194
-      }
-    ]
-  },
-  {
-    "startFrame": 6218,
-    "endFrame": 6256,
-    "words": [
-      {
-        "word": "You",
-        "startFrame": 6218,
-        "endFrame": 6228
-      },
-      {
-        "word": "walked",
-        "startFrame": 6231,
-        "endFrame": 6246
       },
       {
         "word": "in",
-        "startFrame": 6248,
-        "endFrame": 6252
+        "startFrame": 3478,
+        "endFrame": 3481
       }
     ]
   },
   {
-    "startFrame": 6256,
-    "endFrame": 6307,
+    "startFrame": 3483,
+    "endFrame": 3537,
     "words": [
       {
-        "word": "for",
-        "startFrame": 6256,
-        "endFrame": 6263
-      },
-      {
-        "word": "one",
-        "startFrame": 6267,
-        "endFrame": 6276
-      },
-      {
-        "word": "water.",
-        "startFrame": 6279,
-        "endFrame": 6300
+        "word": "spicy?",
+        "startFrame": 3483,
+        "endFrame": 3533
       }
     ]
   },
   {
-    "startFrame": 6307,
-    "endFrame": 6355,
+    "startFrame": 3558,
+    "endFrame": 3590,
     "words": [
       {
-        "word": "You're",
-        "startFrame": 6307,
-        "endFrame": 6321
+        "word": "You",
+        "startFrame": 3558,
+        "endFrame": 3567
       },
       {
-        "word": "walking",
-        "startFrame": 6323,
-        "endFrame": 6341
-      },
-      {
-        "word": "out",
-        "startFrame": 6344,
-        "endFrame": 6351
-      }
-    ]
-  },
-  {
-    "startFrame": 6353,
-    "endFrame": 6382,
-    "words": [
-      {
-        "word": "with",
-        "startFrame": 6353,
-        "endFrame": 6360
-      },
-      {
-        "word": "half",
-        "startFrame": 6362,
-        "endFrame": 6371
+        "word": "hit",
+        "startFrame": 3572,
+        "endFrame": 3579
       },
       {
         "word": "the",
-        "startFrame": 6374,
-        "endFrame": 6378
+        "startFrame": 3582,
+        "endFrame": 3586
       }
     ]
   },
   {
-    "startFrame": 6380,
-    "endFrame": 6405,
+    "startFrame": 3589,
+    "endFrame": 3622,
     "words": [
       {
-        "word": "store...",
-        "startFrame": 6380,
-        "endFrame": 6401
+        "word": "bakery.",
+        "startFrame": 3589,
+        "endFrame": 3618
       }
     ]
   },
   {
-    "startFrame": 6402,
-    "endFrame": 6424,
+    "startFrame": 3621,
+    "endFrame": 3650,
     "words": [
       {
-        "word": "and",
-        "startFrame": 6402,
-        "endFrame": 6407
+        "word": "You",
+        "startFrame": 3621,
+        "endFrame": 3628
+      },
+      {
+        "word": "hit",
+        "startFrame": 3633,
+        "endFrame": 3639
+      },
+      {
+        "word": "the",
+        "startFrame": 3642,
+        "endFrame": 3646
+      }
+    ]
+  },
+  {
+    "startFrame": 3649,
+    "endFrame": 3693,
+    "words": [
+      {
+        "word": "freezer.",
+        "startFrame": 3649,
+        "endFrame": 3679
+      }
+    ]
+  },
+  {
+    "startFrame": 3693,
+    "endFrame": 3747,
+    "words": [
+      {
+        "word": "You",
+        "startFrame": 3693,
+        "endFrame": 3701
+      },
+      {
+        "word": "sneak",
+        "startFrame": 3705,
+        "endFrame": 3722
+      },
+      {
+        "word": "one",
+        "startFrame": 3729,
+        "endFrame": 3743
+      }
+    ]
+  },
+  {
+    "startFrame": 3745,
+    "endFrame": 3787,
+    "words": [
+      {
+        "word": "more",
+        "startFrame": 3745,
+        "endFrame": 3755
+      },
+      {
+        "word": "blinker",
+        "startFrame": 3757,
+        "endFrame": 3775
+      },
+      {
+        "word": "by",
+        "startFrame": 3777,
+        "endFrame": 3783
+      }
+    ]
+  },
+  {
+    "startFrame": 3786,
+    "endFrame": 3832,
+    "words": [
+      {
+        "word": "the",
+        "startFrame": 3786,
+        "endFrame": 3790
+      },
+      {
+        "word": "milk.",
+        "startFrame": 3792,
+        "endFrame": 3828
+      }
+    ]
+  },
+  {
+    "startFrame": 3898,
+    "endFrame": 3955,
+    "words": [
+      {
+        "word": "You",
+        "startFrame": 3898,
+        "endFrame": 3908
+      },
+      {
+        "word": "finally",
+        "startFrame": 3915,
+        "endFrame": 3937
+      },
+      {
+        "word": "roll",
+        "startFrame": 3940,
+        "endFrame": 3951
+      }
+    ]
+  },
+  {
+    "startFrame": 3954,
+    "endFrame": 3997,
+    "words": [
+      {
+        "word": "up",
+        "startFrame": 3954,
+        "endFrame": 3959
+      },
+      {
+        "word": "to",
+        "startFrame": 3961,
+        "endFrame": 3965
+      },
+      {
+        "word": "checkout",
+        "startFrame": 3968,
+        "endFrame": 3993
+      }
+    ]
+  },
+  {
+    "startFrame": 3996,
+    "endFrame": 4031,
+    "words": [
+      {
+        "word": "with",
+        "startFrame": 3996,
+        "endFrame": 4004
       },
       {
         "word": "a",
-        "startFrame": 6409,
-        "endFrame": 6412
+        "startFrame": 4007,
+        "endFrame": 4010
       },
       {
-        "word": "new",
-        "startFrame": 6414,
-        "endFrame": 6420
+        "word": "cart",
+        "startFrame": 4013,
+        "endFrame": 4027
       }
     ]
   },
   {
-    "startFrame": 6423,
-    "endFrame": 6467,
+    "startFrame": 4029,
+    "endFrame": 4071,
     "words": [
       {
-        "word": "plug.",
-        "startFrame": 6423,
-        "endFrame": 6463
-      }
-    ]
-  },
-  {
-    "startFrame": 6478,
-    "endFrame": 6538,
-    "words": [
-      {
-        "word": "Honestly?",
-        "startFrame": 6478,
-        "endFrame": 6521
-      }
-    ]
-  },
-  {
-    "startFrame": 6538,
-    "endFrame": 6595,
-    "words": [
-      {
-        "word": "Best",
-        "startFrame": 6538,
-        "endFrame": 6554
+        "word": "that",
+        "startFrame": 4029,
+        "endFrame": 4036
       },
       {
-        "word": "grocery",
-        "startFrame": 6557,
-        "endFrame": 6580
+        "word": "requires",
+        "startFrame": 4039,
+        "endFrame": 4062
       },
       {
-        "word": "run",
-        "startFrame": 6583,
-        "endFrame": 6591
+        "word": "a",
+        "startFrame": 4064,
+        "endFrame": 4067
       }
     ]
   },
   {
-    "startFrame": 6593,
-    "endFrame": 6655,
+    "startFrame": 4069,
+    "endFrame": 4122,
     "words": [
       {
-        "word": "of",
-        "startFrame": 6593,
-        "endFrame": 6596
+        "word": "forklift.",
+        "startFrame": 4069,
+        "endFrame": 4118
+      }
+    ]
+  },
+  {
+    "startFrame": 4141,
+    "endFrame": 4206,
+    "words": [
+      {
+        "word": "The",
+        "startFrame": 4141,
+        "endFrame": 4150
+      },
+      {
+        "word": "cashier",
+        "startFrame": 4154,
+        "endFrame": 4182
+      },
+      {
+        "word": "starts",
+        "startFrame": 4186,
+        "endFrame": 4202
+      }
+    ]
+  },
+  {
+    "startFrame": 4203,
+    "endFrame": 4252,
+    "words": [
+      {
+        "word": "scanning.",
+        "startFrame": 4203,
+        "endFrame": 4233
+      }
+    ]
+  },
+  {
+    "startFrame": 4252,
+    "endFrame": 4288,
+    "words": [
+      {
+        "word": "Beep.",
+        "startFrame": 4252,
+        "endFrame": 4273
+      }
+    ]
+  },
+  {
+    "startFrame": 4288,
+    "endFrame": 4320,
+    "words": [
+      {
+        "word": "Beep.",
+        "startFrame": 4288,
+        "endFrame": 4310
+      }
+    ]
+  },
+  {
+    "startFrame": 4320,
+    "endFrame": 4365,
+    "words": [
+      {
+        "word": "Beep.",
+        "startFrame": 4320,
+        "endFrame": 4361
+      }
+    ]
+  },
+  {
+    "startFrame": 4384,
+    "endFrame": 4459,
+    "words": [
+      {
+        "word": "You're",
+        "startFrame": 4384,
+        "endFrame": 4401
+      },
+      {
+        "word": "so",
+        "startFrame": 4406,
+        "endFrame": 4421
+      },
+      {
+        "word": "geeked,",
+        "startFrame": 4428,
+        "endFrame": 4452
+      }
+    ]
+  },
+  {
+    "startFrame": 4459,
+    "endFrame": 4525,
+    "words": [
+      {
+        "word": "you",
+        "startFrame": 4459,
+        "endFrame": 4466
+      },
+      {
+        "word": "accidentally",
+        "startFrame": 4473,
+        "endFrame": 4510
+      },
+      {
+        "word": "put",
+        "startFrame": 4512,
+        "endFrame": 4521
+      }
+    ]
+  },
+  {
+    "startFrame": 4523,
+    "endFrame": 4554,
+    "words": [
+      {
+        "word": "your",
+        "startFrame": 4523,
+        "endFrame": 4529
+      },
+      {
+        "word": "vape",
+        "startFrame": 4532,
+        "endFrame": 4544
+      },
+      {
+        "word": "on",
+        "startFrame": 4546,
+        "endFrame": 4550
+      }
+    ]
+  },
+  {
+    "startFrame": 4552,
+    "endFrame": 4619,
+    "words": [
+      {
+        "word": "the",
+        "startFrame": 4552,
+        "endFrame": 4556
+      },
+      {
+        "word": "conveyor",
+        "startFrame": 4557,
+        "endFrame": 4578
+      },
+      {
+        "word": "belt.",
+        "startFrame": 4582,
+        "endFrame": 4615
+      }
+    ]
+  },
+  {
+    "startFrame": 4640,
+    "endFrame": 4706,
+    "words": [
+      {
+        "word": "Everything",
+        "startFrame": 4640,
+        "endFrame": 4669
+      },
+      {
+        "word": "stops.",
+        "startFrame": 4675,
+        "endFrame": 4702
+      }
+    ]
+  },
+  {
+    "startFrame": 4703,
+    "endFrame": 4742,
+    "words": [
+      {
+        "word": "Even",
+        "startFrame": 4703,
+        "endFrame": 4713
+      },
+      {
+        "word": "the",
+        "startFrame": 4715,
+        "endFrame": 4719
+      },
+      {
+        "word": "store",
+        "startFrame": 4721,
+        "endFrame": 4738
+      }
+    ]
+  },
+  {
+    "startFrame": 4740,
+    "endFrame": 4811,
+    "words": [
+      {
+        "word": "music",
+        "startFrame": 4740,
+        "endFrame": 4756
+      },
+      {
+        "word": "cuts",
+        "startFrame": 4758,
+        "endFrame": 4772
+      },
+      {
+        "word": "out.",
+        "startFrame": 4775,
+        "endFrame": 4807
+      }
+    ]
+  },
+  {
+    "startFrame": 4838,
+    "endFrame": 4868,
+    "words": [
+      {
+        "word": "Sir...",
+        "startFrame": 4838,
+        "endFrame": 4864
+      }
+    ]
+  },
+  {
+    "startFrame": 4867,
+    "endFrame": 4921,
+    "words": [
+      {
+        "word": "your",
+        "startFrame": 4867,
+        "endFrame": 4876
+      },
+      {
+        "word": "mango",
+        "startFrame": 4878,
+        "endFrame": 4894
+      },
+      {
+        "word": "blinker",
+        "startFrame": 4896,
+        "endFrame": 4917
+      }
+    ]
+  },
+  {
+    "startFrame": 4920,
+    "endFrame": 4979,
+    "words": [
+      {
+        "word": "isn't",
+        "startFrame": 4920,
+        "endFrame": 4933
+      },
+      {
+        "word": "ringing",
+        "startFrame": 4935,
+        "endFrame": 4950
+      },
+      {
+        "word": "up.",
+        "startFrame": 4954,
+        "endFrame": 4975
+      }
+    ]
+  },
+  {
+    "startFrame": 4996,
+    "endFrame": 5029,
+    "words": [
+      {
+        "word": "Uh...",
+        "startFrame": 4996,
+        "endFrame": 5016
+      }
+    ]
+  },
+  {
+    "startFrame": 5029,
+    "endFrame": 5119,
+    "words": [
+      {
+        "word": "that's",
+        "startFrame": 5029,
+        "endFrame": 5045
       },
       {
         "word": "my",
-        "startFrame": 6600,
-        "endFrame": 6606
+        "startFrame": 5048,
+        "endFrame": 5055
+      },
+      {
+        "word": "inhaler.",
+        "startFrame": 5059,
+        "endFrame": 5091
+      }
+    ]
+  },
+  {
+    "startFrame": 5133,
+    "endFrame": 5207,
+    "words": [
+      {
+        "word": "For",
+        "startFrame": 5133,
+        "endFrame": 5144
+      },
+      {
+        "word": "my...",
+        "startFrame": 5148,
+        "endFrame": 5179
+      }
+    ]
+  },
+  {
+    "startFrame": 5220,
+    "endFrame": 5290,
+    "words": [
+      {
+        "word": "snack",
+        "startFrame": 5220,
+        "endFrame": 5242
+      },
+      {
+        "word": "asthma.",
+        "startFrame": 5246,
+        "endFrame": 5286
+      }
+    ]
+  },
+  {
+    "startFrame": 5310,
+    "endFrame": 5363,
+    "words": [
+      {
+        "word": "Uh",
+        "startFrame": 5310,
+        "endFrame": 5323
+      },
+      {
+        "word": "oh.",
+        "startFrame": 5326,
+        "endFrame": 5348
+      }
+    ]
+  },
+  {
+    "startFrame": 5363,
+    "endFrame": 5411,
+    "words": [
+      {
+        "word": "The",
+        "startFrame": 5363,
+        "endFrame": 5371
+      },
+      {
+        "word": "store",
+        "startFrame": 5373,
+        "endFrame": 5387
+      },
+      {
+        "word": "manager",
+        "startFrame": 5389,
+        "endFrame": 5407
+      }
+    ]
+  },
+  {
+    "startFrame": 5410,
+    "endFrame": 5478,
+    "words": [
+      {
+        "word": "walks",
+        "startFrame": 5410,
+        "endFrame": 5424
+      },
+      {
+        "word": "straight",
+        "startFrame": 5425,
+        "endFrame": 5442
+      },
+      {
+        "word": "over.",
+        "startFrame": 5444,
+        "endFrame": 5474
+      }
+    ]
+  },
+  {
+    "startFrame": 5497,
+    "endFrame": 5528,
+    "words": [
+      {
+        "word": "He",
+        "startFrame": 5497,
+        "endFrame": 5505
+      },
+      {
+        "word": "looks",
+        "startFrame": 5507,
+        "endFrame": 5519
+      },
+      {
+        "word": "at",
+        "startFrame": 5521,
+        "endFrame": 5524
+      }
+    ]
+  },
+  {
+    "startFrame": 5526,
+    "endFrame": 5578,
+    "words": [
+      {
+        "word": "the",
+        "startFrame": 5526,
+        "endFrame": 5530
+      },
+      {
+        "word": "vape.",
+        "startFrame": 5534,
+        "endFrame": 5558
+      }
+    ]
+  },
+  {
+    "startFrame": 5578,
+    "endFrame": 5607,
+    "words": [
+      {
+        "word": "He",
+        "startFrame": 5578,
+        "endFrame": 5583
+      },
+      {
+        "word": "looks",
+        "startFrame": 5586,
+        "endFrame": 5597
+      },
+      {
+        "word": "at",
+        "startFrame": 5599,
+        "endFrame": 5603
+      }
+    ]
+  },
+  {
+    "startFrame": 5605,
+    "endFrame": 5719,
+    "words": [
+      {
+        "word": "your",
+        "startFrame": 5605,
+        "endFrame": 5615
+      },
+      {
+        "word": "forty-two",
+        "startFrame": 5625,
+        "endFrame": 5653
+      },
+      {
+        "word": "snacks.",
+        "startFrame": 5657,
+        "endFrame": 5696
+      }
+    ]
+  },
+  {
+    "startFrame": 5719,
+    "endFrame": 5762,
+    "words": [
+      {
+        "word": "Then",
+        "startFrame": 5719,
+        "endFrame": 5728
+      },
+      {
+        "word": "he",
+        "startFrame": 5730,
+        "endFrame": 5734
+      },
+      {
+        "word": "locks",
+        "startFrame": 5739,
+        "endFrame": 5758
+      }
+    ]
+  },
+  {
+    "startFrame": 5762,
+    "endFrame": 5827,
+    "words": [
+      {
+        "word": "eyes",
+        "startFrame": 5762,
+        "endFrame": 5774
+      },
+      {
+        "word": "with",
+        "startFrame": 5776,
+        "endFrame": 5785
+      },
+      {
+        "word": "you.",
+        "startFrame": 5789,
+        "endFrame": 5823
+      }
+    ]
+  },
+  {
+    "startFrame": 5849,
+    "endFrame": 5889,
+    "words": [
+      {
+        "word": "He",
+        "startFrame": 5849,
+        "endFrame": 5857
+      },
+      {
+        "word": "doesn't",
+        "startFrame": 5860,
+        "endFrame": 5875
+      },
+      {
+        "word": "say",
+        "startFrame": 5878,
+        "endFrame": 5885
+      }
+    ]
+  },
+  {
+    "startFrame": 5888,
+    "endFrame": 5939,
+    "words": [
+      {
+        "word": "a",
+        "startFrame": 5888,
+        "endFrame": 5891
+      },
+      {
+        "word": "word.",
+        "startFrame": 5892,
+        "endFrame": 5912
+      }
+    ]
+  },
+  {
+    "startFrame": 5939,
+    "endFrame": 5977,
+    "words": [
+      {
+        "word": "He",
+        "startFrame": 5939,
+        "endFrame": 5946
+      },
+      {
+        "word": "pulls",
+        "startFrame": 5949,
+        "endFrame": 5965
+      },
+      {
+        "word": "out",
+        "startFrame": 5967,
+        "endFrame": 5973
+      }
+    ]
+  },
+  {
+    "startFrame": 5975,
+    "endFrame": 6037,
+    "words": [
+      {
+        "word": "his",
+        "startFrame": 5975,
+        "endFrame": 5980
+      },
+      {
+        "word": "own",
+        "startFrame": 5983,
+        "endFrame": 5991
+      },
+      {
+        "word": "vape...",
+        "startFrame": 5995,
+        "endFrame": 6018
+      }
+    ]
+  },
+  {
+    "startFrame": 6037,
+    "endFrame": 6080,
+    "words": [
+      {
+        "word": "and",
+        "startFrame": 6037,
+        "endFrame": 6046
+      },
+      {
+        "word": "rips",
+        "startFrame": 6050,
+        "endFrame": 6065
+      },
+      {
+        "word": "an",
+        "startFrame": 6068,
+        "endFrame": 6073
+      }
+    ]
+  },
+  {
+    "startFrame": 6080,
+    "endFrame": 6162,
+    "words": [
+      {
+        "word": "absolute",
+        "startFrame": 6080,
+        "endFrame": 6113
+      },
+      {
+        "word": "blinker.",
+        "startFrame": 6115,
+        "endFrame": 6158
+      }
+    ]
+  },
+  {
+    "startFrame": 6240,
+    "endFrame": 6309,
+    "words": [
+      {
+        "word": "Bro...",
+        "startFrame": 6240,
+        "endFrame": 6286
+      }
+    ]
+  },
+  {
+    "startFrame": 6309,
+    "endFrame": 6354,
+    "words": [
+      {
+        "word": "you",
+        "startFrame": 6309,
+        "endFrame": 6315
+      },
+      {
+        "word": "forgot",
+        "startFrame": 6321,
+        "endFrame": 6342
+      },
+      {
+        "word": "the",
+        "startFrame": 6344,
+        "endFrame": 6349
+      }
+    ]
+  },
+  {
+    "startFrame": 6354,
+    "endFrame": 6426,
+    "words": [
+      {
+        "word": "Oreos.",
+        "startFrame": 6354,
+        "endFrame": 6403
+      }
+    ]
+  },
+  {
+    "startFrame": 6426,
+    "endFrame": 6510,
+    "words": [
+      {
+        "word": "Grab",
+        "startFrame": 6426,
+        "endFrame": 6447
+      },
+      {
+        "word": "two",
+        "startFrame": 6451,
+        "endFrame": 6462
+      },
+      {
+        "word": "packs",
+        "startFrame": 6467,
+        "endFrame": 6496
+      }
+    ]
+  },
+  {
+    "startFrame": 6510,
+    "endFrame": 6556,
+    "words": [
+      {
+        "word": "and",
+        "startFrame": 6510,
+        "endFrame": 6525
+      },
+      {
+        "word": "I'll",
+        "startFrame": 6529,
+        "endFrame": 6539
+      },
+      {
+        "word": "give",
+        "startFrame": 6542,
+        "endFrame": 6552
+      }
+    ]
+  },
+  {
+    "startFrame": 6554,
+    "endFrame": 6620,
+    "words": [
+      {
+        "word": "you",
+        "startFrame": 6554,
+        "endFrame": 6560
+      },
+      {
+        "word": "my",
+        "startFrame": 6565,
+        "endFrame": 6574
+      },
+      {
+        "word": "employee",
+        "startFrame": 6579,
+        "endFrame": 6615
+      }
+    ]
+  },
+  {
+    "startFrame": 6620,
+    "endFrame": 6684,
+    "words": [
+      {
+        "word": "discount.",
+        "startFrame": 6620,
+        "endFrame": 6680
+      }
+    ]
+  },
+  {
+    "startFrame": 6704,
+    "endFrame": 6741,
+    "words": [
+      {
+        "word": "You",
+        "startFrame": 6704,
+        "endFrame": 6713
+      },
+      {
+        "word": "walked",
+        "startFrame": 6717,
+        "endFrame": 6730
+      },
+      {
+        "word": "in",
+        "startFrame": 6733,
+        "endFrame": 6737
+      }
+    ]
+  },
+  {
+    "startFrame": 6740,
+    "endFrame": 6792,
+    "words": [
+      {
+        "word": "for",
+        "startFrame": 6740,
+        "endFrame": 6747
+      },
+      {
+        "word": "one",
+        "startFrame": 6752,
+        "endFrame": 6762
+      },
+      {
+        "word": "water.",
+        "startFrame": 6765,
+        "endFrame": 6788
+      }
+    ]
+  },
+  {
+    "startFrame": 6792,
+    "endFrame": 6836,
+    "words": [
+      {
+        "word": "You're",
+        "startFrame": 6792,
+        "endFrame": 6804
+      },
+      {
+        "word": "walking",
+        "startFrame": 6806,
+        "endFrame": 6824
+      },
+      {
+        "word": "out",
+        "startFrame": 6826,
+        "endFrame": 6832
+      }
+    ]
+  },
+  {
+    "startFrame": 6834,
+    "endFrame": 6865,
+    "words": [
+      {
+        "word": "with",
+        "startFrame": 6834,
+        "endFrame": 6841
+      },
+      {
+        "word": "half",
+        "startFrame": 6843,
+        "endFrame": 6854
+      },
+      {
+        "word": "the",
+        "startFrame": 6857,
+        "endFrame": 6861
+      }
+    ]
+  },
+  {
+    "startFrame": 6863,
+    "endFrame": 6910,
+    "words": [
+      {
+        "word": "store...",
+        "startFrame": 6863,
+        "endFrame": 6891
+      }
+    ]
+  },
+  {
+    "startFrame": 6910,
+    "endFrame": 6940,
+    "words": [
+      {
+        "word": "and",
+        "startFrame": 6910,
+        "endFrame": 6919
+      },
+      {
+        "word": "a",
+        "startFrame": 6923,
+        "endFrame": 6926
+      },
+      {
+        "word": "new",
+        "startFrame": 6928,
+        "endFrame": 6936
+      }
+    ]
+  },
+  {
+    "startFrame": 6939,
+    "endFrame": 6984,
+    "words": [
+      {
+        "word": "plug.",
+        "startFrame": 6939,
+        "endFrame": 6980
+      }
+    ]
+  },
+  {
+    "startFrame": 6994,
+    "endFrame": 7054,
+    "words": [
+      {
+        "word": "Honestly?",
+        "startFrame": 6994,
+        "endFrame": 7037
+      }
+    ]
+  },
+  {
+    "startFrame": 7054,
+    "endFrame": 7111,
+    "words": [
+      {
+        "word": "Best",
+        "startFrame": 7054,
+        "endFrame": 7070
+      },
+      {
+        "word": "grocery",
+        "startFrame": 7073,
+        "endFrame": 7096
+      },
+      {
+        "word": "run",
+        "startFrame": 7099,
+        "endFrame": 7107
+      }
+    ]
+  },
+  {
+    "startFrame": 7109,
+    "endFrame": 7171,
+    "words": [
+      {
+        "word": "of",
+        "startFrame": 7109,
+        "endFrame": 7112
+      },
+      {
+        "word": "my",
+        "startFrame": 7116,
+        "endFrame": 7122
       },
       {
         "word": "life.",
-        "startFrame": 6611,
-        "endFrame": 6651
+        "startFrame": 7127,
+        "endFrame": 7167
       }
     ]
   }

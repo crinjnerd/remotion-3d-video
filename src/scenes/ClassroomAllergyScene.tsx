@@ -26,6 +26,7 @@ import {
   GirlCharacter,
   SKIN_TONES,
   TeacherCharacter,
+  type MouthShape,
 } from '../characters';
 import {
   getStandardMat,
@@ -523,9 +524,68 @@ function applyCameraForFrame(camera: Camera, frame: number): void {
       break;
   }
 
-  camera.position.set(pos[0], pos[1], pos[2]);
+  const wideBeat =
+    beat === 1 || beat === 13 || beat === 15 || beat === 21 || beat === 26;
+  const zoomFactor = wideBeat ? 1.15 : 1.55;
+  const zx = look[0] + (pos[0] - look[0]) * zoomFactor;
+  const zy = look[1] + (pos[1] - look[1]) * zoomFactor;
+  const zz = look[2] + (pos[2] - look[2]) * zoomFactor;
+
+  camera.position.set(
+    Math.max(-5.8, Math.min(5.8, zx)),
+    Math.max(0.8, Math.min(5.65, zy)),
+    Math.max(-6.9, Math.min(13.4, zz))
+  );
   camera.lookAt(look[0], look[1], look[2]);
   camera.updateProjectionMatrix();
+}
+
+type SpeakingRole = 'hero' | 'kid' | 'teacher';
+
+const SPEAKING_WORD_RANGES: Record<SpeakingRole, Array<[number, number]>> = (() => {
+  const ranges: Record<SpeakingRole, Array<[number, number]>> = {
+    hero: [],
+    kid: [],
+    teacher: [],
+  };
+  const activeClips = CLASSROOM_ALLERGY_CLIPS.filter(
+    (c): c is typeof c & { role: SpeakingRole } =>
+      c.role === 'hero' || c.role === 'kid' || c.role === 'teacher'
+  );
+  for (const chunk of CAPTION_CHUNKS) {
+    for (const w of chunk.words) {
+      const owner = activeClips.find(
+        (c) =>
+          w.startFrame >= c.startFrame - 2 &&
+          w.startFrame < c.startFrame + c.durationFrames + 2
+      );
+      if (owner) {
+        ranges[owner.role].push([w.startFrame, Math.max(w.startFrame + 3, w.endFrame)]);
+      }
+    }
+  }
+  return ranges;
+})();
+
+/**
+ * Deterministic syllable-paced lip sync: opens/closes character mouth inside each spoken word
+ * range while keeping the character's natural resting expression outside dialogue.
+ */
+function getSpeakingMouth(
+  frame: number,
+  role: SpeakingRole,
+  restShape: MouthShape
+): MouthShape {
+  const words = SPEAKING_WORD_RANGES[role];
+  for (let i = 0; i < words.length; i++) {
+    const [s, e] = words[i];
+    if (frame >= s && frame <= e) {
+      const local = frame - s;
+      // Open-close cadence ~7 Hz (5 frames open, 4 frames closed/flat)
+      return Math.floor(local / 5) % 2 === 0 ? 'open-oval' : 'flat';
+    }
+  }
+  return restShape;
 }
 
 /**
@@ -547,76 +607,97 @@ const DynamicCamera: React.FC = () => {
  * Ref-driven Hero wrapper: moves hero up the aisle to the whiteboard during Beats 13–18
  * and snaps back behind his desk from Beat 19 onward. Also raises a quick marker during Beat 14.
  */
-const HeroActor: React.FC<{ children: React.ReactNode }> = React.memo(
-  ({ children }) => {
-    const groupRef = useRef<Group>(null);
-    const markerRef = useRef<Group>(null);
-    const frame = useCurrentFrame();
+const HeroActor: React.FC = React.memo(() => {
+  const groupRef = useRef<Group>(null);
+  const markerRef = useRef<Group>(null);
+  const frame = useCurrentFrame();
+  const mouthShape = getSpeakingMouth(frame, 'hero', 'wide-thin-smile');
 
-    useLayoutEffect(() => {
-      const g = groupRef.current;
-      const m = markerRef.current;
-      if (!g) return;
+  useLayoutEffect(() => {
+    const g = groupRef.current;
+    const m = markerRef.current;
+    if (!g) return;
 
-      const b13 = BEAT_TIMINGS[13];
-      const b14 = BEAT_TIMINGS[14];
-      const b19 = BEAT_TIMINGS[19];
-      const b10 = BEAT_TIMINGS[10];
-      const b11 = BEAT_TIMINGS[11];
+    const b13 = BEAT_TIMINGS[13];
+    const b14 = BEAT_TIMINGS[14];
+    const b19 = BEAT_TIMINGS[19];
+    const b10 = BEAT_TIMINGS[10];
+    const b11 = BEAT_TIMINGS[11];
 
-      let x = 0;
-      let y = 0;
-      let z = HERO_BOY_Z;
-      let rotY = Math.PI;
-      let rotX = 0;
+    let x = 0;
+    let y = 0;
+    let z = HERO_BOY_Z;
+    let rotY = Math.PI;
+    let rotX = 0;
 
-      if (b10 && b11 && frame >= b10.start && frame < b11.end) {
-        // Lean forward whispering to the kid in front
-        z = HERO_BOY_Z - 0.35;
-        rotX = 0.14;
-      } else if (b13 && b19 && frame >= b13.start && frame < b19.start) {
-        const walkT = interpolate(frame, [b13.start, b13.end], [0, 1], CLAMP_OPTS);
-        x = 0.05 * walkT;
-        z = HERO_BOY_Z + (-5.65 - HERO_BOY_Z) * walkT;
-        // Turn toward whiteboard during Beat 14, then slightly back toward class during Beats 15–18
-        if (b14 && frame >= b14.start && frame < b14.end) {
-          rotY = Math.PI * 0.68;
-        } else if (b14 && frame >= b14.end) {
-          rotY = Math.PI * 0.15;
-        }
-        // Subtle walking bob
-        if (frame < b13.end) {
-          y = Math.abs(Math.sin(walkT * Math.PI * 4)) * 0.12;
-        }
+    if (b10 && b11 && frame >= b10.start && frame < b11.end) {
+      // Lean forward whispering to the kid in front
+      z = HERO_BOY_Z - 0.35;
+      rotX = 0.14;
+    } else if (b13 && b19 && frame >= b13.start && frame < b19.start) {
+      const walkT = interpolate(frame, [b13.start, b13.end], [0, 1], CLAMP_OPTS);
+      x = 0.05 * walkT;
+      z = HERO_BOY_Z + (-5.65 - HERO_BOY_Z) * walkT;
+      // Turn toward whiteboard during Beat 14, then slightly back toward class during Beats 15–18
+      if (b14 && frame >= b14.start && frame < b14.end) {
+        rotY = Math.PI * 0.68;
+      } else if (b14 && frame >= b14.end) {
+        rotY = Math.PI * 0.15;
       }
-
-      g.position.set(x, y, z);
-      g.rotation.set(rotX, rotY, 0);
-
-      if (m) {
-        const showMarker = Boolean(b14 && frame >= b14.start && frame < b14.end);
-        m.visible = showMarker;
-        if (showMarker && b14) {
-          const mt = interpolate(frame, [b14.start, b14.end], [0, 1], CLAMP_OPTS);
-          m.position.set(
-            0.35 + Math.sin(mt * Math.PI * 3) * 0.12,
-            1.65 + Math.cos(mt * Math.PI * 4) * 0.08,
-            -0.65
-          );
-        }
+      // Subtle walking bob
+      if (frame < b13.end) {
+        y = Math.abs(Math.sin(walkT * Math.PI * 4)) * 0.12;
       }
-    }, [frame]);
+    }
 
-    return (
-      <group ref={groupRef} position={[0, 0, HERO_BOY_Z]} rotation={[0, Math.PI, 0]}>
-        {children}
-        <group ref={markerRef} visible={false}>
-          <mesh rotation={[Math.PI / 2, 0, 0]} geometry={MARKER_GEO} material={getStandardMat('#2563eb', 0.35, 0.05)} />
-        </group>
+    g.position.set(x, y, z);
+    g.rotation.set(rotX, rotY, 0);
+
+    if (m) {
+      const showMarker = Boolean(b14 && frame >= b14.start && frame < b14.end);
+      m.visible = showMarker;
+      if (showMarker && b14) {
+        const mt = interpolate(frame, [b14.start, b14.end], [0, 1], CLAMP_OPTS);
+        m.position.set(
+          0.35 + Math.sin(mt * Math.PI * 3) * 0.12,
+          1.65 + Math.cos(mt * Math.PI * 4) * 0.08,
+          -0.65
+        );
+      }
+    }
+  }, [frame]);
+
+  return (
+    <group ref={groupRef} position={[0, 0, HERO_BOY_Z]} rotation={[0, Math.PI, 0]}>
+      <ChibiCharacter
+        scale={0.84}
+        skinColor={SKIN_TONES.tan.skin}
+        blushColor={SKIN_TONES.tan.blush}
+        eyeColor={EYE_COLORS.hazel}
+        hairStyle="boy-messy"
+        hairColor="#3a2618"
+        hoodieColor="#4a6fa5"
+        accentColor="#f8fafc"
+        pantsColor="#283448"
+        bloodshot={0.95}
+        bloodshotSeed={13}
+        squint={0.58}
+        mouthShape={mouthShape}
+        headTilt={[0.08, 0.06, -0.05]}
+        autoBlink
+        blinkSeed={2}
+        idleBounce
+      />
+      <group ref={markerRef} visible={false}>
+        <mesh
+          rotation={[Math.PI / 2, 0, 0]}
+          geometry={MARKER_GEO}
+          material={getStandardMat('#2563eb', 0.35, 0.05)}
+        />
       </group>
-    );
-  }
-);
+    </group>
+  );
+});
 
 /**
  * Classmate head-turn wrapper: smoothly snaps students toward the back row at Beat 21
@@ -683,6 +764,11 @@ const ClassmateTurn: React.FC<{
 const TeacherReveal: React.FC = React.memo(() => {
   const frame = useCurrentFrame();
   const revealed = frame >= (BEAT_TIMINGS[25]?.start ?? 99999);
+  const mouthShape = getSpeakingMouth(
+    frame,
+    'teacher',
+    revealed ? 'wide-thin-smile' : 'smile'
+  );
   const vapeRef = useRef<Group>(null);
 
   useLayoutEffect(() => {
@@ -704,7 +790,7 @@ const TeacherReveal: React.FC = React.memo(() => {
     <group position={[1.38, 0, -6.12]} rotation={[0, -0.28, 0]}>
       <TeacherCharacter
         scale={0.86}
-        mouthShape={revealed ? 'wide-thin-smile' : 'smile'}
+        mouthShape={mouthShape}
         bloodshot={revealed ? 0.95 : false}
         squint={revealed ? 0.55 : 0}
         autoBlink
@@ -721,6 +807,27 @@ const TeacherReveal: React.FC = React.memo(() => {
         />
       </group>
     </group>
+  );
+});
+
+const MiddleKidActor: React.FC = React.memo(() => {
+  const frame = useCurrentFrame();
+  const mouthShape = getSpeakingMouth(frame, 'kid', 'smile');
+  return (
+    <ChibiCharacter
+      scale={0.83}
+      skinColor={SKIN_TONES.brown.skin}
+      blushColor={SKIN_TONES.brown.blush}
+      eyeColor={EYE_COLORS.amber}
+      hairStyle="boy-bowl"
+      hairColor="#241914"
+      hoodieColor="#81b29a"
+      pantsColor="#2b303a"
+      mouthShape={mouthShape}
+      autoBlink
+      blinkSeed={11}
+      idleBounce
+    />
   );
 });
 
@@ -820,27 +927,7 @@ export const ClassroomAllergyScene: React.FC = () => {
           supplyVariant={0}
           pencilColor="#f4b942"
         />
-        <HeroActor>
-          <ChibiCharacter
-            scale={0.84}
-            skinColor={SKIN_TONES.tan.skin}
-            blushColor={SKIN_TONES.tan.blush}
-            eyeColor={EYE_COLORS.hazel}
-            hairStyle="boy-messy"
-            hairColor="#3a2618"
-            hoodieColor="#4a6fa5"
-            accentColor="#f8fafc"
-            pantsColor="#283448"
-            bloodshot={0.95}
-            bloodshotSeed={13}
-            squint={0.58}
-            mouthShape="wide-thin-smile"
-            headTilt={[0.08, 0.06, -0.05]}
-            autoBlink
-            blinkSeed={2}
-            idleBounce
-          />
-        </HeroActor>
+        <HeroActor />
 
         {/* Open zippered pencil pouch on hero boy's desk with glowing vape stored inside */}
         <PencilPouchProp
@@ -958,20 +1045,7 @@ export const ClassroomAllergyScene: React.FC = () => {
           turnAtBeat={10}
           turnEndBeat={11}
         >
-          <ChibiCharacter
-            scale={0.83}
-            skinColor={SKIN_TONES.brown.skin}
-            blushColor={SKIN_TONES.brown.blush}
-            eyeColor={EYE_COLORS.amber}
-            hairStyle="boy-bowl"
-            hairColor="#241914"
-            hoodieColor="#81b29a"
-            pantsColor="#2b303a"
-            mouthShape="smile"
-            autoBlink
-            blinkSeed={11}
-            idleBounce
-          />
+          <MiddleKidActor />
         </ClassmateTurn>
         <DeskProp
           position={[2.85, 0, -1.65]}

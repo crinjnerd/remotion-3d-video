@@ -10,6 +10,7 @@ import {
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { computeAutoBlink, createBloodshotScleraTexture } from './eyeTextures';
 import { HairStyleMesh, type HairStyle } from './HairStyles';
+import { Headphones } from './Headphones';
 import {
   getBasicMat,
   getEyePhysicalMat,
@@ -18,7 +19,7 @@ import {
   SHARED_GEO,
 } from './sharedResources';
 
-export type MouthShape = 'open-oval' | 'smile' | 'flat' | 'wide-thin-smile';
+export type MouthShape = 'open-oval' | 'smile' | 'flat' | 'wide-thin-smile' | 'pucker';
 export type OutfitStyle = 'hoodie' | 'shirt';
 
 export const SKIN_TONES = {
@@ -105,6 +106,32 @@ export interface ChibiCharacterProps {
   bloodshot?: boolean | number;
   /** Deterministic seed for branching bloodshot vein patterns (default: 7) */
   bloodshotSeed?: number;
+  /** Toggle chunky over-ear headphones on the head (default: false) */
+  showHeadphones?: boolean;
+  /** Over-ear headphone shell color (default: '#f1f5f9') */
+  headphoneColor?: string;
+  /** Over-ear headphone accent ring color (default: '#38bdf8') */
+  headphoneAccentColor?: string;
+  /** Local offset added to resting left hand position */
+  leftHandOffset?: [number, number, number];
+  /** Local offset added to resting right hand position */
+  rightHandOffset?: [number, number, number];
+  /** Local Euler rotation applied to left hand group */
+  leftHandRotation?: [number, number, number];
+  /** Local Euler rotation applied to right hand group */
+  rightHandRotation?: [number, number, number];
+  /** Props mounted inside the left hand group so they track hand movement */
+  leftHandChildren?: React.ReactNode;
+  /** Props mounted inside the right hand group so they track hand movement */
+  rightHandChildren?: React.ReactNode;
+  /** Accessories mounted inside the head sphere group so they track head tilt */
+  headChildren?: React.ReactNode;
+  /** Effects mounted inside the mouth surface anchor so they stay locked to lips */
+  mouthChildren?: React.ReactNode;
+  /** Cheek puff intensity 0..1 during breath hold (default: 0) */
+  cheekPuff?: number;
+  /** Subtle torso scale multiplier during inhale (default: 1) */
+  chestScale?: number;
 }
 
 const HEAD_RADIUS = 0.82;
@@ -489,6 +516,24 @@ export const Mouth: React.FC<MouthProps> = React.memo<MouthProps>(({ shape }) =>
     );
   }
 
+  if (shape === 'pucker') {
+    return (
+      <group position={[0, -0.008, 0.018]}>
+        <mesh
+          scale={[0.88, 0.94, 0.55]}
+          geometry={SHARED_GEO.mouthPuckerInner}
+          material={cavityMat}
+        />
+        <mesh
+          position={[0, 0, 0.008]}
+          scale={[1.05, 0.98, 0.85]}
+          geometry={SHARED_GEO.mouthPuckerOuter}
+          material={inkMat}
+        />
+      </group>
+    );
+  }
+
   if (shape === 'flat') {
     return (
       <group position={[0, 0, 0.018]} rotation={[0, 0, Math.PI / 2]}>
@@ -564,11 +609,19 @@ interface ChibiFrameAnimatorProps {
   squint: number;
   upperLid?: number;
   lowerLid?: number;
+  leftHandOffset: [number, number, number];
+  rightHandOffset: [number, number, number];
+  leftHandRotation: [number, number, number];
+  rightHandRotation: [number, number, number];
+  cheekPuff: number;
+  chestScale: number;
   leftLegRef: React.RefObject<Mesh | null>;
   rightLegRef: React.RefObject<Mesh | null>;
   upperBodyRef: React.RefObject<Group | null>;
-  leftHandRef: React.RefObject<Mesh | null>;
-  rightHandRef: React.RefObject<Mesh | null>;
+  leftHandRef: React.RefObject<Group | null>;
+  rightHandRef: React.RefObject<Group | null>;
+  leftCheekRef: React.RefObject<Mesh | null>;
+  rightCheekRef: React.RefObject<Mesh | null>;
   headPivotRef: React.RefObject<Group | null>;
   leftEyeRefs: EyeLidRefs;
   rightEyeRefs: EyeLidRefs;
@@ -591,11 +644,19 @@ const ChibiFrameAnimator: React.FC<ChibiFrameAnimatorProps> = ({
   squint,
   upperLid,
   lowerLid,
+  leftHandOffset,
+  rightHandOffset,
+  leftHandRotation,
+  rightHandRotation,
+  cheekPuff,
+  chestScale,
   leftLegRef,
   rightLegRef,
   upperBodyRef,
   leftHandRef,
   rightHandRef,
+  leftCheekRef,
+  rightCheekRef,
   headPivotRef,
   leftEyeRefs,
   rightEyeRefs,
@@ -608,8 +669,8 @@ const ChibiFrameAnimator: React.FC<ChibiFrameAnimatorProps> = ({
     const bouncePhase = Math.sin(t * Math.PI * 2);
     const idleY = idleBounce ? (bouncePhase * 0.5 + 0.5) * bounceAmplitude : 0;
     const squashFactor = idleBounce ? bouncePhase * 0.015 : 0;
-    const scaleY = 1 + squashFactor;
-    const scaleXZ = 1 - squashFactor * 0.5;
+    const scaleY = (1 + squashFactor) * chestScale;
+    const scaleXZ = (1 - squashFactor * 0.5) * (1 + (chestScale - 1) * 1.15);
 
     const leftHandBob = idleBounce
       ? Math.sin((t - 0.14) * Math.PI * 2) * bounceAmplitude * 0.9
@@ -638,10 +699,38 @@ const ChibiFrameAnimator: React.FC<ChibiFrameAnimatorProps> = ({
       upperBodyRef.current.scale.set(scaleXZ, scaleY, scaleXZ);
     }
     if (leftHandRef.current) {
-      leftHandRef.current.position.y = 0.72 + BODY_Y_OFFSET + leftHandBob;
+      leftHandRef.current.position.set(
+        -0.68 + leftHandOffset[0],
+        0.72 + BODY_Y_OFFSET + leftHandBob + leftHandOffset[1],
+        0.12 + leftHandOffset[2]
+      );
+      leftHandRef.current.rotation.set(
+        leftHandRotation[0],
+        leftHandRotation[1],
+        leftHandRotation[2]
+      );
     }
     if (rightHandRef.current) {
-      rightHandRef.current.position.y = 0.72 + BODY_Y_OFFSET + rightHandBob;
+      rightHandRef.current.position.set(
+        0.68 + rightHandOffset[0],
+        0.72 + BODY_Y_OFFSET + rightHandBob + rightHandOffset[1],
+        0.12 + rightHandOffset[2]
+      );
+      rightHandRef.current.rotation.set(
+        rightHandRotation[0],
+        rightHandRotation[1],
+        rightHandRotation[2]
+      );
+    }
+    const puff = Math.max(0, Math.min(1, cheekPuff));
+    const cheekSx = 0.11 + puff * 0.07;
+    const cheekSy = 0.058 + puff * 0.055;
+    const cheekSz = 0.02 + puff * 0.055;
+    if (leftCheekRef.current) {
+      leftCheekRef.current.scale.set(cheekSx, cheekSy, cheekSz);
+    }
+    if (rightCheekRef.current) {
+      rightCheekRef.current.scale.set(cheekSx, cheekSy, cheekSz);
     }
     if (headPivotRef.current) {
       headPivotRef.current.rotation.set(tiltX + idleHeadNod, tiltY, tiltZ);
@@ -679,11 +768,19 @@ const ChibiFrameAnimator: React.FC<ChibiFrameAnimatorProps> = ({
     squint,
     upperLid,
     lowerLid,
+    leftHandOffset,
+    rightHandOffset,
+    leftHandRotation,
+    rightHandRotation,
+    cheekPuff,
+    chestScale,
     leftLegRef,
     rightLegRef,
     upperBodyRef,
     leftHandRef,
     rightHandRef,
+    leftCheekRef,
+    rightCheekRef,
     headPivotRef,
     leftEyeRefs,
     rightEyeRefs,
@@ -724,12 +821,27 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
     blinkSeed = 0,
     bloodshot = false,
     bloodshotSeed = 7,
+    showHeadphones = false,
+    headphoneColor = '#f1f5f9',
+    headphoneAccentColor = '#38bdf8',
+    leftHandOffset = [0, 0, 0],
+    rightHandOffset = [0, 0, 0],
+    leftHandRotation = [0, 0, 0],
+    rightHandRotation = [0, 0, 0],
+    leftHandChildren,
+    rightHandChildren,
+    headChildren,
+    mouthChildren,
+    cheekPuff = 0,
+    chestScale = 1,
   }) => {
     const leftLegRef = useRef<Mesh>(null);
     const rightLegRef = useRef<Mesh>(null);
     const upperBodyRef = useRef<Group>(null);
-    const leftHandRef = useRef<Mesh>(null);
-    const rightHandRef = useRef<Mesh>(null);
+    const leftHandRef = useRef<Group>(null);
+    const rightHandRef = useRef<Group>(null);
+    const leftCheekRef = useRef<Mesh>(null);
+    const rightCheekRef = useRef<Mesh>(null);
     const headPivotRef = useRef<Group>(null);
 
     const lUpperGroup = useRef<Group>(null);
@@ -829,11 +941,19 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
           squint={squint}
           upperLid={upperLid}
           lowerLid={lowerLid}
+          leftHandOffset={leftHandOffset}
+          rightHandOffset={rightHandOffset}
+          leftHandRotation={leftHandRotation}
+          rightHandRotation={rightHandRotation}
+          cheekPuff={cheekPuff}
+          chestScale={chestScale}
           leftLegRef={leftLegRef}
           rightLegRef={rightLegRef}
           upperBodyRef={upperBodyRef}
           leftHandRef={leftHandRef}
           rightHandRef={rightHandRef}
+          leftCheekRef={leftCheekRef}
+          rightCheekRef={rightCheekRef}
           headPivotRef={headPivotRef}
           leftEyeRefs={leftEyeRefs}
           rightEyeRefs={rightEyeRefs}
@@ -989,21 +1109,39 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
             )}
           </group>
 
-          {/* Left & right floating sphere hands */}
-          <mesh
+          {/* Left & right floating sphere hands (wrapped in groups so props track hand offsets/rotations) */}
+          <group
             ref={leftHandRef}
-            position={[-0.68, 0.72 + BODY_Y_OFFSET, 0.12]}
-            geometry={SHARED_GEO.chibiHand}
-            material={skinMat}
-            castShadow
-          />
-          <mesh
+            position={[
+              -0.68 + leftHandOffset[0],
+              0.72 + BODY_Y_OFFSET + leftHandOffset[1],
+              0.12 + leftHandOffset[2],
+            ]}
+            rotation={leftHandRotation}
+          >
+            <mesh
+              geometry={SHARED_GEO.chibiHand}
+              material={skinMat}
+              castShadow
+            />
+            {leftHandChildren}
+          </group>
+          <group
             ref={rightHandRef}
-            position={[0.68, 0.72 + BODY_Y_OFFSET, 0.12]}
-            geometry={SHARED_GEO.chibiHand}
-            material={skinMat}
-            castShadow
-          />
+            position={[
+              0.68 + rightHandOffset[0],
+              0.72 + BODY_Y_OFFSET + rightHandOffset[1],
+              0.12 + rightHandOffset[2],
+            ]}
+            rotation={rightHandRotation}
+          >
+            <mesh
+              geometry={SHARED_GEO.chibiHand}
+              material={skinMat}
+              castShadow
+            />
+            {rightHandChildren}
+          </group>
 
           {/* Large spherical head pivoting from neck base */}
           <group
@@ -1026,6 +1164,16 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
                   accentColor={hairAccentColor}
                 />
               )}
+
+              {showHeadphones && (
+                <Headphones
+                  headRadius={HEAD_RADIUS}
+                  color={headphoneColor}
+                  accentColor={headphoneAccentColor}
+                />
+              )}
+
+              {headChildren}
 
               {/* Small rounded vinyl ears */}
               {SIDES.map((side) => (
@@ -1081,7 +1229,7 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
                 />
               </HeadSurfaceAnchor>
 
-              {/* Subtle rosy vinyl blush cheeks */}
+              {/* Subtle rosy vinyl blush cheeks (animated puff during breath hold) */}
               {SIDES.map((side) => (
                 <HeadSurfaceAnchor
                   key={side}
@@ -1090,6 +1238,7 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
                   radius={HEAD_RADIUS - 0.008}
                 >
                   <mesh
+                    ref={side < 0 ? leftCheekRef : rightCheekRef}
                     scale={[0.11, 0.058, 0.02]}
                     geometry={SHARED_GEO.unitSphereTiny}
                     material={blushMat}
@@ -1104,6 +1253,7 @@ export const ChibiCharacter: React.FC<ChibiCharacterProps> = React.memo<ChibiCha
                 radius={HEAD_RADIUS - 0.004}
               >
                 <Mouth shape={mouthShape} />
+                {mouthChildren}
               </HeadSurfaceAnchor>
             </group>
           </group>

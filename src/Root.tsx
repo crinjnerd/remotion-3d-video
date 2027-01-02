@@ -18,6 +18,7 @@ import {
   JointPreviewScene,
   LivingRoomPetsScene,
   SupermarketExteriorScene,
+  SupermarketMunchiesScene,
   SupermarketScene,
   TeacherPreviewScene,
   VapePreviewScene,
@@ -25,6 +26,7 @@ import {
   WeirdAlPreviewScene,
 } from './scenes';
 import { CLASSROOM_ALLERGY_TIMINGS } from './scenes/classroomAllergyVoiceover';
+import { SUPERMARKET_TIMINGS } from './scenes/supermarketMunchiesVoiceover';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -41,6 +43,14 @@ export const RemotionRoot: React.FC = () => {
         id="ClassroomAllergy"
         component={ClassroomAllergyScene}
         durationInFrames={CLASSROOM_ALLERGY_TIMINGS.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="SupermarketMunchies"
+        component={SupermarketMunchiesScene}
+        durationInFrames={SUPERMARKET_TIMINGS.totalFrames}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}

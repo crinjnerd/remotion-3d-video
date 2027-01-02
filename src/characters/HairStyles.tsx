@@ -7,6 +7,7 @@ export const BOY_HAIR_STYLES = [
   'boy-spiky',
   'boy-messy',
   'boy-bowl',
+  'boy-locs',
 ] as const;
 
 export const GIRL_HAIR_STYLES = [
@@ -74,6 +75,39 @@ const MESSY_CURLS: ReadonlyArray<{
   { pos: [-0.18, 0.84, 0.12], scale: [0.27, 0.22, 0.25] },
   { pos: [0.2, 0.84, 0.06], scale: [0.28, 0.24, 0.25] },
   { pos: [0.02, 0.86, -0.22], scale: [0.3, 0.24, 0.26] },
+];
+
+// Chunky sculpted locs framing the forehead (z > 0.24) and cascading down the back (z < -0.26),
+// intentionally leaving a clean channel near z = -0.06..0.16 so over-ear Headphones sit flush.
+const LOC_STRANDS: ReadonlyArray<{
+  pos: [number, number, number];
+  rot: [number, number, number];
+  scale: [number, number, number];
+}> = [
+  // Front brow fringe locs draped forward & downward cleanly over the forehead
+  { pos: [-0.46, 0.53, 0.58], rot: [1.18, -0.34, 0.36], scale: [1.02, 0.92, 1.02] },
+  { pos: [-0.28, 0.58, 0.66], rot: [1.24, -0.18, 0.18], scale: [1.08, 0.98, 1.08] },
+  { pos: [-0.09, 0.6, 0.7], rot: [1.3, -0.06, 0.06], scale: [1.1, 1.02, 1.1] },
+  { pos: [0.1, 0.6, 0.69], rot: [1.32, 0.06, -0.06], scale: [1.08, 1.0, 1.08] },
+  { pos: [0.29, 0.57, 0.65], rot: [1.22, 0.18, -0.18], scale: [1.06, 0.96, 1.06] },
+  { pos: [0.47, 0.52, 0.57], rot: [1.16, 0.36, -0.36], scale: [1.02, 0.9, 1.02] },
+  // Upper forward crown locs arcing smoothly forward over the fringe
+  { pos: [-0.26, 0.72, 0.42], rot: [1.36, -0.2, 0.18], scale: [1.12, 0.96, 1.12] },
+  { pos: [0.01, 0.75, 0.44], rot: [1.38, 0.0, -0.02], scale: [1.16, 1.0, 1.16] },
+  { pos: [0.28, 0.72, 0.41], rot: [1.34, 0.2, -0.2], scale: [1.12, 0.96, 1.12] },
+  // Side-forward temple locs (above ear level)
+  { pos: [-0.62, 0.44, 0.34], rot: [0.95, -0.42, 0.55], scale: [0.95, 0.86, 0.95] },
+  { pos: [0.62, 0.44, 0.34], rot: [0.95, 0.42, -0.55], scale: [0.95, 0.86, 0.95] },
+  // Cascading rear locs
+  { pos: [-0.46, 0.54, -0.56], rot: [-0.52, -0.3, 0.24], scale: [0.98, 1.05, 0.98] },
+  { pos: [-0.24, 0.62, -0.64], rot: [-0.56, -0.14, 0.12], scale: [1.02, 1.12, 1.02] },
+  { pos: [0.0, 0.64, -0.68], rot: [-0.58, 0, 0], scale: [1.04, 1.16, 1.04] },
+  { pos: [0.24, 0.62, -0.64], rot: [-0.56, 0.14, -0.12], scale: [1.02, 1.12, 1.02] },
+  { pos: [0.46, 0.54, -0.56], rot: [-0.52, 0.3, -0.24], scale: [0.98, 1.05, 0.98] },
+  // Lower rear drape locs
+  { pos: [-0.28, 0.22, -0.78], rot: [-0.24, -0.12, 0.08], scale: [0.96, 1.08, 0.96] },
+  { pos: [0.0, 0.2, -0.82], rot: [-0.2, 0, 0], scale: [1.0, 1.12, 1.0] },
+  { pos: [0.28, 0.22, -0.78], rot: [-0.24, 0.12, -0.08], scale: [0.96, 1.08, 0.96] },
 ];
 
 const SIDES = [-1, 1] as const;
@@ -188,6 +222,30 @@ export const HairStyleMesh: React.FC<HairStyleMeshProps> = React.memo(
               material={hairMat}
               castShadow
             />
+          ))}
+        </group>
+      );
+    }
+
+    if (style === 'boy-locs') {
+      return (
+        <group>
+          <BaseHairCap material={hairMat} domeTiltX={-0.64} backScale={[0.84, 0.74, 0.72]} />
+          <Sideburns material={hairMat} />
+          {LOC_STRANDS.map((loc, i) => (
+            <group key={i} position={loc.pos} rotation={loc.rot} scale={loc.scale}>
+              <mesh
+                geometry={SHARED_GEO.hairLocStrand}
+                material={hairMat}
+                castShadow
+                receiveShadow
+              />
+              <mesh
+                position={[0, -0.17, 0]}
+                geometry={SHARED_GEO.hairLocTip}
+                material={hairMat}
+              />
+            </group>
           ))}
         </group>
       );

@@ -167,6 +167,8 @@ export const SHARED_GEO = {
   mouthSmileCap: new SphereGeometry(0.02, 8, 8),
   mouthWideSmileArc: new TorusGeometry(0.28, 0.012, 10, 28, Math.PI * 0.42),
   mouthWideSmileCap: new SphereGeometry(0.012, 8, 8),
+  mouthPuckerOuter: new TorusGeometry(0.052, 0.017, 10, 20),
+  mouthPuckerInner: new SphereGeometry(0.044, 12, 10),
 
   // Hair geometries
   hairCapDome: new SphereGeometry(
@@ -182,6 +184,8 @@ export const SHARED_GEO = {
   hairClipCapsule: new CapsuleGeometry(0.036, 0.13, 6, 8),
   hairTwintailScrunchie: new TorusGeometry(0.14, 0.06, 8, 14),
   hairPonytailScrunchie: new TorusGeometry(0.18, 0.068, 8, 16),
+  hairLocStrand: new CapsuleGeometry(0.078, 0.34, 8, 12),
+  hairLocTip: new SphereGeometry(0.082, 10, 8),
 
   // TeacherCharacter geometries
   teacherHead: new SphereGeometry(0.72, 32, 28),

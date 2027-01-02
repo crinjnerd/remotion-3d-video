@@ -12,6 +12,7 @@ export { JointPreviewScene } from './JointPreviewScene';
 export type { JointPreviewSceneProps } from './JointPreviewScene';
 export { LivingRoomPetsScene } from './LivingRoomPetsScene';
 export { SupermarketExteriorScene } from './SupermarketExteriorScene';
+export { SupermarketMunchiesScene } from './SupermarketMunchiesScene';
 export { SupermarketScene } from './SupermarketScene';
 export { TeacherPreviewScene } from './TeacherPreviewScene';
 export { VapePreviewScene } from './VapePreviewScene';

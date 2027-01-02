@@ -1,11 +1,13 @@
-import React, { useLayoutEffect, useMemo } from 'react';
+import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree, type Camera } from '@react-three/fiber';
 import {
   CanvasTexture,
   CylinderGeometry,
+  Group,
   PlaneGeometry,
   RepeatWrapping,
+  SphereGeometry,
   SRGBColorSpace,
 } from 'three';
 import {
@@ -25,13 +27,16 @@ import {
   SKIN_TONES,
   TeacherCharacter,
 } from '../characters';
-import { getStandardMat } from '../characters/sharedResources';
-import { PencilPouchProp } from '../props';
+import {
+  getStandardMat,
+  getTransparentStandardMat,
+} from '../characters/sharedResources';
+import { PencilPouchProp, VapeProp } from '../props';
 import { ClassroomSet, DESK_HEIGHT, DeskProp } from '../sets';
 import {
+  BEAT_TIMINGS,
   CAPTION_CHUNKS,
   CLASSROOM_ALLERGY_CLIPS,
-  CLASSROOM_ALLERGY_TIMINGS,
 } from './classroomAllergyVoiceover';
 import { WordCaptions } from './WordCaptions';
 
@@ -355,40 +360,171 @@ const CAMERA_CONFIG = {
 };
 const BG_STYLE: React.CSSProperties = { backgroundColor: '#eadbc2' };
 
+type Vec3 = [number, number, number];
+
+function lerpVec(a: Vec3, b: Vec3, t: number): Vec3 {
+  return [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+  ];
+}
+
+function getBeat(frame: number): { beat: number; t: number } {
+  for (let b = 1; b <= 26; b++) {
+    const r = BEAT_TIMINGS[b];
+    if (r && frame < r.end) {
+      const t = interpolate(frame, [r.start, r.end], [0, 1], CLAMP_OPTS);
+      return { beat: b, t };
+    }
+  }
+  return { beat: 26, t: 1 };
+}
+
+const SMOKE_GEO = new SphereGeometry(0.065, 10, 10);
+
 function applyCameraForFrame(camera: Camera, frame: number): void {
-  const { shot1End, shot2End, totalFrames } = CLASSROOM_ALLERGY_TIMINGS;
+  const { beat, t } = getBeat(frame);
 
-  if (frame < shot1End) {
-    const t = interpolate(frame, [0, shot1End], [0, 1], CLAMP_OPTS);
-    camera.position.set(
-      0.85 + (0.45 - 0.85) * t,
-      5.0 + (4.6 - 5.0) * t,
-      11.8 + (11.0 - 11.8) * t
-    );
-    camera.lookAt(0.0, 1.25, -1.55);
-    camera.updateProjectionMatrix();
-    return;
+  let pos: Vec3;
+  let look: Vec3;
+
+  switch (beat) {
+    case 1:
+      // Wide classroom establishing shot
+      pos = lerpVec([0.85, 5.0, 11.8], [0.45, 4.6, 11.0], t);
+      look = [0.0, 1.25, -1.55];
+      break;
+    case 2:
+      // Hero close-up: bloodshot squint + wide thin smile
+      pos = lerpVec([1.65, 2.65, -1.55], [1.25, 2.42, -1.15], t);
+      look = [0.0, 1.48, HERO_BOY_Z - 0.3];
+      break;
+    case 3:
+      // Pencil pouch close-up with 64% glowing vape
+      pos = lerpVec([0.68, 2.25, -0.15], [0.48, 1.98, 0.18], t);
+      look = [0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z];
+      break;
+    case 4:
+      // Digital wall clock insert (10:15)
+      pos = lerpVec([0.3, 4.45, -2.5], [0.0, 4.4, -3.5], t);
+      look = [0.0, 4.42, -7.35];
+      break;
+    case 5:
+      // Whiteboard close-up on the green smiley face (in front of Row 1)
+      pos = lerpVec([2.25, 2.52, -4.75], [2.15, 2.48, -5.2], t);
+      look = [2.1, 2.42, -7.32];
+      break;
+    case 6:
+      // Hero tries to look normal ("Act casual.")
+      pos = lerpVec([-0.9, 2.5, -0.9], [-0.7, 2.45, -0.65], t);
+      look = [0.0, 1.55, HERO_BOY_Z - 0.2];
+      break;
+    case 7:
+      // Hero raises hand nervously ("Bad move.")
+      pos = lerpVec([1.25, 2.6, -1.05], [1.05, 2.45, -0.8], t);
+      look = [0.0, 1.65, HERO_BOY_Z - 0.15];
+      break;
+    case 8:
+      // Teacher locks eyes ("Ooh, a volunteer!")
+      pos = lerpVec([0.6, 3.25, -1.9], [0.85, 3.15, -2.55], t);
+      look = [1.38, 2.7, -6.12];
+      break;
+    case 9:
+      // Hero panic zoom ("Oh, fuck. She wants you to solve it.")
+      pos = lerpVec([0.9, 2.45, -0.65], [0.62, 2.38, -0.15], t);
+      look = [0.0, 1.62, HERO_BOY_Z - 0.2];
+      break;
+    case 10:
+      // Hero leans toward middle-row kid ("Bro, what's the answer?")
+      pos = lerpVec([1.85, 2.75, 0.95], [1.6, 2.58, 0.45], t);
+      look = [0.0, 1.52, 0.35];
+      break;
+    case 11:
+      // Middle-row kid deadpans ("It's on the board.")
+      pos = lerpVec([-1.1, 2.45, 0.8], [-0.9, 2.38, 0.55], t);
+      look = [0.0, 1.55, -0.92];
+      break;
+    case 12:
+      // Snap back to whiteboard equation (x = 4)
+      pos = lerpVec([-0.4, 2.62, -2.4], [-0.15, 2.58, -3.2], t);
+      look = [-0.2, 2.55, -7.32];
+      break;
+    case 13:
+      // Wide shot: hero walks up aisle like a surgeon
+      pos = lerpVec([-1.9, 3.9, 6.2], [-1.6, 3.4, 2.6], t);
+      look = [0.3, 1.75, -2.4];
+      break;
+    case 14:
+      // Three-quarter front shot at whiteboard: hero face + marker + equation visible
+      pos = lerpVec([-1.75, 2.25, -4.65], [-1.5, 2.2, -4.9], t);
+      look = [0.1, 2.05, -5.95];
+      break;
+    case 15:
+      // Silent wide room ("Nothing. Nobody moves.")
+      pos = lerpVec([0.5, 4.9, 10.6], [0.2, 4.75, 10.2], t);
+      look = [0.0, 1.75, -3.5];
+      break;
+    case 16:
+      // Teacher staring at board for six seconds
+      pos = lerpVec([0.1, 3.25, -2.3], [0.35, 3.18, -2.85], t);
+      look = [1.38, 2.65, -6.12];
+      break;
+    case 17:
+      // Hero tight nervous shot at the board ("four or a chair?")
+      pos = lerpVec([-0.6, 2.3, -2.8], [-0.4, 2.25, -3.15], t);
+      look = [0.05, 1.65, -5.65];
+      break;
+    case 18:
+      // Teacher turns back toward class ("No, seriously… how did you get that?")
+      pos = lerpVec([1.85, 3.2, -2.0], [1.62, 3.12, -2.65], t);
+      look = [1.38, 2.65, -6.12];
+      break;
+    case 19:
+      // Pencil pouch lights up on hero's empty desk
+      pos = lerpVec([0.85, 2.35, -0.35], [0.65, 2.15, 0.05], t);
+      look = [0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z];
+      break;
+    case 20:
+      // Tight zoom on self-firing 64% vape + smoke puff
+      pos = lerpVec([0.55, 2.02, 0.12], [0.42, 1.9, 0.34], t);
+      look = [0.28, DESK_HEIGHT + 0.22, HERO_POUCH_Z];
+      break;
+    case 21:
+      // High wide shot: every head snaps around toward the back row
+      pos = lerpVec([-0.6, 4.9, -4.8], [-0.25, 4.55, -3.9], t);
+      look = [0.0, 1.35, 1.2];
+      break;
+    case 22:
+      // Hero back at his desk ("It's an allergy.")
+      pos = lerpVec([1.3, 2.45, -1.0], [1.0, 2.35, -0.55], t);
+      look = [0.0, 1.52, HERO_BOY_Z - 0.2];
+      break;
+    case 23:
+      // Teacher doesn't even blink ("Mint or mango?")
+      pos = lerpVec([0.9, 3.2, -2.2], [1.08, 3.12, -2.95], t);
+      look = [1.38, 2.7, -6.12];
+      break;
+    case 24:
+      // Hero blink beat ("...What?")
+      pos = lerpVec([0.75, 2.35, -0.35], [0.62, 2.3, -0.1], t);
+      look = [0.0, 1.52, HERO_BOY_Z - 0.2];
+      break;
+    case 25:
+      // Teacher pulls matching glowing vape out of blazer + bloodshot eyes revealed!
+      pos = lerpVec([0.75, 3.12, -2.85], [0.95, 3.0, -3.45], t);
+      look = [1.32, 2.58, -6.05];
+      break;
+    case 26:
+    default:
+      // Final wide shot showing both hero's pouch vape & teacher's blazer vape glowing
+      pos = lerpVec([0.7, 4.75, 9.8], [0.35, 4.35, 8.6], t);
+      look = [0.4, 1.75, -2.5];
+      break;
   }
 
-  if (frame < shot2End) {
-    const t = interpolate(frame, [shot1End, shot2End], [0, 1], CLAMP_OPTS);
-    camera.position.set(
-      1.65 + (1.25 - 1.65) * t,
-      2.65 + (2.42 - 2.65) * t,
-      -1.55 + (-1.15 - -1.55) * t
-    );
-    camera.lookAt(0.0, 1.48, HERO_BOY_Z - 0.3);
-    camera.updateProjectionMatrix();
-    return;
-  }
-
-  const t = interpolate(frame, [shot2End, totalFrames - 1], [0, 1], CLAMP_OPTS);
-  camera.position.set(
-    0.68 + (0.48 - 0.68) * t,
-    2.25 + (1.98 - 2.25) * t,
-    -0.15 + (0.18 - -0.15) * t
-  );
-  camera.lookAt(0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z);
+  camera.position.set(pos[0], pos[1], pos[2]);
+  camera.lookAt(look[0], look[1], look[2]);
   camera.updateProjectionMatrix();
 }
 
@@ -408,13 +544,247 @@ const DynamicCamera: React.FC = () => {
 };
 
 /**
- * ClassroomAllergy composition featuring:
+ * Ref-driven Hero wrapper: moves hero up the aisle to the whiteboard during Beats 13–18
+ * and snaps back behind his desk from Beat 19 onward. Also raises a quick marker during Beat 14.
+ */
+const HeroActor: React.FC<{ children: React.ReactNode }> = React.memo(
+  ({ children }) => {
+    const groupRef = useRef<Group>(null);
+    const markerRef = useRef<Group>(null);
+    const frame = useCurrentFrame();
+
+    useLayoutEffect(() => {
+      const g = groupRef.current;
+      const m = markerRef.current;
+      if (!g) return;
+
+      const b13 = BEAT_TIMINGS[13];
+      const b14 = BEAT_TIMINGS[14];
+      const b19 = BEAT_TIMINGS[19];
+      const b10 = BEAT_TIMINGS[10];
+      const b11 = BEAT_TIMINGS[11];
+
+      let x = 0;
+      let y = 0;
+      let z = HERO_BOY_Z;
+      let rotY = Math.PI;
+      let rotX = 0;
+
+      if (b10 && b11 && frame >= b10.start && frame < b11.end) {
+        // Lean forward whispering to the kid in front
+        z = HERO_BOY_Z - 0.35;
+        rotX = 0.14;
+      } else if (b13 && b19 && frame >= b13.start && frame < b19.start) {
+        const walkT = interpolate(frame, [b13.start, b13.end], [0, 1], CLAMP_OPTS);
+        x = 0.05 * walkT;
+        z = HERO_BOY_Z + (-5.65 - HERO_BOY_Z) * walkT;
+        // Turn toward whiteboard during Beat 14, then slightly back toward class during Beats 15–18
+        if (b14 && frame >= b14.start && frame < b14.end) {
+          rotY = Math.PI * 0.68;
+        } else if (b14 && frame >= b14.end) {
+          rotY = Math.PI * 0.15;
+        }
+        // Subtle walking bob
+        if (frame < b13.end) {
+          y = Math.abs(Math.sin(walkT * Math.PI * 4)) * 0.12;
+        }
+      }
+
+      g.position.set(x, y, z);
+      g.rotation.set(rotX, rotY, 0);
+
+      if (m) {
+        const showMarker = Boolean(b14 && frame >= b14.start && frame < b14.end);
+        m.visible = showMarker;
+        if (showMarker && b14) {
+          const mt = interpolate(frame, [b14.start, b14.end], [0, 1], CLAMP_OPTS);
+          m.position.set(
+            0.35 + Math.sin(mt * Math.PI * 3) * 0.12,
+            1.65 + Math.cos(mt * Math.PI * 4) * 0.08,
+            -0.65
+          );
+        }
+      }
+    }, [frame]);
+
+    return (
+      <group ref={groupRef} position={[0, 0, HERO_BOY_Z]} rotation={[0, Math.PI, 0]}>
+        {children}
+        <group ref={markerRef} visible={false}>
+          <mesh rotation={[Math.PI / 2, 0, 0]} geometry={MARKER_GEO} material={getStandardMat('#2563eb', 0.35, 0.05)} />
+        </group>
+      </group>
+    );
+  }
+);
+
+/**
+ * Classmate head-turn wrapper: smoothly snaps students toward the back row at Beat 21
+ * ("Every head in the room turns around") and holds through the ending.
+ */
+const ClassmateTurn: React.FC<{
+  position: [number, number, number];
+  baseRotY: number;
+  turnRotY: number;
+  turnAtBeat?: number;
+  turnEndBeat?: number;
+  children: React.ReactNode;
+}> = React.memo(
+  ({
+    position,
+    baseRotY,
+    turnRotY,
+    turnAtBeat = 21,
+    turnEndBeat = 27,
+    children,
+  }) => {
+    const ref = useRef<Group>(null);
+    const frame = useCurrentFrame();
+
+    useLayoutEffect(() => {
+      const g = ref.current;
+      if (!g) return;
+      const startBeat = BEAT_TIMINGS[turnAtBeat];
+      const endBeat = BEAT_TIMINGS[turnEndBeat];
+      let target = baseRotY;
+      if (startBeat && frame >= startBeat.start) {
+        const snapT = interpolate(
+          frame,
+          [startBeat.start, startBeat.start + 14],
+          [0, 1],
+          CLAMP_OPTS
+        );
+        target = baseRotY + (turnRotY - baseRotY) * snapT;
+      }
+      if (endBeat && frame >= endBeat.end) {
+        const backT = interpolate(
+          frame,
+          [endBeat.end, endBeat.end + 14],
+          [0, 1],
+          CLAMP_OPTS
+        );
+        target = turnRotY + (baseRotY - turnRotY) * backT;
+      }
+      g.rotation.y = target;
+    }, [baseRotY, frame, turnAtBeat, turnEndBeat, turnRotY]);
+
+    return (
+      <group ref={ref} position={position} rotation={[0, baseRotY, 0]}>
+        {children}
+      </group>
+    );
+  }
+);
+
+/**
+ * Ref-driven Teacher wrapper: toggles bloodshot eyes + pulls out matching glowing vape at Beat 25!
+ * Uses boolean threshold so React re-renders only ONCE across all 4,497 frames.
+ */
+const TeacherReveal: React.FC = React.memo(() => {
+  const frame = useCurrentFrame();
+  const revealed = frame >= (BEAT_TIMINGS[25]?.start ?? 99999);
+  const vapeRef = useRef<Group>(null);
+
+  useLayoutEffect(() => {
+    const v = vapeRef.current;
+    if (!v) return;
+    v.visible = revealed;
+    if (revealed && BEAT_TIMINGS[25]) {
+      const pt = interpolate(
+        frame,
+        [BEAT_TIMINGS[25].start, BEAT_TIMINGS[25].start + 22],
+        [0, 1],
+        CLAMP_OPTS
+      );
+      v.position.set(-0.56, 1.48 + pt * 0.22, 0.3 + pt * 0.14);
+    }
+  }, [frame, revealed]);
+
+  return (
+    <group position={[1.38, 0, -6.12]} rotation={[0, -0.28, 0]}>
+      <TeacherCharacter
+        scale={0.86}
+        mouthShape={revealed ? 'wide-thin-smile' : 'smile'}
+        bloodshot={revealed ? 0.95 : false}
+        squint={revealed ? 0.55 : 0}
+        autoBlink
+        blinkSeed={1}
+        idleBounce
+      />
+      <group ref={vapeRef} visible={false}>
+        <VapeProp
+          scale={0.28}
+          rotation={[0.25, -0.2, 0.15]}
+          batteryPercent={64}
+          puffIntensity={0.75}
+          showSmoke={false}
+        />
+      </group>
+    </group>
+  );
+});
+
+/**
+ * Subtle smoke puffs rising from the self-firing pencil pouch vape during Beats 20–22.
+ */
+const BlinkerSmoke: React.FC = React.memo(() => {
+  const frame = useCurrentFrame();
+  const gRef = useRef<Group>(null);
+  const s1 = useRef<Group>(null);
+  const s2 = useRef<Group>(null);
+  const s3 = useRef<Group>(null);
+
+  useLayoutEffect(() => {
+    const b20 = BEAT_TIMINGS[20];
+    const b22 = BEAT_TIMINGS[22];
+    const active = Boolean(b20 && b22 && frame >= b20.start && frame < b22.end);
+    if (gRef.current) gRef.current.visible = active;
+    if (!active || !b20) return;
+
+    const puffs = [s1.current, s2.current, s3.current];
+    puffs.forEach((p, idx) => {
+      if (!p) return;
+      const phase = ((frame - b20.start + idx * 18) % 54) / 54;
+      p.position.set(
+        -0.06 + Math.sin(phase * Math.PI * 2 + idx) * 0.05,
+        phase * 0.62,
+        Math.cos(phase * Math.PI * 2 + idx) * 0.04
+      );
+      const sc = 0.65 + phase * 1.1;
+      p.scale.set(sc, sc, sc);
+    });
+  }, [frame]);
+
+  const smokeMat = useMemo(
+    () => getTransparentStandardMat('#f1f5f9', 0.95, 0.34),
+    []
+  );
+
+  return (
+    <group
+      ref={gRef}
+      visible={false}
+      position={[0.24, DESK_HEIGHT + 0.38, HERO_POUCH_Z - 0.1]}
+    >
+      <group ref={s1}>
+        <mesh geometry={SMOKE_GEO} material={smokeMat} />
+      </group>
+      <group ref={s2}>
+        <mesh geometry={SMOKE_GEO} material={smokeMat} />
+      </group>
+      <group ref={s3}>
+        <mesh geometry={SMOKE_GEO} material={smokeMat} />
+      </group>
+    </group>
+  );
+});
+
+/**
+ * ClassroomAllergy composition featuring the full 26-beat story:
  * - 3 spread-out rows of students (8 classmates + hero boy = 9 total).
- * - Hero boy in the center of Row 3: light brown skin, hazel allergy eyes
- *   (bloodshot + squinted + wide thin smile), boy-messy hair, and glowing vape
- *   inside his open pencil pouch.
- * - Teacher standing at the glossy whiteboard at the front.
- * - ElevenLabs Brian voiceover + synced word-by-word captions.
+ * - Hero boy in Row 3 center (bloodshot + squinted + wide thin smile + 64% vape in pouch).
+ * - Teacher at whiteboard (reveals bloodshot eyes + matching glowing vape at Beat 25).
+ * - Multi-voice ElevenLabs cast (Eric narrator, Liam hero, Will kid, Matilda teacher) + synced captions.
  */
 export const ClassroomAllergyScene: React.FC = () => {
   const { width, height } = useVideoConfig();
@@ -440,45 +810,37 @@ export const ClassroomAllergyScene: React.FC = () => {
         {/* Glossy Whiteboard mounted cleanly over the front wall */}
         <ClassroomWhiteboard position={[0, 2.58, -7.36]} />
 
-        {/* Teacher standing at the whiteboard at the front of the room */}
-        <TeacherCharacter
-          position={[1.38, 0, -6.12]}
-          rotation={[0, -0.28, 0]}
-          scale={0.86}
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={1}
-          idleBounce
-        />
+        {/* Teacher standing at the whiteboard at the front of the room (reveals bloodshot + vape at Beat 25) */}
+        <TeacherReveal />
 
-        {/* --- HERO BOY (center of Row 3) --- */}
+        {/* --- HERO BOY (center of Row 3; walks up aisle Beats 13–18) --- */}
         <DeskProp
           position={[0.0, 0, HERO_DESK_Z]}
           rotation={[0, 0, 0]}
           supplyVariant={0}
           pencilColor="#f4b942"
         />
-        <ChibiCharacter
-          position={[0.0, 0, HERO_BOY_Z]}
-          rotation={[0, Math.PI, 0]}
-          scale={0.84}
-          skinColor={SKIN_TONES.tan.skin}
-          blushColor={SKIN_TONES.tan.blush}
-          eyeColor={EYE_COLORS.hazel}
-          hairStyle="boy-messy"
-          hairColor="#3a2618"
-          hoodieColor="#4a6fa5"
-          accentColor="#f8fafc"
-          pantsColor="#283448"
-          bloodshot={0.95}
-          bloodshotSeed={13}
-          squint={0.58}
-          mouthShape="wide-thin-smile"
-          headTilt={[0.08, 0.06, -0.05]}
-          autoBlink
-          blinkSeed={2}
-          idleBounce
-        />
+        <HeroActor>
+          <ChibiCharacter
+            scale={0.84}
+            skinColor={SKIN_TONES.tan.skin}
+            blushColor={SKIN_TONES.tan.blush}
+            eyeColor={EYE_COLORS.hazel}
+            hairStyle="boy-messy"
+            hairColor="#3a2618"
+            hoodieColor="#4a6fa5"
+            accentColor="#f8fafc"
+            pantsColor="#283448"
+            bloodshot={0.95}
+            bloodshotSeed={13}
+            squint={0.58}
+            mouthShape="wide-thin-smile"
+            headTilt={[0.08, 0.06, -0.05]}
+            autoBlink
+            blinkSeed={2}
+            idleBounce
+          />
+        </HeroActor>
 
         {/* Open zippered pencil pouch on hero boy's desk with glowing vape stored inside */}
         <PencilPouchProp
@@ -490,6 +852,7 @@ export const ClassroomAllergyScene: React.FC = () => {
           vapeBatteryPercent={64}
           vapeLit
         />
+        <BlinkerSmoke />
 
         {/* --- ROW 1 (Front row, desk z = -4.45, student z = -3.72, spread x = ±2.85) --- */}
         <DeskProp
@@ -498,66 +861,66 @@ export const ClassroomAllergyScene: React.FC = () => {
           supplyVariant={1}
           pencilColor="#6bbf8a"
         />
-        <GirlCharacter
-          position={[-2.85, 0, -3.72]}
-          rotation={[0, Math.PI - 0.06, 0]}
-          scale={0.8}
-          skinColor={SKIN_TONES.fair.skin}
-          blushColor={SKIN_TONES.fair.blush}
-          eyeColor={EYE_COLORS.green}
-          hairStyle="girl-twintails"
-          hairColor="#b5652d"
-          hoodieColor="#6c8ebf"
-          pantsColor="#3d405b"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={17}
-          idleBounce
-        />
+        <ClassmateTurn position={[-2.85, 0, -3.72]} baseRotY={Math.PI - 0.06} turnRotY={0.42}>
+          <GirlCharacter
+            scale={0.8}
+            skinColor={SKIN_TONES.fair.skin}
+            blushColor={SKIN_TONES.fair.blush}
+            eyeColor={EYE_COLORS.green}
+            hairStyle="girl-twintails"
+            hairColor="#b5652d"
+            hoodieColor="#6c8ebf"
+            pantsColor="#3d405b"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={17}
+            idleBounce
+          />
+        </ClassmateTurn>
         <DeskProp
           position={[0.0, 0, -4.45]}
           rotation={[0, 0.01, 0]}
           supplyVariant={2}
           pencilColor="#f4b942"
         />
-        <ChibiCharacter
-          position={[0.0, 0, -3.72]}
-          rotation={[0, Math.PI, 0]}
-          scale={0.8}
-          skinColor={SKIN_TONES.fair.skin}
-          blushColor={SKIN_TONES.fair.blush}
-          eyeColor={EYE_COLORS.blue}
-          hairStyle="boy-swept"
-          hairColor="#c8a165"
-          hoodieColor="#ef4444"
-          pantsColor="#2b303a"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={26}
-          idleBounce
-        />
+        <ClassmateTurn position={[0.0, 0, -3.72]} baseRotY={Math.PI} turnRotY={0.0}>
+          <ChibiCharacter
+            scale={0.8}
+            skinColor={SKIN_TONES.fair.skin}
+            blushColor={SKIN_TONES.fair.blush}
+            eyeColor={EYE_COLORS.blue}
+            hairStyle="boy-swept"
+            hairColor="#c8a165"
+            hoodieColor="#ef4444"
+            pantsColor="#2b303a"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={26}
+            idleBounce
+          />
+        </ClassmateTurn>
         <DeskProp
           position={[2.85, 0, -4.45]}
           rotation={[0, 0.02, 0]}
           supplyVariant={0}
           pencilColor="#5c9de6"
         />
-        <ChibiCharacter
-          position={[2.85, 0, -3.72]}
-          rotation={[0, Math.PI + 0.06, 0]}
-          scale={0.82}
-          skinColor={SKIN_TONES.tan.skin}
-          blushColor={SKIN_TONES.tan.blush}
-          eyeColor={EYE_COLORS.hazel}
-          hairStyle="boy-swept"
-          hairColor="#2a1f18"
-          hoodieColor="#f4a261"
-          pantsColor="#2b303a"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={20}
-          idleBounce
-        />
+        <ClassmateTurn position={[2.85, 0, -3.72]} baseRotY={Math.PI + 0.06} turnRotY={-0.42}>
+          <ChibiCharacter
+            scale={0.82}
+            skinColor={SKIN_TONES.tan.skin}
+            blushColor={SKIN_TONES.tan.blush}
+            eyeColor={EYE_COLORS.hazel}
+            hairStyle="boy-swept"
+            hairColor="#2a1f18"
+            hoodieColor="#f4a261"
+            pantsColor="#2b303a"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={20}
+            idleBounce
+          />
+        </ClassmateTurn>
 
         {/* --- ROW 2 (Middle row, desk z = -1.65, student z = -0.92, spread x = ±2.85) --- */}
         <DeskProp
@@ -566,66 +929,72 @@ export const ClassroomAllergyScene: React.FC = () => {
           supplyVariant={2}
           pencilColor="#f4b942"
         />
-        <GirlCharacter
-          position={[-2.85, 0, -0.92]}
-          rotation={[0, Math.PI - 0.05, 0]}
-          scale={0.82}
-          skinColor={SKIN_TONES.eastAsian.skin}
-          blushColor={SKIN_TONES.eastAsian.blush}
-          eyeColor={EYE_COLORS.brown}
-          hairStyle="girl-bob"
-          hairColor="#2b1f1a"
-          hoodieColor="#f2cc8f"
-          pantsColor="#3d405b"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={8}
-          idleBounce
-        />
+        <ClassmateTurn position={[-2.85, 0, -0.92]} baseRotY={Math.PI - 0.05} turnRotY={0.78}>
+          <GirlCharacter
+            scale={0.82}
+            skinColor={SKIN_TONES.eastAsian.skin}
+            blushColor={SKIN_TONES.eastAsian.blush}
+            eyeColor={EYE_COLORS.brown}
+            hairStyle="girl-bob"
+            hairColor="#2b1f1a"
+            hoodieColor="#f2cc8f"
+            pantsColor="#3d405b"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={8}
+            idleBounce
+          />
+        </ClassmateTurn>
         <DeskProp
           position={[0.0, 0, -1.65]}
           rotation={[0, -0.02, 0]}
           supplyVariant={0}
           pencilColor="#f08a6b"
         />
-        <ChibiCharacter
+        <ClassmateTurn
           position={[0.0, 0, -0.92]}
-          rotation={[0, Math.PI, 0]}
-          scale={0.83}
-          skinColor={SKIN_TONES.brown.skin}
-          blushColor={SKIN_TONES.brown.blush}
-          eyeColor={EYE_COLORS.amber}
-          hairStyle="boy-bowl"
-          hairColor="#241914"
-          hoodieColor="#81b29a"
-          pantsColor="#2b303a"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={11}
-          idleBounce
-        />
+          baseRotY={Math.PI}
+          turnRotY={0.0}
+          turnAtBeat={10}
+          turnEndBeat={11}
+        >
+          <ChibiCharacter
+            scale={0.83}
+            skinColor={SKIN_TONES.brown.skin}
+            blushColor={SKIN_TONES.brown.blush}
+            eyeColor={EYE_COLORS.amber}
+            hairStyle="boy-bowl"
+            hairColor="#241914"
+            hoodieColor="#81b29a"
+            pantsColor="#2b303a"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={11}
+            idleBounce
+          />
+        </ClassmateTurn>
         <DeskProp
           position={[2.85, 0, -1.65]}
           rotation={[0, 0.03, 0]}
           supplyVariant={1}
           pencilColor="#f4b942"
         />
-        <GirlCharacter
-          position={[2.85, 0, -0.92]}
-          rotation={[0, Math.PI + 0.04, 0]}
-          scale={0.82}
-          skinColor={SKIN_TONES.light.skin}
-          blushColor={SKIN_TONES.light.blush}
-          eyeColor={EYE_COLORS.blue}
-          hairStyle="girl-ponytail"
-          hairColor="#8c5a32"
-          hoodieColor="#c08497"
-          pantsColor="#33415c"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={14}
-          idleBounce
-        />
+        <ClassmateTurn position={[2.85, 0, -0.92]} baseRotY={Math.PI + 0.04} turnRotY={-0.78}>
+          <GirlCharacter
+            scale={0.82}
+            skinColor={SKIN_TONES.light.skin}
+            blushColor={SKIN_TONES.light.blush}
+            eyeColor={EYE_COLORS.blue}
+            hairStyle="girl-ponytail"
+            hairColor="#8c5a32"
+            hoodieColor="#c08497"
+            pantsColor="#33415c"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={14}
+            idleBounce
+          />
+        </ClassmateTurn>
 
         {/* --- ROW 3 (Back row, desk z = 1.15, student z = 1.88, hero boy sits in the center) --- */}
         <DeskProp
@@ -634,49 +1003,49 @@ export const ClassroomAllergyScene: React.FC = () => {
           supplyVariant={0}
           pencilColor="#f4b942"
         />
-        <GirlCharacter
-          position={[-2.65, 0, 1.88]}
-          rotation={[0, Math.PI - 0.05, 0]}
-          scale={0.82}
-          skinColor={SKIN_TONES.light.skin}
-          blushColor={SKIN_TONES.light.blush}
-          eyeColor={EYE_COLORS.teal}
-          hairStyle="girl-shoulder"
-          hairColor="#5c3a21"
-          hoodieColor="#a78bfa"
-          pantsColor="#33415c"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={3}
-          idleBounce
-        />
+        <ClassmateTurn position={[-2.65, 0, 1.88]} baseRotY={Math.PI - 0.05} turnRotY={Math.PI * 0.52}>
+          <GirlCharacter
+            scale={0.82}
+            skinColor={SKIN_TONES.light.skin}
+            blushColor={SKIN_TONES.light.blush}
+            eyeColor={EYE_COLORS.teal}
+            hairStyle="girl-shoulder"
+            hairColor="#5c3a21"
+            hoodieColor="#a78bfa"
+            pantsColor="#33415c"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={3}
+            idleBounce
+          />
+        </ClassmateTurn>
         <DeskProp
           position={[2.65, 0, 1.15]}
           rotation={[0, -0.06, 0]}
           supplyVariant={1}
           pencilColor="#6bbf8a"
         />
-        <ChibiCharacter
-          position={[2.65, 0, 1.88]}
-          rotation={[0, Math.PI + 0.08, 0]}
-          scale={0.82}
-          skinColor={SKIN_TONES.deep.skin}
-          blushColor={SKIN_TONES.deep.blush}
-          eyeColor={EYE_COLORS.brown}
-          hairStyle="boy-spiky"
-          hairColor="#1c1816"
-          hoodieColor="#e07a5f"
-          pantsColor="#2f3640"
-          mouthShape="smile"
-          autoBlink
-          blinkSeed={5}
-          idleBounce
-        />
+        <ClassmateTurn position={[2.65, 0, 1.88]} baseRotY={Math.PI + 0.08} turnRotY={Math.PI * 1.48}>
+          <ChibiCharacter
+            scale={0.82}
+            skinColor={SKIN_TONES.deep.skin}
+            blushColor={SKIN_TONES.deep.blush}
+            eyeColor={EYE_COLORS.brown}
+            hairStyle="boy-spiky"
+            hairColor="#1c1816"
+            hoodieColor="#e07a5f"
+            pantsColor="#2f3640"
+            mouthShape="smile"
+            autoBlink
+            blinkSeed={5}
+            idleBounce
+          />
+        </ClassmateTurn>
       </ThreeCanvas>
 
       {CLASSROOM_ALLERGY_CLIPS.map((clip) => (
         <Sequence
-          key={clip.fileName}
+          key={`${clip.fileName}-${clip.startFrame}`}
           from={clip.startFrame}
           durationInFrames={clip.durationFrames}
         >

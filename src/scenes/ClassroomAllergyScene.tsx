@@ -393,148 +393,141 @@ function applyCameraForFrame(camera: Camera, frame: number): void {
   switch (beat) {
     case 1:
       // Wide classroom establishing shot
-      pos = lerpVec([0.85, 5.0, 11.8], [0.45, 4.6, 11.0], t);
+      pos = lerpVec([0.95, 5.2, 12.6], [0.55, 4.85, 11.8], t);
       look = [0.0, 1.25, -1.55];
       break;
     case 2:
-      // Hero close-up: bloodshot squint + wide thin smile
-      pos = lerpVec([1.65, 2.65, -1.55], [1.25, 2.42, -1.15], t);
-      look = [0.0, 1.48, HERO_BOY_Z - 0.3];
+      // Hero close-up: forward of Row 2, generous headroom
+      pos = lerpVec([1.72, 2.85, -0.35], [1.45, 2.7, -0.12], t);
+      look = [0.0, 1.48, HERO_BOY_Z - 0.1];
       break;
     case 3:
-      // Pencil pouch close-up with 64% glowing vape
-      pos = lerpVec([0.68, 2.25, -0.15], [0.48, 1.98, 0.18], t);
-      look = [0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z];
+      // Pencil pouch close-up with 64% glowing vape (clear of Row 2)
+      pos = lerpVec([0.82, 2.38, -0.2], [0.58, 2.15, 0.08], t);
+      look = [0.28, DESK_HEIGHT + 0.14, HERO_POUCH_Z];
       break;
     case 4:
-      // Digital wall clock insert (10:15)
-      pos = lerpVec([0.3, 4.45, -2.5], [0.0, 4.4, -3.5], t);
+      // Digital wall clock insert (10:15) — forward of Row 1
+      pos = lerpVec([0.35, 4.5, -3.95], [0.1, 4.45, -4.55], t);
       look = [0.0, 4.42, -7.35];
       break;
     case 5:
-      // Whiteboard close-up on the green smiley face (in front of Row 1)
-      pos = lerpVec([2.25, 2.52, -4.75], [2.15, 2.48, -5.2], t);
-      look = [2.1, 2.42, -7.32];
+      // Whiteboard close-up on the green smiley face — clean, clear of teacher
+      pos = lerpVec([2.55, 2.5, -4.85], [2.45, 2.45, -5.25], t);
+      look = [2.25, 2.42, -7.32];
       break;
     case 6:
-      // Hero tries to look normal ("Act casual.")
-      pos = lerpVec([-0.9, 2.5, -0.9], [-0.7, 2.45, -0.65], t);
-      look = [0.0, 1.55, HERO_BOY_Z - 0.2];
+      // Hero tries to look normal ("Act casual.") — forward of Row 2 left
+      pos = lerpVec([-1.68, 2.82, -0.32], [-1.38, 2.68, -0.1], t);
+      look = [0.0, 1.5, HERO_BOY_Z - 0.08];
       break;
     case 7:
-      // Hero raises hand nervously ("Bad move.")
-      pos = lerpVec([1.25, 2.6, -1.05], [1.05, 2.45, -0.8], t);
-      look = [0.0, 1.65, HERO_BOY_Z - 0.15];
+      // Hero raises hand nervously ("Bad move.") — forward of Row 2 right
+      pos = lerpVec([1.68, 2.82, -0.32], [1.38, 2.68, -0.1], t);
+      look = [0.0, 1.55, HERO_BOY_Z - 0.08];
       break;
     case 8:
-      // Teacher locks eyes ("Ooh, a volunteer!")
-      pos = lerpVec([0.6, 3.25, -1.9], [0.85, 3.15, -2.55], t);
-      look = [1.38, 2.7, -6.12];
+      // Teacher locks eyes ("Ooh, a volunteer!") — open right aisle gap between Row 1 desks
+      pos = lerpVec([1.28, 3.18, -2.55], [1.35, 3.05, -2.95], t);
+      look = [1.38, 2.68, -6.12];
       break;
     case 9:
-      // Hero panic zoom ("Oh, fuck. She wants you to solve it.")
-      pos = lerpVec([0.9, 2.45, -0.65], [0.62, 2.38, -0.15], t);
-      look = [0.0, 1.62, HERO_BOY_Z - 0.2];
+      // Hero panic zoom ("Oh, fuck. She wants you to solve it.") — forward of Row 2
+      pos = lerpVec([1.42, 2.7, -0.28], [1.12, 2.55, -0.02], t);
+      look = [0.0, 1.52, HERO_BOY_Z - 0.08];
       break;
     case 10:
-      // Hero leans toward middle-row kid ("Bro, what's the answer?")
-      pos = lerpVec([1.85, 2.75, 0.95], [1.6, 2.58, 0.45], t);
-      look = [0.0, 1.52, 0.35];
+      // Hero leans toward middle-row kid — wide right-aisle two-shot showing both cleanly inside frame
+      pos = lerpVec([4.35, 2.95, 0.72], [4.05, 2.85, 0.6], t);
+      look = [0.0, 1.45, 0.32];
       break;
     case 11:
-      // Middle-row kid deadpans ("It's on the board.")
-      pos = lerpVec([-1.1, 2.45, 0.8], [-0.9, 2.38, 0.55], t);
-      look = [0.0, 1.55, -0.92];
+      // Middle-row kid deadpans ("It's on the board.") — zoomed out cleanly, forward of Row 3 left student
+      pos = lerpVec([-2.45, 2.82, 1.32], [-2.2, 2.72, 1.05], t);
+      look = [0.0, 1.42, -0.92];
       break;
     case 12:
-      // Snap back to whiteboard equation (x = 4)
-      pos = lerpVec([-0.4, 2.62, -2.4], [-0.15, 2.58, -3.2], t);
-      look = [-0.2, 2.55, -7.32];
+      // Snap back to whiteboard equation (2x + 4 = 12 → x = 4) — clear view above Row 1 gap
+      pos = lerpVec([-1.42, 3.38, -2.25], [-1.32, 3.22, -2.65], t);
+      look = [-0.55, 2.52, -7.32];
       break;
     case 13:
       // Wide shot: hero walks up aisle like a surgeon
-      pos = lerpVec([-1.9, 3.9, 6.2], [-1.6, 3.4, 2.6], t);
-      look = [0.3, 1.75, -2.4];
+      pos = lerpVec([-2.2, 4.15, 6.4], [-1.85, 3.65, 2.8], t);
+      look = [0.1, 1.7, -2.5];
       break;
     case 14:
-      // Three-quarter front shot at whiteboard: hero face + marker + equation visible
-      pos = lerpVec([-1.75, 2.25, -4.65], [-1.5, 2.2, -4.9], t);
-      look = [0.1, 2.05, -5.95];
+      // Wide 3/4 front-profile shot: Hero faces the whiteboard (-X, -Z), full head + marker + board visible!
+      pos = lerpVec([-3.38, 2.42, -4.95], [-3.08, 2.34, -5.12], t);
+      look = [-0.32, 1.9, -6.58];
       break;
     case 15:
       // Silent wide room ("Nothing. Nobody moves.")
-      pos = lerpVec([0.5, 4.9, 10.6], [0.2, 4.75, 10.2], t);
-      look = [0.0, 1.75, -3.5];
+      pos = lerpVec([0.55, 5.15, 11.4], [0.25, 4.95, 10.9], t);
+      look = [0.0, 1.7, -3.5];
       break;
     case 16:
-      // Teacher staring at board for six seconds
-      pos = lerpVec([0.1, 3.25, -2.3], [0.35, 3.18, -2.85], t);
-      look = [1.38, 2.65, -6.12];
+      // Teacher turns and stares at x = 4 on the whiteboard — full body + board in open right aisle
+      pos = lerpVec([1.92, 3.25, -2.35], [1.82, 3.12, -2.75], t);
+      look = [0.75, 2.6, -6.55];
       break;
     case 17:
-      // Hero tight nervous shot at the board ("four or a chair?")
-      pos = lerpVec([-0.6, 2.3, -2.8], [-0.4, 2.25, -3.15], t);
-      look = [0.05, 1.65, -5.65];
+      // Hero tight nervous shot at the board — generous headroom, zero obstruction
+      pos = lerpVec([-1.85, 2.38, -3.75], [-1.58, 2.28, -4.05], t);
+      look = [-0.45, 1.85, -6.25];
       break;
     case 18:
-      // Teacher turns back toward class ("No, seriously… how did you get that?")
-      pos = lerpVec([1.85, 3.2, -2.0], [1.62, 3.12, -2.65], t);
-      look = [1.38, 2.65, -6.12];
+      // Teacher turns back toward class ("No, seriously… how did you get that?") — open right aisle
+      pos = lerpVec([1.48, 3.18, -2.5], [1.45, 3.05, -2.9], t);
+      look = [1.32, 2.68, -6.12];
       break;
     case 19:
-      // Pencil pouch lights up on hero's empty desk
-      pos = lerpVec([0.85, 2.35, -0.35], [0.65, 2.15, 0.05], t);
-      look = [0.28, DESK_HEIGHT + 0.1, HERO_POUCH_Z];
+      // Pencil pouch lights up on hero's empty desk (forward of Row 2)
+      pos = lerpVec([0.92, 2.42, -0.25], [0.7, 2.22, 0.05], t);
+      look = [0.28, DESK_HEIGHT + 0.14, HERO_POUCH_Z];
       break;
     case 20:
       // Tight zoom on self-firing 64% vape + smoke puff
-      pos = lerpVec([0.55, 2.02, 0.12], [0.42, 1.9, 0.34], t);
+      pos = lerpVec([0.65, 2.15, 0.08], [0.5, 2.02, 0.28], t);
       look = [0.28, DESK_HEIGHT + 0.22, HERO_POUCH_Z];
       break;
     case 21:
       // High wide shot: every head snaps around toward the back row
-      pos = lerpVec([-0.6, 4.9, -4.8], [-0.25, 4.55, -3.9], t);
-      look = [0.0, 1.35, 1.2];
+      pos = lerpVec([-0.45, 5.25, -5.25], [-0.2, 4.85, -4.3], t);
+      look = [0.0, 1.25, 1.15];
       break;
     case 22:
-      // Hero back at his desk ("It's an allergy.")
-      pos = lerpVec([1.3, 2.45, -1.0], [1.0, 2.35, -0.55], t);
-      look = [0.0, 1.52, HERO_BOY_Z - 0.2];
+      // Hero back at his desk ("It's an allergy.") — forward of Row 2
+      pos = lerpVec([1.62, 2.75, -0.32], [1.35, 2.62, -0.05], t);
+      look = [0.0, 1.5, HERO_BOY_Z - 0.1];
       break;
     case 23:
-      // Teacher doesn't even blink ("Mint or mango?")
-      pos = lerpVec([0.9, 3.2, -2.2], [1.08, 3.12, -2.95], t);
-      look = [1.38, 2.7, -6.12];
+      // Teacher doesn't even blink ("Mint or mango?") — open right aisle
+      pos = lerpVec([1.3, 3.16, -2.52], [1.35, 3.04, -2.92], t);
+      look = [1.38, 2.68, -6.12];
       break;
     case 24:
-      // Hero blink beat ("...What?")
-      pos = lerpVec([0.75, 2.35, -0.35], [0.62, 2.3, -0.1], t);
-      look = [0.0, 1.52, HERO_BOY_Z - 0.2];
+      // Hero blink beat ("...What?") — forward of Row 2
+      pos = lerpVec([1.35, 2.68, -0.25], [1.1, 2.55, 0.0], t);
+      look = [0.0, 1.52, HERO_BOY_Z - 0.1];
       break;
     case 25:
-      // Teacher pulls matching glowing vape out of blazer + bloodshot eyes revealed!
-      pos = lerpVec([0.75, 3.12, -2.85], [0.95, 3.0, -3.45], t);
-      look = [1.32, 2.58, -6.05];
+      // Teacher pulls matching glowing vape out of blazer + bloodshot eyes revealed! — open right aisle
+      pos = lerpVec([1.18, 3.12, -2.55], [1.26, 2.98, -2.92], t);
+      look = [1.28, 2.55, -6.08];
       break;
     case 26:
     default:
       // Final wide shot showing both hero's pouch vape & teacher's blazer vape glowing
-      pos = lerpVec([0.7, 4.75, 9.8], [0.35, 4.35, 8.6], t);
-      look = [0.4, 1.75, -2.5];
+      pos = lerpVec([0.8, 5.05, 10.6], [0.45, 4.65, 9.4], t);
+      look = [0.35, 1.75, -2.5];
       break;
   }
 
-  const wideBeat =
-    beat === 1 || beat === 13 || beat === 15 || beat === 21 || beat === 26;
-  const zoomFactor = wideBeat ? 1.15 : 1.55;
-  const zx = look[0] + (pos[0] - look[0]) * zoomFactor;
-  const zy = look[1] + (pos[1] - look[1]) * zoomFactor;
-  const zz = look[2] + (pos[2] - look[2]) * zoomFactor;
-
   camera.position.set(
-    Math.max(-5.8, Math.min(5.8, zx)),
-    Math.max(0.8, Math.min(5.65, zy)),
-    Math.max(-6.9, Math.min(13.4, zz))
+    Math.max(-5.8, Math.min(5.8, pos[0])),
+    Math.max(0.8, Math.min(5.65, pos[1])),
+    Math.max(-7.15, Math.min(13.4, pos[2]))
   );
   camera.lookAt(look[0], look[1], look[2]);
   camera.updateProjectionMatrix();
@@ -636,13 +629,13 @@ const HeroActor: React.FC = React.memo(() => {
       rotX = 0.14;
     } else if (b13 && b19 && frame >= b13.start && frame < b19.start) {
       const walkT = interpolate(frame, [b13.start, b13.end], [0, 1], CLAMP_OPTS);
-      x = 0.05 * walkT;
-      z = HERO_BOY_Z + (-5.65 - HERO_BOY_Z) * walkT;
-      // Turn toward whiteboard during Beat 14, then slightly back toward class during Beats 15–18
+      x = -0.45 * walkT;
+      z = HERO_BOY_Z + (-6.25 - HERO_BOY_Z) * walkT;
+      // Face the whiteboard at a 3/4 angle during Beat 14 so the front-left camera sees his face + marker + board
       if (b14 && frame >= b14.start && frame < b14.end) {
-        rotY = Math.PI * 0.68;
+        rotY = Math.PI * 1.28;
       } else if (b14 && frame >= b14.end) {
-        rotY = Math.PI * 0.15;
+        rotY = -0.35;
       }
       // Subtle walking bob
       if (frame < b13.end) {
@@ -658,10 +651,11 @@ const HeroActor: React.FC = React.memo(() => {
       m.visible = showMarker;
       if (showMarker && b14) {
         const mt = interpolate(frame, [b14.start, b14.end], [0, 1], CLAMP_OPTS);
+        // Local +Z is forward in ChibiCharacter space (toward the whiteboard during Beat 14)
         m.position.set(
-          0.35 + Math.sin(mt * Math.PI * 3) * 0.12,
-          1.65 + Math.cos(mt * Math.PI * 4) * 0.08,
-          -0.65
+          -0.36 + Math.sin(mt * Math.PI * 3) * 0.1,
+          1.45 + Math.cos(mt * Math.PI * 4) * 0.08,
+          0.78
         );
       }
     }
@@ -769,9 +763,21 @@ const TeacherReveal: React.FC = React.memo(() => {
     'teacher',
     revealed ? 'wide-thin-smile' : 'smile'
   );
+  const groupRef = useRef<Group>(null);
   const vapeRef = useRef<Group>(null);
 
   useLayoutEffect(() => {
+    const g = groupRef.current;
+    if (g) {
+      const b16 = BEAT_TIMINGS[16];
+      const b18 = BEAT_TIMINGS[18];
+      let rotY = -0.28;
+      // Turn to face the whiteboard equation ("x = 4") during Beat 16 ("She stares at it for six seconds.")
+      if (b16 && b18 && frame >= b16.start && frame < b18.start) {
+        rotY = Math.PI * 1.29;
+      }
+      g.rotation.y = rotY;
+    }
     const v = vapeRef.current;
     if (!v) return;
     v.visible = revealed;
@@ -787,7 +793,7 @@ const TeacherReveal: React.FC = React.memo(() => {
   }, [frame, revealed]);
 
   return (
-    <group position={[1.38, 0, -6.12]} rotation={[0, -0.28, 0]}>
+    <group ref={groupRef} position={[1.38, 0, -6.12]} rotation={[0, -0.28, 0]}>
       <TeacherCharacter
         scale={0.86}
         mouthShape={mouthShape}
